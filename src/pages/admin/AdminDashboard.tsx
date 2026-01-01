@@ -5,7 +5,6 @@ import {
   Newspaper, 
   Navigation,
   TrendingUp,
-  Users,
   Eye
 } from 'lucide-react';
 import { useCMS } from '@/contexts/CMSContext';
@@ -14,7 +13,7 @@ import { QuickGuide } from '@/components/admin/QuickGuide';
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
-  const { banners, features, news, notifications } = useCMS();
+  const { banners, features, news } = useCMS();
 
   const statsCards = [
     { 
@@ -40,14 +39,6 @@ export default function AdminDashboard() {
       icon: Newspaper,
       color: 'text-green-500',
       bg: 'bg-green-500/10'
-    },
-    { 
-      label: 'Notifications', 
-      value: notifications.filter(n => !n.isRead).length, 
-      total: notifications.length,
-      icon: Users,
-      color: 'text-orange-500',
-      bg: 'bg-orange-500/10'
     },
   ];
 
