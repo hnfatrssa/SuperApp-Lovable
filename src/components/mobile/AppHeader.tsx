@@ -1,20 +1,22 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bell, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { mockNotifications } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
+
 interface AppHeaderProps {
   title?: string;
   showGreeting?: boolean;
   showActions?: boolean;
 }
+
 export function AppHeader({
   title,
   showGreeting = false,
   showActions = true
 }: AppHeaderProps) {
   const navigate = useNavigate();
-  const unreadCount = mockNotifications.filter(n => !n.isRead).length;
+  const { notifications } = useCMS();
+  const unreadCount = notifications.filter(n => !n.isRead).length;
   return <header className={cn('sticky top-0 z-40 bg-background/95 backdrop-blur-sm', 'px-4 pt-safe-top pb-3 safe-top')}>
       <div className="flex items-center my-[20px] gap-[12px] mt-[20px] mb-0">
         {/* Search Bar */}
