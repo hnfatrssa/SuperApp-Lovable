@@ -1,12 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
+import { Upload, X, Image as ImageIcon, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Banner } from '@/lib/mock-data';
+
+const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
+const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB
+const RECOMMENDED_WIDTH = 800;
+const RECOMMENDED_HEIGHT = 400;
 
 interface BannerDialogProps {
   open: boolean;
@@ -16,6 +22,7 @@ interface BannerDialogProps {
 }
 
 export function BannerDialog({ open, onOpenChange, banner, onSave }: BannerDialogProps) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
     title: '',
     subtitle: '',
@@ -25,6 +32,7 @@ export function BannerDialog({ open, onOpenChange, banner, onSave }: BannerDialo
     isActive: true,
     order: 1,
   });
+  const [imageError, setImageError] = useState('');
 
   useEffect(() => {
     if (banner) {
@@ -48,7 +56,61 @@ export function BannerDialog({ open, onOpenChange, banner, onSave }: BannerDialo
         order: 1,
       });
     }
+    setImageError('');
   }, [banner, open]);
+
+  const validateAndUploadImage = (file: File) => {
+    setImageError('');
+
+    // Check file extension
+    const extension = file.name.split('.').pop()?.toLowerCase();
+    if (!extension || !ALLOWED_EXTENSIONS.includes(extension)) {
+      setImageError(`Invalid format. Allowed: ${ALLOWED_EXTENSIONS.join(', ').toUpperCase()}`);
+      return;
+    }
+
+    // Check file size
+    if (file.size > MAX_FILE_SIZE) {
+      setImageError(`File too large. Maximum size: ${MAX_FILE_SIZE / (1024 * 1024)}MB`);
+      return;
+    }
+
+    // Read and validate dimensions
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const img = new Image();
+      img.onload = () => {
+        // Warn if dimensions are too small (but still allow)
+        if (img.width < RECOMMENDED_WIDTH || img.height < RECOMMENDED_HEIGHT) {
+          console.log(`Image is smaller than recommended ${RECOMMENDED_WIDTH}x${RECOMMENDED_HEIGHT}`);
+        }
+        setFormData(prev => ({
+          ...prev,
+          imageUrl: reader.result as string,
+        }));
+      };
+      img.src = reader.result as string;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      validateAndUploadImage(file);
+    }
+  };
+
+  const clearImage = () => {
+    setFormData(prev => ({
+      ...prev,
+      imageUrl: '/placeholder.svg',
+    }));
+    setImageError('');
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,9 +121,11 @@ export function BannerDialog({ open, onOpenChange, banner, onSave }: BannerDialo
     onOpenChange(false);
   };
 
+  const hasCustomImage = formData.imageUrl && formData.imageUrl !== '/placeholder.svg';
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{banner ? 'Edit Banner' : 'Create Banner'}</DialogTitle>
         </DialogHeader>
@@ -75,6 +139,7 @@ export function BannerDialog({ open, onOpenChange, banner, onSave }: BannerDialo
               onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
               placeholder="Banner title"
               required
+              maxLength={100}
             />
           </div>
 
@@ -86,17 +151,94 @@ export function BannerDialog({ open, onOpenChange, banner, onSave }: BannerDialo
               onChange={(e) => setFormData(prev => ({ ...prev, subtitle: e.target.value }))}
               placeholder="Optional subtitle text"
               rows={2}
+              maxLength={200}
             />
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="imageUrl">Image URL</Label>
-            <Input
-              id="imageUrl"
-              value={formData.imageUrl}
-              onChange={(e) => setFormData(prev => ({ ...prev, imageUrl: e.target.value }))}
-              placeholder="https://..."
+          {/* Image Upload Section */}
+          <div className="space-y-3">
+            <Label>Banner Image</Label>
+            
+            {/* Image Preview */}
+            {hasCustomImage ? (
+              <div className="relative">
+                <div className="aspect-[16/8] rounded-lg border border-border overflow-hidden bg-muted">
+                  <img
+                    src={formData.imageUrl}
+                    alt="Banner preview"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={clearImage}
+                  className="absolute top-2 right-2 w-8 h-8 bg-destructive text-destructive-foreground rounded-full flex items-center justify-center hover:bg-destructive/90 shadow-lg"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className={cn(
+                  'w-full aspect-[16/8] rounded-lg border-2 border-dashed',
+                  'flex flex-col items-center justify-center gap-2',
+                  'transition-colors',
+                  imageError 
+                    ? 'border-destructive/50 bg-destructive/5' 
+                    : 'border-border hover:border-primary/50 hover:bg-muted/50'
+                )}
+              >
+                <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center">
+                  <Upload className="w-5 h-5 text-muted-foreground" />
+                </div>
+                <span className="text-sm font-medium text-foreground">Click to upload image</span>
+                <span className="text-xs text-muted-foreground">or drag and drop</span>
+              </button>
+            )}
+
+            {/* Error Message */}
+            {imageError && (
+              <div className="flex items-center gap-2 p-3 rounded-lg bg-destructive/10 border border-destructive/20">
+                <AlertCircle className="w-4 h-4 text-destructive flex-shrink-0" />
+                <p className="text-sm text-destructive">{imageError}</p>
+              </div>
+            )}
+
+            {/* Image Guidelines */}
+            <div className="p-3 rounded-lg bg-muted/50 border border-border">
+              <div className="flex items-start gap-2">
+                <ImageIcon className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <div className="text-xs text-muted-foreground space-y-1">
+                  <p><strong>Formats:</strong> JPG, PNG, WebP</p>
+                  <p><strong>Max size:</strong> 2MB</p>
+                  <p><strong>Recommended:</strong> 800×400px (16:8 ratio)</p>
+                </div>
+              </div>
+            </div>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp"
+              onChange={handleImageUpload}
+              className="hidden"
             />
+
+            {/* Change Image Button */}
+            {hasCustomImage && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full"
+              >
+                <Upload className="w-4 h-4 mr-2" />
+                Change Image
+              </Button>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -136,6 +278,7 @@ export function BannerDialog({ open, onOpenChange, banner, onSave }: BannerDialo
               value={formData.linkTarget}
               onChange={(e) => setFormData(prev => ({ ...prev, linkTarget: e.target.value }))}
               placeholder={formData.linkType === 'internal' ? '/news/article-id' : 'https://...'}
+              maxLength={500}
             />
           </div>
 

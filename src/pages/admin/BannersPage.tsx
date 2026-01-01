@@ -16,7 +16,7 @@ import {
   useSortable 
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Plus, Pencil, Trash2, GripVertical, Eye, EyeOff } from 'lucide-react';
+import { Plus, Pencil, Trash2, GripVertical, Eye, EyeOff, Image as ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCMS } from '@/contexts/CMSContext';
 import type { Banner } from '@/lib/mock-data';
@@ -61,6 +61,8 @@ function SortableBannerRow({ banner, onToggleActive, onEdit, onDelete }: Sortabl
     transition,
   };
 
+  const hasCustomImage = banner.imageUrl && banner.imageUrl !== '/placeholder.svg';
+
   return (
     <div 
       ref={setNodeRef}
@@ -79,8 +81,23 @@ function SortableBannerRow({ banner, onToggleActive, onEdit, onDelete }: Sortabl
           <GripVertical className="w-5 h-5" />
         </button>
       </div>
+
+      {/* Thumbnail */}
+      <div className="col-span-1">
+        <div className="w-12 h-8 rounded-md overflow-hidden bg-muted border border-border flex items-center justify-center">
+          {hasCustomImage ? (
+            <img 
+              src={banner.imageUrl} 
+              alt={banner.title}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <ImageIcon className="w-4 h-4 text-muted-foreground" />
+          )}
+        </div>
+      </div>
       
-      <div className="col-span-4">
+      <div className="col-span-3">
         <p className="font-medium text-foreground">{banner.title}</p>
         {banner.subtitle && (
           <p className="text-sm text-muted-foreground truncate">{banner.subtitle}</p>
@@ -230,7 +247,8 @@ export default function BannersPage() {
       <div className="bg-card rounded-xl border border-border overflow-hidden">
         <div className="grid grid-cols-12 gap-4 p-4 bg-muted/50 text-sm font-medium text-muted-foreground border-b border-border">
           <div className="col-span-1"></div>
-          <div className="col-span-4">Title</div>
+          <div className="col-span-1">Image</div>
+          <div className="col-span-3">Title</div>
           <div className="col-span-2">Link Type</div>
           <div className="col-span-2">Status</div>
           <div className="col-span-1">Order</div>
