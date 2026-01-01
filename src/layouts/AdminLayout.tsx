@@ -9,7 +9,8 @@ import {
   Users,
   LogOut,
   Menu,
-  X
+  X,
+  ChevronLeft
 } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -96,27 +97,41 @@ export function AdminLayout() {
         {/* User Section */}
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-border">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-medium">
+            <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-semibold">
               {adminUser?.name?.charAt(0) || 'A'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground truncate">
+              <p className="text-sm font-semibold text-foreground truncate">
                 {adminUser?.name || 'Admin'}
               </p>
-              <p className="text-xs text-muted-foreground truncate">
-                {adminUser?.email}
-              </p>
+              <span className="inline-flex px-1.5 py-0.5 text-xs rounded bg-red-500/10 text-red-600 font-medium">
+                Super Admin
+              </span>
             </div>
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            className="w-full gap-2"
-            onClick={handleLogout}
-          >
-            <LogOut className="w-4 h-4" />
-            Sign Out
-          </Button>
+          <p className="text-xs text-muted-foreground mb-3 truncate">
+            {adminUser?.email || 'admin@superapp.com'}
+          </p>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              className="flex-1 gap-1.5"
+              onClick={() => window.open('/home', '_blank')}
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              App
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="flex-1 gap-1.5 text-destructive hover:text-destructive"
+              onClick={handleLogout}
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              Logout
+            </Button>
+          </div>
         </div>
       </aside>
 
