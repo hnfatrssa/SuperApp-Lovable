@@ -131,7 +131,8 @@ function CMSProviderInner({ children }: { children: ReactNode }) {
     const userReadSet = userReadNotifications[userId] || new Set<string>();
     return baseNotifications.map(n => ({
       ...n,
-      isRead: userReadSet.has(n.id)
+      // keep original "globally read" notifications, plus per-user read tracking
+      isRead: n.isRead || userReadSet.has(n.id)
     }));
   }, [baseNotifications, userReadNotifications, userId]);
 
