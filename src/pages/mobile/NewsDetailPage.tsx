@@ -61,10 +61,12 @@ export default function NewsDetailPage() {
 
       {/* Cover Image */}
       {newsItem.coverImage && (
-        <div className="mx-4 h-48 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 overflow-hidden mb-4">
-          {/* Decorative elements */}
-          <div className="absolute top-4 right-4 w-24 h-24 rounded-full bg-primary/10" />
-          <div className="absolute top-8 right-8 w-16 h-16 rounded-full bg-primary/20" />
+        <div className="mx-4 h-48 rounded-xl bg-muted overflow-hidden mb-4">
+          <img 
+            src={newsItem.coverImage} 
+            alt={newsItem.title}
+            className="w-full h-full object-cover"
+          />
         </div>
       )}
 
