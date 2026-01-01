@@ -2,19 +2,20 @@ import { useNavigate } from 'react-router-dom';
 import { 
   User, 
   Settings, 
-  Bell, 
   Shield, 
   HelpCircle, 
   LogOut,
   ChevronRight,
-  Mail
+  Mail,
+  Moon,
+  Sun
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
+import { useTheme } from '@/hooks/use-theme';
 
 const menuItems = [
   { icon: Settings, label: 'Account Settings', path: '/profile/settings' },
-  { icon: Bell, label: 'Notifications', path: '/profile/notifications' },
   { icon: Shield, label: 'Privacy & Security', path: '/profile/privacy' },
   { icon: HelpCircle, label: 'Help & Support', path: '/profile/help' },
 ];
@@ -22,6 +23,7 @@ const menuItems = [
 export default function ProfilePage() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   const handleLogout = () => {
     logout();
@@ -66,6 +68,30 @@ export default function ProfilePage() {
               </span>
             </div>
           </div>
+        </div>
+
+        {/* Appearance Toggle */}
+        <div className="bg-card rounded-xl shadow-card">
+          <button
+            onClick={toggleTheme}
+            className={cn(
+              'w-full flex items-center gap-3 p-4',
+              'text-foreground hover:bg-muted/50',
+              'transition-colors touch-feedback'
+            )}
+          >
+            {theme === 'dark' ? (
+              <Moon className="w-5 h-5 text-muted-foreground" />
+            ) : (
+              <Sun className="w-5 h-5 text-muted-foreground" />
+            )}
+            <span className="flex-1 text-left text-sm font-medium">
+              Appearance
+            </span>
+            <span className="text-sm text-muted-foreground capitalize">
+              {theme === 'dark' ? 'Dark' : 'Light'}
+            </span>
+          </button>
         </div>
 
         {/* Menu Items */}
