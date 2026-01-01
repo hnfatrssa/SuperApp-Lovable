@@ -66,11 +66,17 @@ export function NewsList({
             style={{ animationDelay: `${index * 50}ms` }}
           >
             <div className="flex gap-3">
-              {item.coverImage && (
-                <div className="w-16 h-16 rounded-lg bg-muted flex-shrink-0 overflow-hidden">
+              <div className="w-20 h-20 rounded-lg bg-muted flex-shrink-0 overflow-hidden">
+                {item.coverImage ? (
+                  <img 
+                    src={item.coverImage} 
+                    alt={item.title}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
                   <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/5" />
-                </div>
-              )}
+                )}
+              </div>
               <div className="flex-1 min-w-0">
                 <h3 className="text-sm font-medium text-foreground line-clamp-2 mb-1">
                   {item.title}

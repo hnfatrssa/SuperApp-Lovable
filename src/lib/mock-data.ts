@@ -222,6 +222,11 @@ export const mockFeatures: Feature[] = [
   },
 ];
 
+// News thumbnail imports
+import newsWelcome from '@/assets/news/news-welcome.jpg';
+import newsFeatures from '@/assets/news/news-features.jpg';
+import newsGuidelines from '@/assets/news/news-guidelines.jpg';
+
 // Sample News
 export const mockNews: NewsItem[] = [
   {
@@ -243,7 +248,7 @@ We're excited to have you here! This platform is designed to help you stay conne
 
 Visit our Support section or reach out to the admin team.
     `,
-    coverImage: '/placeholder.svg',
+    coverImage: newsWelcome,
     publishDate: '2026-01-01',
     status: 'published',
   },
@@ -268,7 +273,7 @@ We've been working hard to improve your experience. Here's what's new:
 - Faster loading times
 - Improved offline support
     `,
-    coverImage: '/placeholder.svg',
+    coverImage: newsFeatures,
     publishDate: '2025-12-28',
     status: 'published',
   },
@@ -289,7 +294,7 @@ We've updated our community guidelines to ensure a better experience for everyon
 
 Please take a moment to review these changes.
     `,
-    coverImage: '/placeholder.svg',
+    coverImage: newsGuidelines,
     publishDate: '2025-12-25',
     status: 'published',
   },
