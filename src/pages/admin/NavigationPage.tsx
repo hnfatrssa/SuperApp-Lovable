@@ -1,25 +1,51 @@
 import { useState } from 'react';
-import { GripVertical, Save } from 'lucide-react';
+import { GripVertical, Save, Plus, Pencil, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { mockNavItems, type NavItem } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
+import { NavItemDialog } from '@/components/admin/NavItemDialog';
 
 export default function NavigationPage() {
   const [navItems, setNavItems] = useState<NavItem[]>(mockNavItems);
   const [hasChanges, setHasChanges] = useState(false);
-
-  const updateItem = (id: string, field: keyof NavItem, value: string | number) => {
-    setNavItems(prev => prev.map(item => 
-      item.id === id ? { ...item, [field]: value } : item
-    ));
-    setHasChanges(true);
-  };
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingItem, setEditingItem] = useState<NavItem | null>(null);
 
   const handleSave = () => {
-    // In a real app, this would save to the backend
     setHasChanges(false);
     alert('Navigation saved successfully!');
+  };
+
+  const handleCreate = () => {
+    setEditingItem(null);
+    setDialogOpen(true);
+  };
+
+  const handleEdit = (item: NavItem) => {
+    setEditingItem(item);
+    setDialogOpen(true);
+  };
+
+  const handleDelete = (id: string) => {
+    if (confirm('Are you sure you want to delete this navigation item?')) {
+      setNavItems(prev => prev.filter(item => item.id !== id));
+      setHasChanges(true);
+    }
+  };
+
+  const handleSaveItem = (itemData: Omit<NavItem, 'id'> & { id?: string }) => {
+    if (itemData.id) {
+      setNavItems(prev => prev.map(item => 
+        item.id === itemData.id ? { ...item, ...itemData } as NavItem : item
+      ));
+    } else {
+      const newItem: NavItem = {
+        ...itemData,
+        id: `nav-${Date.now()}`,
+      };
+      setNavItems(prev => [...prev, newItem]);
+    }
+    setHasChanges(true);
   };
 
   return (
@@ -32,14 +58,20 @@ export default function NavigationPage() {
             Configure the bottom navigation for the mobile app
           </p>
         </div>
-        <Button 
-          className="gap-2" 
-          onClick={handleSave}
-          disabled={!hasChanges}
-        >
-          <Save className="w-4 h-4" />
-          Save Changes
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" className="gap-2" onClick={handleCreate}>
+            <Plus className="w-4 h-4" />
+            Add Item
+          </Button>
+          <Button 
+            className="gap-2" 
+            onClick={handleSave}
+            disabled={!hasChanges}
+          >
+            <Save className="w-4 h-4" />
+            Save Changes
+          </Button>
+        </div>
       </div>
 
       {/* Navigation Items */}
@@ -49,15 +81,16 @@ export default function NavigationPage() {
           <div className="col-span-2">Label</div>
           <div className="col-span-2">Icon</div>
           <div className="col-span-2">Destination Type</div>
-          <div className="col-span-4">Target</div>
+          <div className="col-span-3">Target</div>
           <div className="col-span-1">Order</div>
+          <div className="col-span-1">Actions</div>
         </div>
 
         <div className="divide-y divide-border">
           {navItems.sort((a, b) => a.order - b.order).map((item) => (
             <div 
               key={item.id}
-              className="grid grid-cols-12 gap-4 p-4 items-center"
+              className="grid grid-cols-12 gap-4 p-4 items-center hover:bg-muted/30 transition-colors"
             >
               <div className="col-span-1">
                 <button className="text-muted-foreground hover:text-foreground cursor-grab">
@@ -66,57 +99,55 @@ export default function NavigationPage() {
               </div>
               
               <div className="col-span-2">
-                <Input
-                  value={item.label}
-                  onChange={(e) => updateItem(item.id, 'label', e.target.value)}
-                  className="h-9"
-                />
+                <span className="font-medium text-foreground">{item.label}</span>
               </div>
               
               <div className="col-span-2">
-                <Input
-                  value={item.icon}
-                  onChange={(e) => updateItem(item.id, 'icon', e.target.value)}
-                  className="h-9"
-                  placeholder="Icon name"
-                />
+                <span className="text-sm text-muted-foreground">{item.icon}</span>
               </div>
               
               <div className="col-span-2">
-                <select
-                  value={item.destinationType}
-                  onChange={(e) => updateItem(item.id, 'destinationType', e.target.value)}
-                  className={cn(
-                    'w-full h-9 px-3 rounded-md border border-input bg-background',
-                    'text-sm focus:outline-none focus:ring-2 focus:ring-ring'
-                  )}
-                >
-                  <option value="internal">Internal</option>
-                  <option value="webview">Webview</option>
-                </select>
+                <span className={cn(
+                  'inline-flex items-center px-2 py-1 rounded-md text-xs font-medium',
+                  item.destinationType === 'internal' && 'bg-blue-500/10 text-blue-600',
+                  item.destinationType === 'webview' && 'bg-purple-500/10 text-purple-600',
+                )}>
+                  {item.destinationType}
+                </span>
               </div>
               
-              <div className="col-span-4">
-                <Input
-                  value={item.destinationTarget}
-                  onChange={(e) => updateItem(item.id, 'destinationTarget', e.target.value)}
-                  className="h-9"
-                  placeholder="/path or URL"
-                />
+              <div className="col-span-3">
+                <span className="text-sm text-muted-foreground truncate block">
+                  {item.destinationTarget}
+                </span>
               </div>
               
               <div className="col-span-1">
-                <Input
-                  type="number"
-                  value={item.order}
-                  onChange={(e) => updateItem(item.id, 'order', parseInt(e.target.value))}
-                  className="h-9 w-16"
-                  min={1}
-                />
+                <span className="text-sm text-muted-foreground">{item.order}</span>
+              </div>
+              
+              <div className="col-span-1 flex items-center gap-1">
+                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(item)}>
+                  <Pencil className="w-4 h-4" />
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-8 w-8 text-destructive hover:text-destructive"
+                  onClick={() => handleDelete(item.id)}
+                >
+                  <Trash2 className="w-4 h-4" />
+                </Button>
               </div>
             </div>
           ))}
         </div>
+
+        {navItems.length === 0 && (
+          <div className="p-12 text-center">
+            <p className="text-muted-foreground">No navigation items. Add your first item.</p>
+          </div>
+        )}
       </div>
 
       {/* Preview */}
@@ -136,6 +167,13 @@ export default function NavigationPage() {
           </div>
         </div>
       </div>
+
+      <NavItemDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        navItem={editingItem}
+        onSave={handleSaveItem}
+      />
     </div>
   );
 }

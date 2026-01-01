@@ -4,9 +4,12 @@ import { Button } from '@/components/ui/button';
 import { mockNews, type NewsItem } from '@/lib/mock-data';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
+import { NewsDialog } from '@/components/admin/NewsDialog';
 
 export default function NewsAdminPage() {
   const [news, setNews] = useState<NewsItem[]>(mockNews);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingNews, setEditingNews] = useState<NewsItem | null>(null);
 
   const toggleStatus = (id: string) => {
     setNews(prev => prev.map(n => 
@@ -20,6 +23,30 @@ export default function NewsAdminPage() {
     }
   };
 
+  const handleCreate = () => {
+    setEditingNews(null);
+    setDialogOpen(true);
+  };
+
+  const handleEdit = (item: NewsItem) => {
+    setEditingNews(item);
+    setDialogOpen(true);
+  };
+
+  const handleSave = (newsData: Omit<NewsItem, 'id'> & { id?: string }) => {
+    if (newsData.id) {
+      setNews(prev => prev.map(n => 
+        n.id === newsData.id ? { ...n, ...newsData } as NewsItem : n
+      ));
+    } else {
+      const newNews: NewsItem = {
+        ...newsData,
+        id: `news-${Date.now()}`,
+      };
+      setNews(prev => [...prev, newNews]);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -30,7 +57,7 @@ export default function NewsAdminPage() {
             Manage articles and updates for your app
           </p>
         </div>
-        <Button className="gap-2">
+        <Button className="gap-2" onClick={handleCreate}>
           <Plus className="w-4 h-4" />
           Create Article
         </Button>
@@ -68,7 +95,7 @@ export default function NewsAdminPage() {
                       <Button variant="ghost" size="icon" className="h-8 w-8">
                         <Eye className="w-4 h-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8">
+                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(item)}>
                         <Pencil className="w-4 h-4" />
                       </Button>
                       <Button 
@@ -111,6 +138,13 @@ export default function NewsAdminPage() {
           </div>
         )}
       </div>
+
+      <NewsDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        news={editingNews}
+        onSave={handleSave}
+      />
     </div>
   );
 }
