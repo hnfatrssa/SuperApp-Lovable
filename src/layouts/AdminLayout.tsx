@@ -73,6 +73,7 @@ const docItems = [
   { label: 'User Manual (CMS)', path: '/admin/docs/user-manual-cms' },
   { label: 'FDD', path: '/admin/docs/fdd' },
   { label: 'TDD', path: '/admin/docs/tdd' },
+  { label: 'API Docs', path: '/admin/docs/api' },
 ];
 
 export function AdminLayout() {

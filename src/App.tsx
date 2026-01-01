@@ -38,6 +38,7 @@ import UserManualAppPage from "./pages/admin/docs/UserManualAppPage";
 import UserManualCMSPage from "./pages/admin/docs/UserManualCMSPage";
 import FDDPage from "./pages/admin/docs/FDDPage";
 import TDDPage from "./pages/admin/docs/TDDPage";
+import APIDocsPage from "./pages/admin/docs/APIDocsPage";
 
 import NotFound from "./pages/NotFound";
 
@@ -86,6 +87,7 @@ const App = () => (
                 <Route path="docs/user-manual-cms" element={<UserManualCMSPage />} />
                 <Route path="docs/fdd" element={<FDDPage />} />
                 <Route path="docs/tdd" element={<TDDPage />} />
+                <Route path="docs/api" element={<APIDocsPage />} />
               </Route>
 
               {/* Catch-all */}
