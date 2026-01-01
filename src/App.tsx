@@ -34,12 +34,13 @@ import NewsAdminPage from "./pages/admin/NewsAdminPage";
 import NavigationPage from "./pages/admin/NavigationPage";
 import NotificationsAdminPage from "./pages/admin/NotificationsAdminPage";
 import UsersPage from "./pages/admin/UsersPage";
+import BRDPage from "./pages/admin/docs/BRDPage";
+import PRDPage from "./pages/admin/docs/PRDPage";
 import UserManualAppPage from "./pages/admin/docs/UserManualAppPage";
 import UserManualCMSPage from "./pages/admin/docs/UserManualCMSPage";
 import FDDPage from "./pages/admin/docs/FDDPage";
 import TDDPage from "./pages/admin/docs/TDDPage";
 import APIDocsPage from "./pages/admin/docs/APIDocsPage";
-import ChangelogPage from "./pages/admin/docs/ChangelogPage";
 
 import NotFound from "./pages/NotFound";
 
@@ -84,12 +85,13 @@ const App = () => (
                 <Route path="notifications" element={<NotificationsAdminPage />} />
                 <Route path="navigation" element={<NavigationPage />} />
                 <Route path="users" element={<UsersPage />} />
+                <Route path="docs/brd" element={<BRDPage />} />
+                <Route path="docs/prd" element={<PRDPage />} />
                 <Route path="docs/user-manual-app" element={<UserManualAppPage />} />
                 <Route path="docs/user-manual-cms" element={<UserManualCMSPage />} />
                 <Route path="docs/fdd" element={<FDDPage />} />
                 <Route path="docs/tdd" element={<TDDPage />} />
                 <Route path="docs/api" element={<APIDocsPage />} />
-                <Route path="docs/changelog" element={<ChangelogPage />} />
               </Route>
 
               {/* Catch-all */}

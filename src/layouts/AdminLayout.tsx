@@ -69,12 +69,13 @@ const sidebarItems = [
 ];
 
 const docItems = [
+  { label: 'BRD', path: '/admin/docs/brd' },
+  { label: 'PRD', path: '/admin/docs/prd' },
   { label: 'User Manual (App)', path: '/admin/docs/user-manual-app' },
   { label: 'User Manual (CMS)', path: '/admin/docs/user-manual-cms' },
   { label: 'FDD', path: '/admin/docs/fdd' },
   { label: 'TDD', path: '/admin/docs/tdd' },
   { label: 'API Docs', path: '/admin/docs/api' },
-  { label: 'Changelog', path: '/admin/docs/changelog' },
 ];
 
 export function AdminLayout() {
