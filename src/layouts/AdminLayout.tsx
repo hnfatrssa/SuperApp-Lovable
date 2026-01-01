@@ -12,12 +12,19 @@ import {
   X,
   ChevronLeft,
   Sun,
-  Moon
+  Moon,
+  FileText,
+  ChevronDown
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 
 type AdminTheme = 'light' | 'dark';
 
@@ -26,7 +33,7 @@ function useAdminTheme() {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('admin-theme') as AdminTheme;
       if (stored) return stored;
-      return 'light'; // Default to light for CMS
+      return 'light';
     }
     return 'light';
   });
@@ -37,7 +44,6 @@ function useAdminTheme() {
     root.classList.add(theme);
     localStorage.setItem('admin-theme', theme);
 
-    // Restore app theme when leaving admin area
     return () => {
       const appTheme = localStorage.getItem('app-theme') || 'light';
       root.classList.remove('light', 'dark');
@@ -62,11 +68,19 @@ const sidebarItems = [
   { icon: Users, label: 'Users', path: '/admin/users', roles: ['Super Admin'] },
 ];
 
+const docItems = [
+  { label: 'User Manual (App)', path: '/admin/docs/user-manual-app' },
+  { label: 'User Manual (CMS)', path: '/admin/docs/user-manual-cms' },
+  { label: 'FDD', path: '/admin/docs/fdd' },
+  { label: 'TDD', path: '/admin/docs/tdd' },
+];
+
 export function AdminLayout() {
   const { isAdminAuthenticated, adminUser, adminLogout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isDocsOpen, setIsDocsOpen] = useState(location.pathname.startsWith('/admin/docs'));
   const { theme, toggleTheme } = useAdminTheme();
 
   if (!isAdminAuthenticated) {
@@ -144,6 +158,52 @@ export function AdminLayout() {
                 </Link>
               );
             })}
+
+          {/* Separator & Documentations - Super Admin only */}
+          {adminUser?.role === 'Super Admin' && (
+            <>
+              <div className="my-3 border-t border-border" />
+              <Collapsible open={isDocsOpen} onOpenChange={setIsDocsOpen}>
+                <CollapsibleTrigger className={cn(
+                  'flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-sm font-medium',
+                  'transition-colors',
+                  location.pathname.startsWith('/admin/docs')
+                    ? 'bg-primary/10 text-primary'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                )}>
+                  <div className="flex items-center gap-3">
+                    <FileText className="w-5 h-5" />
+                    Documentations
+                  </div>
+                  <ChevronDown className={cn(
+                    "w-4 h-4 transition-transform",
+                    isDocsOpen && "rotate-180"
+                  )} />
+                </CollapsibleTrigger>
+                <CollapsibleContent className="pl-8 space-y-1 mt-1">
+                  {docItems.map((doc) => {
+                    const isDocActive = location.pathname === doc.path;
+                    return (
+                      <Link
+                        key={doc.path}
+                        to={doc.path}
+                        onClick={() => setIsSidebarOpen(false)}
+                        className={cn(
+                          'block px-3 py-2 rounded-lg text-sm',
+                          'transition-colors',
+                          isDocActive
+                            ? 'bg-primary text-primary-foreground'
+                            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                        )}
+                      >
+                        {doc.label}
+                      </Link>
+                    );
+                  })}
+                </CollapsibleContent>
+              </Collapsible>
+            </>
+          )}
         </nav>
 
         {/* User Section */}

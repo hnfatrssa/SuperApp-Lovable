@@ -34,6 +34,10 @@ import NewsAdminPage from "./pages/admin/NewsAdminPage";
 import NavigationPage from "./pages/admin/NavigationPage";
 import NotificationsAdminPage from "./pages/admin/NotificationsAdminPage";
 import UsersPage from "./pages/admin/UsersPage";
+import UserManualAppPage from "./pages/admin/docs/UserManualAppPage";
+import UserManualCMSPage from "./pages/admin/docs/UserManualCMSPage";
+import FDDPage from "./pages/admin/docs/FDDPage";
+import TDDPage from "./pages/admin/docs/TDDPage";
 
 import NotFound from "./pages/NotFound";
 
@@ -78,6 +82,10 @@ const App = () => (
                 <Route path="notifications" element={<NotificationsAdminPage />} />
                 <Route path="navigation" element={<NavigationPage />} />
                 <Route path="users" element={<UsersPage />} />
+                <Route path="docs/user-manual-app" element={<UserManualAppPage />} />
+                <Route path="docs/user-manual-cms" element={<UserManualCMSPage />} />
+                <Route path="docs/fdd" element={<FDDPage />} />
+                <Route path="docs/tdd" element={<TDDPage />} />
               </Route>
 
               {/* Catch-all */}
