@@ -3,24 +3,75 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "@/contexts/AuthContext";
+
+// Layouts
+import { MobileLayout } from "@/layouts/MobileLayout";
+import { AdminLayout } from "@/layouts/AdminLayout";
+
+// Pages - Mobile
 import Index from "./pages/Index";
+import LoginPage from "./pages/mobile/LoginPage";
+import HomePage from "./pages/mobile/HomePage";
+import ServicesPage from "./pages/mobile/ServicesPage";
+import NewsPage from "./pages/mobile/NewsPage";
+import NewsDetailPage from "./pages/mobile/NewsDetailPage";
+import ProfilePage from "./pages/mobile/ProfilePage";
+import FeaturePage from "./pages/mobile/FeaturePage";
+import WebViewPage from "./pages/mobile/WebViewPage";
+
+// Pages - Admin
+import AdminLoginPage from "./pages/admin/AdminLoginPage";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import BannersPage from "./pages/admin/BannersPage";
+import FeaturesPage from "./pages/admin/FeaturesPage";
+import NewsAdminPage from "./pages/admin/NewsAdminPage";
+import NavigationPage from "./pages/admin/NavigationPage";
+
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+    <AuthProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            {/* Entry point */}
+            <Route path="/" element={<Index />} />
+            
+            {/* Mobile App Routes */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route element={<MobileLayout />}>
+              <Route path="/home" element={<HomePage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/news" element={<NewsPage />} />
+              <Route path="/news/:id" element={<NewsDetailPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/profile/:section" element={<ProfilePage />} />
+              <Route path="/feature/:id" element={<FeaturePage />} />
+            </Route>
+            <Route path="/webview" element={<WebViewPage />} />
+
+            {/* Admin CMS Routes */}
+            <Route path="/admin/login" element={<AdminLoginPage />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminDashboard />} />
+              <Route path="banners" element={<BannersPage />} />
+              <Route path="features" element={<FeaturesPage />} />
+              <Route path="news" element={<NewsAdminPage />} />
+              <Route path="navigation" element={<NavigationPage />} />
+            </Route>
+
+            {/* Catch-all */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </AuthProvider>
   </QueryClientProvider>
 );
 

@@ -1,0 +1,311 @@
+// Mock Data for Superapp Shell v0.1
+// This data simulates what would come from the CMS/API
+
+export interface Banner {
+  id: string;
+  title: string;
+  subtitle?: string;
+  imageUrl: string;
+  linkType: 'internal' | 'webview' | 'external';
+  linkTarget: string;
+  isActive: boolean;
+  order: number;
+}
+
+export interface Feature {
+  id: string;
+  label: string;
+  icon: string;
+  description?: string;
+  openType: 'placeholder' | 'webview';
+  target: string;
+  isActive: boolean;
+  order: number;
+}
+
+export interface NewsItem {
+  id: string;
+  title: string;
+  summary: string;
+  content: string;
+  coverImage?: string;
+  publishDate: string;
+  status: 'draft' | 'published';
+}
+
+export interface NavItem {
+  id: string;
+  label: string;
+  icon: string;
+  order: number;
+  destinationType: 'internal' | 'webview';
+  destinationTarget: string;
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  avatar?: string;
+  role: string;
+}
+
+// Sample Banners
+export const mockBanners: Banner[] = [
+  {
+    id: 'banner-1',
+    title: 'Welcome to Your Organization',
+    subtitle: 'Stay connected with the latest updates',
+    imageUrl: '/placeholder.svg',
+    linkType: 'internal',
+    linkTarget: '/news/welcome',
+    isActive: true,
+    order: 1,
+  },
+  {
+    id: 'banner-2',
+    title: 'New Features Available',
+    subtitle: 'Explore what\'s new this month',
+    imageUrl: '/placeholder.svg',
+    linkType: 'internal',
+    linkTarget: '/news/features',
+    isActive: true,
+    order: 2,
+  },
+  {
+    id: 'banner-3',
+    title: 'Important Announcement',
+    subtitle: 'Read the latest guidelines',
+    imageUrl: '/placeholder.svg',
+    linkType: 'internal',
+    linkTarget: '/news/announcement',
+    isActive: true,
+    order: 3,
+  },
+];
+
+// Sample Features
+export const mockFeatures: Feature[] = [
+  {
+    id: 'feature-1',
+    label: 'Directory',
+    icon: 'Users',
+    description: 'Browse member directory',
+    openType: 'placeholder',
+    target: 'directory',
+    isActive: true,
+    order: 1,
+  },
+  {
+    id: 'feature-2',
+    label: 'Documents',
+    icon: 'FileText',
+    description: 'Access shared files',
+    openType: 'placeholder',
+    target: 'documents',
+    isActive: true,
+    order: 2,
+  },
+  {
+    id: 'feature-3',
+    label: 'Calendar',
+    icon: 'Calendar',
+    description: 'View upcoming events',
+    openType: 'placeholder',
+    target: 'calendar',
+    isActive: true,
+    order: 3,
+  },
+  {
+    id: 'feature-4',
+    label: 'Messages',
+    icon: 'MessageSquare',
+    description: 'Internal messaging',
+    openType: 'placeholder',
+    target: 'messages',
+    isActive: true,
+    order: 4,
+  },
+  {
+    id: 'feature-5',
+    label: 'Resources',
+    icon: 'BookOpen',
+    description: 'Learning materials',
+    openType: 'webview',
+    target: 'https://example.com/resources',
+    isActive: true,
+    order: 5,
+  },
+  {
+    id: 'feature-6',
+    label: 'Support',
+    icon: 'HelpCircle',
+    description: 'Get help',
+    openType: 'placeholder',
+    target: 'support',
+    isActive: true,
+    order: 6,
+  },
+];
+
+// Sample News
+export const mockNews: NewsItem[] = [
+  {
+    id: 'news-1',
+    title: 'Welcome to the Platform',
+    summary: 'Get started with our comprehensive guide to all features and services available to you.',
+    content: `
+# Welcome to the Platform
+
+We're excited to have you here! This platform is designed to help you stay connected and productive.
+
+## Getting Started
+
+1. **Explore Features** - Check out all available services in the home screen
+2. **Update Your Profile** - Add your information and preferences
+3. **Stay Updated** - Enable notifications to never miss important updates
+
+## Need Help?
+
+Visit our Support section or reach out to the admin team.
+    `,
+    coverImage: '/placeholder.svg',
+    publishDate: '2026-01-01',
+    status: 'published',
+  },
+  {
+    id: 'news-2',
+    title: 'New Features This Month',
+    summary: 'Discover the latest improvements and additions to enhance your experience.',
+    content: `
+# New Features This Month
+
+We've been working hard to improve your experience. Here's what's new:
+
+## Enhanced Directory
+- Better search functionality
+- Profile cards with quick actions
+
+## Improved Documents
+- Folder organization
+- Quick preview support
+
+## Performance Updates
+- Faster loading times
+- Improved offline support
+    `,
+    coverImage: '/placeholder.svg',
+    publishDate: '2025-12-28',
+    status: 'published',
+  },
+  {
+    id: 'news-3',
+    title: 'Important Guidelines Update',
+    summary: 'Please review the updated community guidelines and best practices.',
+    content: `
+# Important Guidelines Update
+
+We've updated our community guidelines to ensure a better experience for everyone.
+
+## Key Changes
+
+- Updated communication policies
+- New resource sharing guidelines
+- Enhanced privacy protections
+
+Please take a moment to review these changes.
+    `,
+    coverImage: '/placeholder.svg',
+    publishDate: '2025-12-25',
+    status: 'published',
+  },
+  {
+    id: 'news-4',
+    title: 'Scheduled Maintenance Notice',
+    summary: 'Brief maintenance window scheduled for system improvements.',
+    content: `
+# Scheduled Maintenance
+
+We will be performing routine maintenance to improve system performance.
+
+**Date:** January 5, 2026
+**Time:** 2:00 AM - 4:00 AM (UTC)
+
+During this time, some services may be temporarily unavailable.
+    `,
+    publishDate: '2025-12-20',
+    status: 'published',
+  },
+];
+
+// Sample Navigation Items
+export const mockNavItems: NavItem[] = [
+  {
+    id: 'nav-1',
+    label: 'Home',
+    icon: 'Home',
+    order: 1,
+    destinationType: 'internal',
+    destinationTarget: '/',
+  },
+  {
+    id: 'nav-2',
+    label: 'Services',
+    icon: 'Grid3X3',
+    order: 2,
+    destinationType: 'internal',
+    destinationTarget: '/services',
+  },
+  {
+    id: 'nav-3',
+    label: 'News',
+    icon: 'Newspaper',
+    order: 3,
+    destinationType: 'internal',
+    destinationTarget: '/news',
+  },
+  {
+    id: 'nav-4',
+    label: 'Profile',
+    icon: 'User',
+    order: 4,
+    destinationType: 'internal',
+    destinationTarget: '/profile',
+  },
+];
+
+// Sample User
+export const mockUser: User = {
+  id: 'user-1',
+  name: 'Alex Johnson',
+  email: 'alex.johnson@organization.com',
+  avatar: undefined,
+  role: 'Member',
+};
+
+// Admin-specific mock data
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  role: 'admin' | 'editor' | 'viewer';
+}
+
+export const mockAdminUser: AdminUser = {
+  id: 'admin-1',
+  name: 'Admin User',
+  email: 'admin@organization.com',
+  role: 'admin',
+};
+
+// Statistics for admin dashboard
+export const mockStats = {
+  totalBanners: mockBanners.length,
+  activeBanners: mockBanners.filter(b => b.isActive).length,
+  totalFeatures: mockFeatures.length,
+  activeFeatures: mockFeatures.filter(f => f.isActive).length,
+  totalNews: mockNews.length,
+  publishedNews: mockNews.filter(n => n.status === 'published').length,
+  totalUsers: 156,
+  activeUsers: 89,
+};
