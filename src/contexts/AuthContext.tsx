@@ -25,6 +25,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     { email: 'features@superapp.com', password: 'features123', role: 'Features & Nav Admin' },
   ];
 
+  const normalizeEmail = (email: string) => email.trim().toLowerCase();
+  const userIdFromEmail = (email: string) => `user-${normalizeEmail(email)}`;
+  const adminIdFromEmail = (email: string) => `admin-${normalizeEmail(email)}`;
+
   const login = useCallback(async (email: string, password: string): Promise<boolean> => {
     // Demo credentials for user login
     const validCredentials = [
@@ -38,16 +42,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     if (isValid) {
       await new Promise(resolve => setTimeout(resolve, 500));
-      setUser({ ...mockUser, email });
-      
+      setUser({ ...mockUser, id: userIdFromEmail(email), email: normalizeEmail(email) });
+
       // Also set admin user if logging in with admin credentials
       const adminCred = adminCredentials.find(
         cred => cred.email === email && cred.password === password
       );
       if (adminCred) {
-        setAdminUser({ ...mockAdminUser, email: adminCred.email, role: adminCred.role });
+        setAdminUser({
+          ...mockAdminUser,
+          id: adminIdFromEmail(adminCred.email),
+          email: normalizeEmail(adminCred.email),
+          role: adminCred.role,
+        });
       }
-      
+
       return true;
     }
     return false;
@@ -60,7 +69,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     if (validAdmin) {
       await new Promise(resolve => setTimeout(resolve, 500));
-      setAdminUser({ ...mockAdminUser, email: validAdmin.email, role: validAdmin.role });
+      setAdminUser({
+        ...mockAdminUser,
+        id: adminIdFromEmail(validAdmin.email),
+        email: normalizeEmail(validAdmin.email),
+        role: validAdmin.role,
+      });
       return true;
     }
     return false;
