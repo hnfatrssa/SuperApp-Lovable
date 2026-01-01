@@ -11,7 +11,7 @@ interface NewsListProps {
 }
 
 export function NewsList({ 
-  title = "Latest Updates",
+  title = "Latest News",
   limit,
   showViewAll = true
 }: NewsListProps) {
