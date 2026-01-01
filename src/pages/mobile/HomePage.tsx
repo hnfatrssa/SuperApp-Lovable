@@ -16,7 +16,7 @@ export default function HomePage() {
         <FeatureGrid title="" />
 
         {/* News List */}
-        <NewsList title="Latest Updates" limit={3} />
+        <NewsList title="Latest News" limit={3} />
       </main>
     </div>
   );
