@@ -133,9 +133,7 @@ export default function ProfilePage() {
           <p className="text-xs text-muted-foreground">
             SuperApp Shell v1.0
           </p>
-          <p className="text-xs text-muted-foreground/50 mt-1">
-            Built with Lovable
-          </p>
+          
         </div>
       </main>
     </div>;
