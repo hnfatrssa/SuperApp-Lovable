@@ -309,7 +309,7 @@ export const mockNavItems: NavItem[] = [
     iconType: 'lucide',
     order: 1,
     destinationType: 'internal',
-    destinationTarget: '/',
+    destinationTarget: '/home',
   },
   {
     id: 'nav-2',
