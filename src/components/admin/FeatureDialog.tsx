@@ -66,9 +66,8 @@ const colorOptions = [
 ];
 
 const shapeOptions: { name: string; value: Feature['iconShape']; className: string }[] = [
-  { name: 'Rounded', value: 'rounded', className: 'rounded-xl' },
   { name: 'Circle', value: 'circle', className: 'rounded-full' },
-  { name: 'Square', value: 'square', className: 'rounded-md' },
+  { name: 'Square', value: 'square', className: 'rounded-lg' },
 ];
 
 interface FeatureDialogProps {
@@ -85,7 +84,7 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
     icon: 'Users',
     iconType: 'lucide' as Feature['iconType'],
     iconColor: '#8B5CF6',
-    iconShape: 'rounded' as Feature['iconShape'],
+    iconShape: 'circle' as Feature['iconShape'],
     description: '',
     openType: 'placeholder' as Feature['openType'],
     target: '',
@@ -100,7 +99,7 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
         icon: feature.icon,
         iconType: feature.iconType || 'lucide',
         iconColor: feature.iconColor || '#8B5CF6',
-        iconShape: feature.iconShape || 'rounded',
+        iconShape: feature.iconShape || 'circle',
         description: feature.description || '',
         openType: feature.openType,
         target: feature.target,
@@ -113,7 +112,7 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
         icon: 'Users',
         iconType: 'lucide',
         iconColor: '#8B5CF6',
-        iconShape: 'rounded',
+        iconShape: 'circle',
         description: '',
         openType: 'placeholder',
         target: '',
@@ -160,9 +159,8 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
 
   const getShapeClassName = (shape: Feature['iconShape']) => {
     switch (shape) {
-      case 'circle': return 'rounded-full';
-      case 'square': return 'rounded-md';
-      default: return 'rounded-xl';
+      case 'square': return 'rounded-lg';
+      default: return 'rounded-full';
     }
   };
 
