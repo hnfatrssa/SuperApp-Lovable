@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
-import { Loader2, Eye, EyeOff } from 'lucide-react';
+import { Loader2, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -24,7 +24,7 @@ export default function LoginPage() {
     try {
       const success = await login(email, password);
       if (success) {
-        navigate('/');
+        navigate('/home');
       } else {
         setError('Invalid credentials. Please try again.');
       }
@@ -36,103 +36,125 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      {/* Header decoration */}
-      <div className="h-48 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent relative overflow-hidden">
-        <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-primary/10" />
-        <div className="absolute top-8 -right-4 w-32 h-32 rounded-full bg-primary/5" />
-      </div>
+    <div className="min-h-screen flex flex-col bg-background safe-top safe-bottom">
+      {/* Mobile Header */}
+      <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b border-border">
+        <div className="flex items-center gap-3 p-4">
+          <button
+            onClick={() => navigate(-1)}
+            className="p-2 -ml-2 rounded-lg hover:bg-muted transition-colors touch-feedback"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          <h1 className="text-lg font-semibold text-foreground">Sign In</h1>
+        </div>
+      </header>
 
-      <div className="flex-1 px-6 -mt-12">
+      {/* Content */}
+      <div className="flex-1 px-4 py-6">
         {/* Logo/Brand */}
-        <div className="mb-8">
+        <div className="mb-8 text-center">
           <div className={cn(
-            'w-16 h-16 rounded-2xl flex items-center justify-center mb-4',
-            'bg-primary text-primary-foreground shadow-lg'
+            'w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4',
+            'bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-lg'
           )}>
-            <span className="text-2xl font-bold">S</span>
+            <span className="text-3xl font-bold">S</span>
           </div>
-          <h1 className="text-2xl font-bold text-foreground">Welcome back</h1>
-          <p className="text-muted-foreground mt-1">Sign in to continue</p>
+          <h2 className="text-xl font-bold text-foreground">Welcome back</h2>
+          <p className="text-sm text-muted-foreground mt-1">Sign in to continue to your account</p>
         </div>
 
         {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="email" className="text-sm font-medium">
-              Email
-            </Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="you@organization.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="h-12 rounded-xl"
-              disabled={isLoading}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="password" className="text-sm font-medium">
-              Password
-            </Label>
-            <div className="relative">
+        <div className="bg-card rounded-2xl p-5 shadow-card border border-border">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="email" className="text-sm font-medium">
+                Email
+              </Label>
               <Input
-                id="password"
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                id="email"
+                type="email"
+                placeholder="you@organization.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 required
-                className="h-12 rounded-xl pr-12"
+                className="h-12 rounded-xl"
                 disabled={isLoading}
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              >
-                {showPassword ? (
-                  <EyeOff className="w-5 h-5" />
-                ) : (
-                  <Eye className="w-5 h-5" />
-                )}
-              </button>
             </div>
-          </div>
 
-          {error && (
-            <p className="text-sm text-destructive text-center">{error}</p>
-          )}
+            <div className="space-y-2">
+              <Label htmlFor="password" className="text-sm font-medium">
+                Password
+              </Label>
+              <div className="relative">
+                <Input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className="h-12 rounded-xl pr-12"
+                  disabled={isLoading}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground touch-feedback"
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-5 h-5" />
+                  ) : (
+                    <Eye className="w-5 h-5" />
+                  )}
+                </button>
+              </div>
+            </div>
 
-          <Button
-            type="submit"
-            className="w-full h-12 rounded-xl text-base font-medium"
-            disabled={isLoading}
-          >
-            {isLoading ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Signing in...
-              </>
-            ) : (
-              'Sign In'
+            {error && (
+              <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/20">
+                <p className="text-sm text-destructive text-center">{error}</p>
+              </div>
             )}
-          </Button>
-        </form>
+
+            <Button
+              type="submit"
+              className="w-full h-12 rounded-xl text-base font-medium"
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Signing in...
+                </>
+              ) : (
+                'Sign In'
+              )}
+            </Button>
+          </form>
+        </div>
 
         {/* Demo credentials hint */}
-        <div className="mt-8 p-4 bg-muted/50 rounded-xl border border-border">
+        <div className="mt-6 p-4 bg-muted/50 rounded-xl border border-border">
           <p className="text-xs text-muted-foreground text-center">
             <span className="font-medium">Demo:</span> Use any email and password to sign in
           </p>
         </div>
+
+        {/* Skip login */}
+        <div className="mt-4 text-center">
+          <button
+            onClick={() => navigate('/home')}
+            className="text-sm text-primary font-medium touch-feedback"
+          >
+            Continue as guest
+          </button>
+        </div>
       </div>
 
       {/* Footer */}
-      <div className="p-6 text-center">
+      <div className="p-4 text-center safe-bottom">
         <p className="text-xs text-muted-foreground">
           Superapp Shell v0.1
         </p>
