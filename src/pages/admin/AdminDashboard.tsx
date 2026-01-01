@@ -153,10 +153,13 @@ export default function AdminDashboard() {
             <h2 className="text-lg font-semibold text-foreground">App Preview</h2>
           </div>
           <div className="bg-muted rounded-lg p-4 text-center">
-            <div className="w-32 h-56 mx-auto bg-background rounded-2xl shadow-lg border-4 border-foreground/10 flex items-center justify-center">
-              <div className="text-xs text-muted-foreground">
-                Mobile Preview
-              </div>
+            <div className="w-32 h-56 mx-auto bg-background rounded-2xl shadow-lg border-4 border-foreground/10 overflow-hidden">
+              <iframe 
+                src="/home"
+                className="w-full h-full border-0"
+                title="Mobile App Preview"
+                style={{ transform: 'scale(0.4)', transformOrigin: 'top left', width: '250%', height: '250%' }}
+              />
             </div>
             <a 
               href="/home" 
