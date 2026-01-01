@@ -23,7 +23,7 @@ const sidebarItems = [
   { icon: Grid3X3, label: 'Features', path: '/admin/features', roles: ['Super Admin', 'Features & Nav Admin'] },
   { icon: Newspaper, label: 'News', path: '/admin/news', roles: ['Super Admin', 'Banner & News Admin'] },
   { icon: Navigation, label: 'Navigation', path: '/admin/navigation', roles: ['Super Admin', 'Features & Nav Admin'] },
-  { icon: Bell, label: 'Notifications', path: '/admin/notifications', roles: ['Super Admin', 'Banner & News Admin'] },
+  { icon: Bell, label: 'Notifications', path: '/admin/notifications', roles: ['Super Admin'] },
   { icon: Users, label: 'Users', path: '/admin/users', roles: ['Super Admin'] },
 ];
 
