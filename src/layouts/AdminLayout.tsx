@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
 const sidebarItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', path: '/admin', roles: ['Super Admin', 'Banner & News Admin', 'Features & Nav Admin'] },
+  { icon: LayoutDashboard, label: 'Dashboard', path: '/admin', roles: ['Super Admin'] },
   { icon: Image, label: 'Banners', path: '/admin/banners', roles: ['Super Admin', 'Banner & News Admin'] },
   { icon: Grid3X3, label: 'Features', path: '/admin/features', roles: ['Super Admin', 'Features & Nav Admin'] },
   { icon: Newspaper, label: 'News', path: '/admin/news', roles: ['Super Admin', 'Banner & News Admin'] },
