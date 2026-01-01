@@ -36,6 +36,13 @@ function useAdminTheme() {
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
     localStorage.setItem('admin-theme', theme);
+
+    // Restore app theme when leaving admin area
+    return () => {
+      const appTheme = localStorage.getItem('app-theme') || 'light';
+      root.classList.remove('light', 'dark');
+      root.classList.add(appTheme);
+    };
   }, [theme]);
 
   const toggleTheme = () => {
