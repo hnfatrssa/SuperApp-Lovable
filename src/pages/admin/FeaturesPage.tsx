@@ -1,0 +1,118 @@
+import { useState } from 'react';
+import { Plus, Pencil, Trash2, Eye, EyeOff } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { mockFeatures, type Feature } from '@/lib/mock-data';
+import { cn } from '@/lib/utils';
+
+export default function FeaturesPage() {
+  const [features, setFeatures] = useState<Feature[]>(mockFeatures);
+
+  const toggleActive = (id: string) => {
+    setFeatures(prev => prev.map(f => 
+      f.id === id ? { ...f, isActive: !f.isActive } : f
+    ));
+  };
+
+  const deleteFeature = (id: string) => {
+    if (confirm('Are you sure you want to delete this feature?')) {
+      setFeatures(prev => prev.filter(f => f.id !== id));
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-foreground">Features</h1>
+          <p className="text-muted-foreground mt-1">
+            Manage quick access features on the home screen
+          </p>
+        </div>
+        <Button className="gap-2">
+          <Plus className="w-4 h-4" />
+          Add Feature
+        </Button>
+      </div>
+
+      {/* Features Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {features.sort((a, b) => a.order - b.order).map((feature) => (
+          <div
+            key={feature.id}
+            className={cn(
+              'bg-card rounded-xl border border-border p-5',
+              'hover:shadow-md transition-shadow'
+            )}
+          >
+            <div className="flex items-start justify-between mb-3">
+              <div className={cn(
+                'w-12 h-12 rounded-xl flex items-center justify-center',
+                'bg-primary/10 text-primary'
+              )}>
+                <span className="text-lg">{feature.icon.slice(0, 2)}</span>
+              </div>
+              
+              <div className="flex items-center gap-1">
+                <Button variant="ghost" size="icon" className="h-8 w-8">
+                  <Pencil className="w-4 h-4" />
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-8 w-8 text-destructive hover:text-destructive"
+                  onClick={() => deleteFeature(feature.id)}
+                >
+                  <Trash2 className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+
+            <h3 className="font-semibold text-foreground mb-1">{feature.label}</h3>
+            {feature.description && (
+              <p className="text-sm text-muted-foreground mb-3">{feature.description}</p>
+            )}
+
+            <div className="flex items-center justify-between pt-3 border-t border-border">
+              <span className={cn(
+                'inline-flex items-center px-2 py-1 rounded-md text-xs font-medium',
+                feature.openType === 'placeholder' && 'bg-blue-500/10 text-blue-600',
+                feature.openType === 'webview' && 'bg-purple-500/10 text-purple-600',
+              )}>
+                {feature.openType}
+              </span>
+
+              <button
+                onClick={() => toggleActive(feature.id)}
+                className={cn(
+                  'inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium transition-colors',
+                  feature.isActive 
+                    ? 'bg-green-500/10 text-green-600' 
+                    : 'bg-muted text-muted-foreground'
+                )}
+              >
+                {feature.isActive ? (
+                  <>
+                    <Eye className="w-3 h-3" />
+                    Active
+                  </>
+                ) : (
+                  <>
+                    <EyeOff className="w-3 h-3" />
+                    Hidden
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {features.length === 0 && (
+        <div className="bg-card rounded-xl border border-border p-12 text-center">
+          <p className="text-muted-foreground">No features yet. Create your first feature.</p>
+        </div>
+      )}
+    </div>
+  );
+}
