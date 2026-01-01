@@ -78,24 +78,24 @@ export default function AdminDashboard() {
       <QuickGuide title="Dashboard Guide" tips={dashboardTips} />
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {statsCards.map((stat) => (
           <div
             key={stat.label}
-            className="bg-card rounded-xl p-5 shadow-card border border-border"
+            className="bg-card rounded-xl p-6 shadow-card border border-border"
           >
-            <div className="flex items-start justify-between">
+            <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
-                <p className="text-2xl font-bold text-foreground mt-1">
+                <p className="text-sm text-muted-foreground mb-2">{stat.label}</p>
+                <p className="text-3xl font-bold text-foreground">
                   {stat.value}
-                  <span className="text-sm font-normal text-muted-foreground">
+                  <span className="text-base font-normal text-muted-foreground">
                     /{stat.total}
                   </span>
                 </p>
               </div>
-              <div className={cn('w-10 h-10 rounded-lg flex items-center justify-center', stat.bg)}>
-                <stat.icon className={cn('w-5 h-5', stat.color)} />
+              <div className={cn('w-12 h-12 rounded-xl flex items-center justify-center', stat.bg)}>
+                <stat.icon className={cn('w-6 h-6', stat.color)} />
               </div>
             </div>
           </div>
