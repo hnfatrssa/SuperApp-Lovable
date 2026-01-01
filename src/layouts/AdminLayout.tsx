@@ -18,13 +18,13 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
 const sidebarItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', path: '/admin' },
-  { icon: Image, label: 'Banners', path: '/admin/banners' },
-  { icon: Grid3X3, label: 'Features', path: '/admin/features' },
-  { icon: Newspaper, label: 'News', path: '/admin/news' },
-  { icon: Navigation, label: 'Navigation', path: '/admin/navigation' },
-  { icon: Bell, label: 'Notifications', path: '/admin/notifications' },
-  { icon: Users, label: 'Users', path: '/admin/users' },
+  { icon: LayoutDashboard, label: 'Dashboard', path: '/admin', roles: ['Super Admin', 'Banner & News Admin', 'Features & Nav Admin'] },
+  { icon: Image, label: 'Banners', path: '/admin/banners', roles: ['Super Admin', 'Banner & News Admin'] },
+  { icon: Grid3X3, label: 'Features', path: '/admin/features', roles: ['Super Admin', 'Features & Nav Admin'] },
+  { icon: Newspaper, label: 'News', path: '/admin/news', roles: ['Super Admin', 'Banner & News Admin'] },
+  { icon: Navigation, label: 'Navigation', path: '/admin/navigation', roles: ['Super Admin', 'Features & Nav Admin'] },
+  { icon: Bell, label: 'Notifications', path: '/admin/notifications', roles: ['Super Admin', 'Banner & News Admin'] },
+  { icon: Users, label: 'Users', path: '/admin/users', roles: ['Super Admin'] },
 ];
 
 export function AdminLayout() {
@@ -70,28 +70,30 @@ export function AdminLayout() {
 
         {/* Navigation */}
         <nav className="p-4 space-y-1">
-          {sidebarItems.map((item) => {
-            const isActive = location.pathname === item.path || 
-              (item.path !== '/admin' && location.pathname.startsWith(item.path));
-            
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={() => setIsSidebarOpen(false)}
-                className={cn(
-                  'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium',
-                  'transition-colors',
-                  isActive 
-                    ? 'bg-primary text-primary-foreground' 
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                )}
-              >
-                <item.icon className="w-5 h-5" />
-                {item.label}
-              </Link>
-            );
-          })}
+          {sidebarItems
+            .filter(item => item.roles.includes(adminUser?.role || ''))
+            .map((item) => {
+              const isActive = location.pathname === item.path || 
+                (item.path !== '/admin' && location.pathname.startsWith(item.path));
+              
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setIsSidebarOpen(false)}
+                  className={cn(
+                    'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium',
+                    'transition-colors',
+                    isActive 
+                      ? 'bg-primary text-primary-foreground' 
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  )}
+                >
+                  <item.icon className="w-5 h-5" />
+                  {item.label}
+                </Link>
+              );
+            })}
         </nav>
 
         {/* User Section */}
@@ -104,8 +106,13 @@ export function AdminLayout() {
               <p className="text-sm font-semibold text-foreground truncate">
                 {adminUser?.name || 'Admin'}
               </p>
-              <span className="inline-flex px-1.5 py-0.5 text-xs rounded bg-red-500/10 text-red-600 font-medium">
-                Super Admin
+              <span className={cn(
+                "inline-flex px-1.5 py-0.5 text-xs rounded font-medium",
+                adminUser?.role === 'Super Admin' && "bg-red-500/10 text-red-600",
+                adminUser?.role === 'Banner & News Admin' && "bg-amber-500/10 text-amber-600",
+                adminUser?.role === 'Features & Nav Admin' && "bg-emerald-500/10 text-emerald-600"
+              )}>
+                {adminUser?.role || 'Admin'}
               </span>
             </div>
           </div>

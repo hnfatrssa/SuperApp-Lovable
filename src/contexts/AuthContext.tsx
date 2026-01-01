@@ -18,13 +18,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [adminUser, setAdminUser] = useState<AdminUser | null>(null);
 
+  // Admin credentials mapping
+  const adminCredentials = [
+    { email: 'admin@superapp.com', password: 'admin123', role: 'Super Admin' },
+    { email: 'banner@superapp.com', password: 'banner123', role: 'Banner & News Admin' },
+    { email: 'features@superapp.com', password: 'features123', role: 'Features & Nav Admin' },
+  ];
+
   const login = useCallback(async (email: string, password: string): Promise<boolean> => {
     // Demo credentials for user login
     const validCredentials = [
       { email: 'demo@superapp.com', password: 'demo123' },
-      { email: 'admin@superapp.com', password: 'admin123' },
-      { email: 'banner@superapp.com', password: 'banner123' },
-      { email: 'features@superapp.com', password: 'features123' },
+      ...adminCredentials.map(c => ({ email: c.email, password: c.password })),
     ];
 
     const isValid = validCredentials.some(
@@ -34,19 +39,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (isValid) {
       await new Promise(resolve => setTimeout(resolve, 500));
       setUser({ ...mockUser, email });
+      
+      // Also set admin user if logging in with admin credentials
+      const adminCred = adminCredentials.find(
+        cred => cred.email === email && cred.password === password
+      );
+      if (adminCred) {
+        setAdminUser({ ...mockAdminUser, email: adminCred.email, role: adminCred.role });
+      }
+      
       return true;
     }
     return false;
   }, []);
 
   const adminLogin = useCallback(async (email: string, password: string): Promise<boolean> => {
-    // Demo credentials for admin portal
-    const adminCredentials = [
-      { email: 'admin@superapp.com', password: 'admin123', role: 'Super Admin' },
-      { email: 'banner@superapp.com', password: 'banner123', role: 'Banner & News Admin' },
-      { email: 'features@superapp.com', password: 'features123', role: 'Features & Nav Admin' },
-    ];
-
     const validAdmin = adminCredentials.find(
       cred => cred.email === email && cred.password === password
     );
