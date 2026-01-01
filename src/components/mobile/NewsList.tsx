@@ -1,23 +1,22 @@
 import { useNavigate } from 'react-router-dom';
 import { ChevronRight, Calendar } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { mockNews, type NewsItem } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
 import { format } from 'date-fns';
 
 interface NewsListProps {
-  news?: NewsItem[];
   title?: string;
   limit?: number;
   showViewAll?: boolean;
 }
 
 export function NewsList({ 
-  news = mockNews, 
   title = "Latest Updates",
   limit,
   showViewAll = true
 }: NewsListProps) {
   const navigate = useNavigate();
+  const { news } = useCMS();
 
   const publishedNews = news
     .filter(n => n.status === 'published')

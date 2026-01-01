@@ -13,7 +13,8 @@ import {
   type LucideIcon 
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { mockFeatures, type Feature } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
+import type { Feature } from '@/lib/mock-data';
 
 const iconMap: Record<string, LucideIcon> = {
   Users,
@@ -39,15 +40,14 @@ const featureColors = [
 ];
 
 interface FeatureGridProps {
-  features?: Feature[];
   title?: string;
 }
 
 export function FeatureGrid({ 
-  features = mockFeatures, 
   title = "Quick Access" 
 }: FeatureGridProps) {
   const navigate = useNavigate();
+  const { features } = useCMS();
 
   const activeFeatures = features.filter(f => f.isActive).sort((a, b) => a.order - b.order);
 

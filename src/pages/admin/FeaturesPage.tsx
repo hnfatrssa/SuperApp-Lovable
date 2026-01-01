@@ -1,24 +1,26 @@
 import { useState } from 'react';
 import { Plus, Pencil, Trash2, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { mockFeatures, type Feature } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
+import type { Feature } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { FeatureDialog } from '@/components/admin/FeatureDialog';
 
 export default function FeaturesPage() {
-  const [features, setFeatures] = useState<Feature[]>(mockFeatures);
+  const { features, updateFeature, deleteFeature: removeFeature, addFeature } = useCMS();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingFeature, setEditingFeature] = useState<Feature | null>(null);
 
   const toggleActive = (id: string) => {
-    setFeatures(prev => prev.map(f => 
-      f.id === id ? { ...f, isActive: !f.isActive } : f
-    ));
+    const feature = features.find(f => f.id === id);
+    if (feature) {
+      updateFeature(id, { isActive: !feature.isActive });
+    }
   };
 
-  const deleteFeature = (id: string) => {
+  const handleDelete = (id: string) => {
     if (confirm('Are you sure you want to delete this feature?')) {
-      setFeatures(prev => prev.filter(f => f.id !== id));
+      removeFeature(id);
     }
   };
 
@@ -34,15 +36,9 @@ export default function FeaturesPage() {
 
   const handleSave = (featureData: Omit<Feature, 'id'> & { id?: string }) => {
     if (featureData.id) {
-      setFeatures(prev => prev.map(f => 
-        f.id === featureData.id ? { ...f, ...featureData } as Feature : f
-      ));
+      updateFeature(featureData.id, featureData);
     } else {
-      const newFeature: Feature = {
-        ...featureData,
-        id: `feature-${Date.now()}`,
-      };
-      setFeatures(prev => [...prev, newFeature]);
+      addFeature(featureData as Omit<Feature, 'id'>);
     }
   };
 
@@ -64,7 +60,7 @@ export default function FeaturesPage() {
 
       {/* Features Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {features.sort((a, b) => a.order - b.order).map((feature) => (
+        {[...features].sort((a, b) => a.order - b.order).map((feature) => (
           <div
             key={feature.id}
             className={cn(
@@ -92,7 +88,7 @@ export default function FeaturesPage() {
                   variant="ghost" 
                   size="icon" 
                   className="h-8 w-8 text-destructive hover:text-destructive"
-                  onClick={() => deleteFeature(feature.id)}
+                  onClick={() => handleDelete(feature.id)}
                 >
                   <Trash2 className="w-4 h-4" />
                 </Button>

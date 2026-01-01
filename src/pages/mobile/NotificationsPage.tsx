@@ -1,8 +1,8 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Bell, Info, AlertTriangle, CheckCircle, AlertCircle, LogIn } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { mockNotifications, type Notification } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
+import type { Notification } from '@/lib/mock-data';
 import { formatDistanceToNow } from 'date-fns';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -23,7 +23,7 @@ const typeColors = {
 export default function NotificationsPage() {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
-  const [notifications, setNotifications] = useState<Notification[]>(mockNotifications);
+  const { notifications, markNotificationAsRead, markAllNotificationsAsRead } = useCMS();
 
   // Require login for notifications
   if (!isAuthenticated) {
@@ -69,18 +69,8 @@ export default function NotificationsPage() {
 
   const unreadCount = notifications.filter(n => !n.isRead).length;
 
-  const markAsRead = (id: string) => {
-    setNotifications(prev => prev.map(n => 
-      n.id === id ? { ...n, isRead: true } : n
-    ));
-  };
-
-  const markAllAsRead = () => {
-    setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
-  };
-
   const handleNotificationClick = (notification: Notification) => {
-    markAsRead(notification.id);
+    markNotificationAsRead(notification.id);
     
     if (notification.linkType === 'internal' && notification.linkTarget) {
       navigate(notification.linkTarget);
@@ -113,7 +103,7 @@ export default function NotificationsPage() {
           
           {unreadCount > 0 && (
             <button
-              onClick={markAllAsRead}
+              onClick={markAllNotificationsAsRead}
               className="text-sm text-primary font-medium"
             >
               Mark all read
@@ -130,7 +120,7 @@ export default function NotificationsPage() {
             <p className="text-muted-foreground">No notifications yet</p>
           </div>
         ) : (
-          notifications
+          [...notifications]
             .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
             .map((notification) => {
               const IconComponent = typeIcons[notification.type];

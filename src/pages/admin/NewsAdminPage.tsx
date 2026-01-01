@@ -1,25 +1,27 @@
 import { useState } from 'react';
 import { Plus, Pencil, Trash2, Eye, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { mockNews, type NewsItem } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
+import type { NewsItem } from '@/lib/mock-data';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { NewsDialog } from '@/components/admin/NewsDialog';
 
 export default function NewsAdminPage() {
-  const [news, setNews] = useState<NewsItem[]>(mockNews);
+  const { news, updateNews, deleteNews: removeNews, addNews } = useCMS();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingNews, setEditingNews] = useState<NewsItem | null>(null);
 
   const toggleStatus = (id: string) => {
-    setNews(prev => prev.map(n => 
-      n.id === id ? { ...n, status: n.status === 'published' ? 'draft' : 'published' } : n
-    ));
+    const item = news.find(n => n.id === id);
+    if (item) {
+      updateNews(id, { status: item.status === 'published' ? 'draft' : 'published' });
+    }
   };
 
-  const deleteNews = (id: string) => {
+  const handleDelete = (id: string) => {
     if (confirm('Are you sure you want to delete this article?')) {
-      setNews(prev => prev.filter(n => n.id !== id));
+      removeNews(id);
     }
   };
 
@@ -35,15 +37,9 @@ export default function NewsAdminPage() {
 
   const handleSave = (newsData: Omit<NewsItem, 'id'> & { id?: string }) => {
     if (newsData.id) {
-      setNews(prev => prev.map(n => 
-        n.id === newsData.id ? { ...n, ...newsData } as NewsItem : n
-      ));
+      updateNews(newsData.id, newsData);
     } else {
-      const newNews: NewsItem = {
-        ...newsData,
-        id: `news-${Date.now()}`,
-      };
-      setNews(prev => [...prev, newNews]);
+      addNews(newsData as Omit<NewsItem, 'id'>);
     }
   };
 
@@ -66,7 +62,7 @@ export default function NewsAdminPage() {
       {/* News List */}
       <div className="bg-card rounded-xl border border-border overflow-hidden">
         <div className="divide-y divide-border">
-          {news.sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()).map((item) => (
+          {[...news].sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()).map((item) => (
             <div 
               key={item.id}
               className="p-5 hover:bg-muted/30 transition-colors"
@@ -102,7 +98,7 @@ export default function NewsAdminPage() {
                         variant="ghost" 
                         size="icon" 
                         className="h-8 w-8 text-destructive hover:text-destructive"
-                        onClick={() => deleteNews(item.id)}
+                        onClick={() => handleDelete(item.id)}
                       >
                         <Trash2 className="w-4 h-4" />
                       </Button>

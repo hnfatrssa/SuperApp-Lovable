@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Plus, Pencil, Trash2, Send, Bell } from 'lucide-react';
+import { Plus, Pencil, Trash2, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { mockNotifications, type Notification } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
+import type { Notification } from '@/lib/mock-data';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { NotificationDialog } from '@/components/admin/NotificationDialog';
@@ -14,13 +15,13 @@ const typeColors = {
 };
 
 export default function NotificationsAdminPage() {
-  const [notifications, setNotifications] = useState<Notification[]>(mockNotifications);
+  const { notifications, updateNotification, deleteNotification: removeNotification, addNotification } = useCMS();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingNotification, setEditingNotification] = useState<Notification | null>(null);
 
-  const deleteNotification = (id: string) => {
+  const handleDelete = (id: string) => {
     if (confirm('Are you sure you want to delete this notification?')) {
-      setNotifications(prev => prev.filter(n => n.id !== id));
+      removeNotification(id);
     }
   };
 
@@ -36,16 +37,9 @@ export default function NotificationsAdminPage() {
 
   const handleSave = (notificationData: Omit<Notification, 'id'> & { id?: string }) => {
     if (notificationData.id) {
-      setNotifications(prev => prev.map(n => 
-        n.id === notificationData.id ? { ...n, ...notificationData } as Notification : n
-      ));
+      updateNotification(notificationData.id, notificationData);
     } else {
-      const newNotification: Notification = {
-        ...notificationData,
-        id: `notif-${Date.now()}`,
-        isRead: false,
-      };
-      setNotifications(prev => [...prev, newNotification]);
+      addNotification({ ...notificationData, isRead: false } as Omit<Notification, 'id'>);
     }
   };
 
@@ -68,7 +62,7 @@ export default function NotificationsAdminPage() {
       {/* Notifications List */}
       <div className="bg-card rounded-xl border border-border overflow-hidden">
         <div className="divide-y divide-border">
-          {notifications
+          {[...notifications]
             .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
             .map((notification) => (
               <div 
@@ -102,7 +96,7 @@ export default function NotificationsAdminPage() {
                           variant="ghost" 
                           size="icon" 
                           className="h-8 w-8 text-destructive hover:text-destructive"
-                          onClick={() => deleteNotification(notification.id)}
+                          onClick={() => handleDelete(notification.id)}
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>
