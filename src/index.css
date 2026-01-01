@@ -215,4 +215,58 @@
   .touch-feedback {
     @apply transition-all duration-150 active:scale-[0.98] active:opacity-80;
   }
+
+  /* TipTap Prose Styles */
+  .prose {
+    @apply text-foreground;
+  }
+  .prose h1 {
+    @apply text-2xl font-bold mb-4 mt-6;
+  }
+  .prose h2 {
+    @apply text-xl font-semibold mb-3 mt-5;
+  }
+  .prose h3 {
+    @apply text-lg font-semibold mb-2 mt-4;
+  }
+  .prose p {
+    @apply mb-3 leading-relaxed;
+  }
+  .prose ul {
+    @apply list-disc pl-6 mb-3;
+  }
+  .prose ol {
+    @apply list-decimal pl-6 mb-3;
+  }
+  .prose li {
+    @apply mb-1;
+  }
+  .prose blockquote {
+    @apply border-l-4 border-primary/30 pl-4 italic text-muted-foreground my-4;
+  }
+  .prose a {
+    @apply text-primary underline;
+  }
+  .prose img {
+    @apply rounded-lg max-w-full h-auto my-4;
+  }
+  .prose strong {
+    @apply font-semibold;
+  }
+  .prose em {
+    @apply italic;
+  }
+  .prose s {
+    @apply line-through;
+  }
+  .ProseMirror:focus {
+    outline: none;
+  }
+  .ProseMirror p.is-editor-empty:first-child::before {
+    @apply text-muted-foreground;
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
 }
