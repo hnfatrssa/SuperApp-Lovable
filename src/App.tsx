@@ -22,6 +22,7 @@ import FeaturePage from "./pages/mobile/FeaturePage";
 import WebViewPage from "./pages/mobile/WebViewPage";
 import SearchPage from "./pages/mobile/SearchPage";
 import NotificationsPage from "./pages/mobile/NotificationsPage";
+import InstallPage from "./pages/mobile/InstallPage";
 
 // Pages - Admin
 import AdminLoginPage from "./pages/admin/AdminLoginPage";
@@ -61,6 +62,7 @@ const App = () => (
               <Route path="/search" element={<SearchPage />} />
               <Route path="/notifications" element={<NotificationsPage />} />
             </Route>
+            <Route path="/install" element={<InstallPage />} />
             <Route path="/webview" element={<WebViewPage />} />
 
             {/* Admin CMS Routes */}
