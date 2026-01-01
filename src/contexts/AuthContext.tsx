@@ -68,6 +68,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = useCallback(() => {
     setUser(null);
+    setAdminUser(null); // Also clear admin session on logout
   }, []);
 
   const adminLogout = useCallback(() => {
