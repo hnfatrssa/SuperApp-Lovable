@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Bell, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useCMS } from '@/contexts/CMSContext';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface AppHeaderProps {
   title?: string;
@@ -16,7 +17,8 @@ export function AppHeader({
 }: AppHeaderProps) {
   const navigate = useNavigate();
   const { notifications } = useCMS();
-  const unreadCount = notifications.filter(n => !n.isRead).length;
+  const { isAuthenticated } = useAuth();
+  const unreadCount = isAuthenticated ? notifications.filter(n => !n.isRead).length : 0;
   return <header className={cn('sticky top-0 z-40 bg-background/95 backdrop-blur-sm', 'px-4 pt-safe-top pb-3 safe-top')}>
       <div className="flex items-center my-[20px] gap-[12px] mt-[20px] mb-0">
         {/* Search Bar */}
