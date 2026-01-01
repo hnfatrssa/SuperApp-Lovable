@@ -86,6 +86,16 @@ export function AdminLayout() {
   const [isDocsOpen, setIsDocsOpen] = useState(location.pathname.startsWith('/admin/docs'));
   const { theme, toggleTheme } = useAdminTheme();
 
+  // Redirect non-Super Admin from dashboard to their default page
+  if (isAdminAuthenticated && location.pathname === '/admin') {
+    if (adminUser?.role === 'Banner & News Admin') {
+      return <Navigate to="/admin/banners" replace />;
+    }
+    if (adminUser?.role === 'Features & Nav Admin') {
+      return <Navigate to="/admin/features" replace />;
+    }
+  }
+
   if (!isAdminAuthenticated) {
     return <Navigate to="/admin/login" replace />;
   }
