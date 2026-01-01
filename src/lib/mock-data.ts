@@ -349,14 +349,14 @@ export interface AdminUser {
   id: string;
   name: string;
   email: string;
-  role: 'admin' | 'editor' | 'viewer';
+  role: string;
 }
 
 export const mockAdminUser: AdminUser = {
   id: 'admin-1',
   name: 'Admin User',
-  email: 'admin@organization.com',
-  role: 'admin',
+  email: 'admin@superapp.com',
+  role: 'Super Admin',
 };
 
 // Statistics for admin dashboard

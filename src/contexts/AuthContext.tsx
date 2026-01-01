@@ -19,9 +19,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [adminUser, setAdminUser] = useState<AdminUser | null>(null);
 
   const login = useCallback(async (email: string, password: string): Promise<boolean> => {
-    // Mock authentication - accepts any non-empty credentials
-    if (email && password) {
-      // Simulate API delay
+    // Demo credentials for user login
+    const validCredentials = [
+      { email: 'demo@superapp.com', password: 'demo123' },
+      { email: 'admin@superapp.com', password: 'admin123' },
+      { email: 'banner@superapp.com', password: 'banner123' },
+      { email: 'features@superapp.com', password: 'features123' },
+    ];
+
+    const isValid = validCredentials.some(
+      cred => cred.email === email && cred.password === password
+    );
+
+    if (isValid) {
       await new Promise(resolve => setTimeout(resolve, 500));
       setUser({ ...mockUser, email });
       return true;
@@ -30,17 +40,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const adminLogin = useCallback(async (email: string, password: string): Promise<boolean> => {
-    // Mock admin authentication
-    // Default credentials: admin@organization.com / admin123
-    if (email === 'admin@organization.com' && password === 'admin123') {
+    // Demo credentials for admin portal
+    const adminCredentials = [
+      { email: 'admin@superapp.com', password: 'admin123', role: 'Super Admin' },
+      { email: 'banner@superapp.com', password: 'banner123', role: 'Banner & News Admin' },
+      { email: 'features@superapp.com', password: 'features123', role: 'Features & Nav Admin' },
+    ];
+
+    const validAdmin = adminCredentials.find(
+      cred => cred.email === email && cred.password === password
+    );
+
+    if (validAdmin) {
       await new Promise(resolve => setTimeout(resolve, 500));
-      setAdminUser(mockAdminUser);
-      return true;
-    }
-    // Also accept any admin email pattern for demo
-    if (email.includes('admin') && password.length >= 6) {
-      await new Promise(resolve => setTimeout(resolve, 500));
-      setAdminUser({ ...mockAdminUser, email });
+      setAdminUser({ ...mockAdminUser, email: validAdmin.email, role: validAdmin.role });
       return true;
     }
     return false;
