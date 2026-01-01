@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import { GripVertical, Save, Plus, Pencil, Trash2 } from 'lucide-react';
+import { 
+  GripVertical, Save, Plus, Pencil, Trash2,
+  Home, Grid3X3, Newspaper, User, Settings, Bell,
+  Calendar, MessageSquare, Search, Heart, Star, Bookmark,
+  type LucideIcon
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCMS } from '@/contexts/CMSContext';
 import type { NavItem } from '@/lib/mock-data';
@@ -7,26 +12,173 @@ import { cn } from '@/lib/utils';
 import { NavItemDialog } from '@/components/admin/NavItemDialog';
 import { toast } from 'sonner';
 import { QuickGuide } from '@/components/admin/QuickGuide';
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  DragEndEvent,
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+
+const iconMap: Record<string, LucideIcon> = {
+  Home, Grid3X3, Newspaper, User, Settings, Bell,
+  Calendar, MessageSquare, Search, Heart, Star, Bookmark,
+};
 
 const navigationTips = [
   {
-    title: "Bottom navigation bar",
-    description: "These items appear in the mobile app's bottom navigation bar (max 4-5 recommended)."
+    title: "Drag to reorder",
+    description: "Drag items using the grip handle to change their position in the bottom navigation."
   },
   {
-    title: "Icon names",
-    description: "Use Lucide icon names like Home, Grid3X3, Newspaper, User for navigation icons."
+    title: "Upload custom icons",
+    description: "Use Lucide icons or upload your own PNG/SVG icons for each nav item."
   },
   {
-    title: "Destination types",
-    description: "Internal navigates within the app, Webview opens external URLs in the app browser."
+    title: "Maximum 4-5 items",
+    description: "Keep navigation simple with 4-5 items for the best mobile experience."
   },
 ];
 
+interface SortableNavRowProps {
+  item: NavItem;
+  onEdit: (item: NavItem) => void;
+  onDelete: (id: string) => void;
+}
+
+function SortableNavRow({ item, onEdit, onDelete }: SortableNavRowProps) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: item.id });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  const renderIcon = () => {
+    if (item.iconType === 'image' && item.icon?.startsWith('data:')) {
+      return <img src={item.icon} alt={item.label} className="w-5 h-5 object-contain" />;
+    }
+    const IconComponent = iconMap[item.icon] || Home;
+    return <IconComponent className="w-5 h-5 text-muted-foreground" />;
+  };
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={cn(
+        'grid grid-cols-12 gap-4 p-4 items-center hover:bg-muted/30 transition-colors',
+        isDragging && 'opacity-50 bg-muted/50'
+      )}
+    >
+      <div className="col-span-1">
+        <button 
+          className="text-muted-foreground hover:text-foreground cursor-grab active:cursor-grabbing"
+          {...attributes}
+          {...listeners}
+        >
+          <GripVertical className="w-5 h-5" />
+        </button>
+      </div>
+      
+      <div className="col-span-2 flex items-center gap-2">
+        <div className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center">
+          {renderIcon()}
+        </div>
+        <span className="font-medium text-foreground">{item.label}</span>
+      </div>
+      
+      <div className="col-span-2">
+        <span className="text-sm text-muted-foreground">
+          {item.iconType === 'image' ? 'Custom' : item.icon}
+        </span>
+      </div>
+      
+      <div className="col-span-2">
+        <span className={cn(
+          'inline-flex items-center px-2 py-1 rounded-md text-xs font-medium',
+          item.destinationType === 'internal' && 'bg-blue-500/10 text-blue-600',
+          item.destinationType === 'webview' && 'bg-purple-500/10 text-purple-600',
+        )}>
+          {item.destinationType}
+        </span>
+      </div>
+      
+      <div className="col-span-3">
+        <span className="text-sm text-muted-foreground truncate block">
+          {item.destinationTarget}
+        </span>
+      </div>
+      
+      <div className="col-span-1">
+        <span className="text-sm text-muted-foreground">{item.order}</span>
+      </div>
+      
+      <div className="col-span-1 flex items-center gap-1">
+        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onEdit(item)}>
+          <Pencil className="w-4 h-4" />
+        </Button>
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          className="h-8 w-8 text-destructive hover:text-destructive"
+          onClick={() => onDelete(item.id)}
+        >
+          <Trash2 className="w-4 h-4" />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export default function NavigationPage() {
-  const { navItems, updateNavItem, deleteNavItem: removeNavItem, addNavItem } = useCMS();
+  const { navItems, setNavItems, updateNavItem, deleteNavItem: removeNavItem, addNavItem } = useCMS();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<NavItem | null>(null);
+  const [previewActiveIndex, setPreviewActiveIndex] = useState(0);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  const sortedNavItems = [...navItems].sort((a, b) => a.order - b.order);
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    
+    if (over && active.id !== over.id) {
+      const oldIndex = sortedNavItems.findIndex(item => item.id === active.id);
+      const newIndex = sortedNavItems.findIndex(item => item.id === over.id);
+      
+      const reorderedItems = arrayMove(sortedNavItems, oldIndex, newIndex);
+      const updatedItems = reorderedItems.map((item, index) => ({
+        ...item,
+        order: index + 1,
+      }));
+      
+      setNavItems(updatedItems);
+    }
+  };
 
   const handleSave = () => {
     toast.success('Navigation saved successfully!');
@@ -54,6 +206,25 @@ export default function NavigationPage() {
     } else {
       addNavItem(itemData as Omit<NavItem, 'id'>);
     }
+  };
+
+  const renderPreviewIcon = (item: NavItem, isActive: boolean) => {
+    if (item.iconType === 'image' && item.icon?.startsWith('data:')) {
+      return (
+        <img 
+          src={item.icon} 
+          alt={item.label} 
+          className={cn('w-5 h-5 object-contain', !isActive && 'opacity-50')} 
+        />
+      );
+    }
+    const IconComponent = iconMap[item.icon] || Home;
+    return (
+      <IconComponent className={cn(
+        'w-5 h-5 transition-transform',
+        isActive ? 'text-primary scale-110' : 'text-muted-foreground'
+      )} />
+    );
   };
 
   return (
@@ -96,62 +267,24 @@ export default function NavigationPage() {
           <div className="col-span-1">Actions</div>
         </div>
 
-        <div className="divide-y divide-border">
-          {[...navItems].sort((a, b) => a.order - b.order).map((item) => (
-            <div 
-              key={item.id}
-              className="grid grid-cols-12 gap-4 p-4 items-center hover:bg-muted/30 transition-colors"
-            >
-              <div className="col-span-1">
-                <button className="text-muted-foreground hover:text-foreground cursor-grab">
-                  <GripVertical className="w-5 h-5" />
-                </button>
-              </div>
-              
-              <div className="col-span-2">
-                <span className="font-medium text-foreground">{item.label}</span>
-              </div>
-              
-              <div className="col-span-2">
-                <span className="text-sm text-muted-foreground">{item.icon}</span>
-              </div>
-              
-              <div className="col-span-2">
-                <span className={cn(
-                  'inline-flex items-center px-2 py-1 rounded-md text-xs font-medium',
-                  item.destinationType === 'internal' && 'bg-blue-500/10 text-blue-600',
-                  item.destinationType === 'webview' && 'bg-purple-500/10 text-purple-600',
-                )}>
-                  {item.destinationType}
-                </span>
-              </div>
-              
-              <div className="col-span-3">
-                <span className="text-sm text-muted-foreground truncate block">
-                  {item.destinationTarget}
-                </span>
-              </div>
-              
-              <div className="col-span-1">
-                <span className="text-sm text-muted-foreground">{item.order}</span>
-              </div>
-              
-              <div className="col-span-1 flex items-center gap-1">
-                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(item)}>
-                  <Pencil className="w-4 h-4" />
-                </Button>
-                <Button 
-                  variant="ghost" 
-                  size="icon" 
-                  className="h-8 w-8 text-destructive hover:text-destructive"
-                  onClick={() => handleDelete(item.id)}
-                >
-                  <Trash2 className="w-4 h-4" />
-                </Button>
-              </div>
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          onDragEnd={handleDragEnd}
+        >
+          <SortableContext items={sortedNavItems.map(item => item.id)} strategy={verticalListSortingStrategy}>
+            <div className="divide-y divide-border">
+              {sortedNavItems.map((item) => (
+                <SortableNavRow
+                  key={item.id}
+                  item={item}
+                  onEdit={handleEdit}
+                  onDelete={handleDelete}
+                />
+              ))}
             </div>
-          ))}
-        </div>
+          </SortableContext>
+        </DndContext>
 
         {navItems.length === 0 && (
           <div className="p-12 text-center">
@@ -160,19 +293,55 @@ export default function NavigationPage() {
         )}
       </div>
 
-      {/* Preview */}
+      {/* Mobile Preview */}
       <div className="bg-card rounded-xl border border-border p-6">
-        <h2 className="text-lg font-semibold text-foreground mb-4">Preview</h2>
-        <div className="bg-muted rounded-xl p-4">
-          <div className="max-w-md mx-auto bg-background rounded-2xl shadow-lg overflow-hidden">
-            <div className="h-8 bg-muted/50" />
-            <div className="flex items-center justify-around p-3 border-t border-border">
-              {[...navItems].sort((a, b) => a.order - b.order).map((item) => (
-                <div key={item.id} className="flex flex-col items-center">
-                  <div className="w-6 h-6 rounded bg-muted mb-1" />
-                  <span className="text-xs text-muted-foreground">{item.label}</span>
+        <h2 className="text-lg font-semibold text-foreground mb-4">Mobile Preview</h2>
+        <p className="text-sm text-muted-foreground mb-4">Click on nav items to see active/inactive states</p>
+        
+        <div className="bg-muted rounded-xl p-6">
+          <div className="max-w-md mx-auto">
+            {/* Phone Frame */}
+            <div className="bg-background rounded-[2rem] shadow-xl overflow-hidden border-4 border-foreground/10">
+              {/* Status Bar */}
+              <div className="h-6 bg-foreground/5 flex items-center justify-center">
+                <div className="w-16 h-1 bg-foreground/20 rounded-full" />
+              </div>
+              
+              {/* Screen Content */}
+              <div className="h-48 bg-muted/30 flex items-center justify-center">
+                <span className="text-muted-foreground text-sm">App Content</span>
+              </div>
+              
+              {/* Bottom Navigation */}
+              <div className="bg-card border-t border-border">
+                <div className="flex items-center justify-around h-16 px-2">
+                  {sortedNavItems.map((item, index) => (
+                    <button
+                      key={item.id}
+                      onClick={() => setPreviewActiveIndex(index)}
+                      className={cn(
+                        'flex flex-col items-center justify-center flex-1 h-full transition-colors',
+                        previewActiveIndex === index 
+                          ? 'text-primary' 
+                          : 'text-muted-foreground hover:text-foreground'
+                      )}
+                    >
+                      {renderPreviewIcon(item, previewActiveIndex === index)}
+                      <span className={cn(
+                        'text-xs mt-1',
+                        previewActiveIndex === index && 'font-semibold'
+                      )}>
+                        {item.label}
+                      </span>
+                    </button>
+                  ))}
                 </div>
-              ))}
+              </div>
+              
+              {/* Home Indicator */}
+              <div className="h-5 bg-card flex items-center justify-center">
+                <div className="w-24 h-1 bg-foreground/20 rounded-full" />
+              </div>
             </div>
           </div>
         </div>

@@ -40,6 +40,7 @@ export interface NavItem {
   id: string;
   label: string;
   icon: string;
+  iconType: 'lucide' | 'image';
   order: number;
   destinationType: 'internal' | 'webview';
   destinationTarget: string;
@@ -300,6 +301,7 @@ export const mockNavItems: NavItem[] = [
     id: 'nav-1',
     label: 'Home',
     icon: 'Home',
+    iconType: 'lucide',
     order: 1,
     destinationType: 'internal',
     destinationTarget: '/',
@@ -308,6 +310,7 @@ export const mockNavItems: NavItem[] = [
     id: 'nav-2',
     label: 'Services',
     icon: 'Grid3X3',
+    iconType: 'lucide',
     order: 2,
     destinationType: 'internal',
     destinationTarget: '/services',
@@ -316,6 +319,7 @@ export const mockNavItems: NavItem[] = [
     id: 'nav-3',
     label: 'News',
     icon: 'Newspaper',
+    iconType: 'lucide',
     order: 3,
     destinationType: 'internal',
     destinationTarget: '/news',
@@ -324,6 +328,7 @@ export const mockNavItems: NavItem[] = [
     id: 'nav-4',
     label: 'Profile',
     icon: 'User',
+    iconType: 'lucide',
     order: 4,
     destinationType: 'internal',
     destinationTarget: '/profile',
