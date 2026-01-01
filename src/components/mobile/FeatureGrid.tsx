@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 import { useCMS } from '@/contexts/CMSContext';
 import type { Feature } from '@/lib/mock-data';
 import { useState } from 'react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 const iconMap: Record<string, LucideIcon> = {
   Users, FileText, Calendar, MessageSquare, BookOpen,
@@ -130,21 +130,18 @@ export function FeatureGrid({
         </div>
       </section>
 
-      <Sheet open={moreSheetOpen} onOpenChange={setMoreSheetOpen}>
-        <SheetContent 
-          side="bottom" 
-          className="h-auto max-h-[60vh] rounded-t-2xl max-w-md !left-1/2 !-translate-x-1/2 !right-auto"
-        >
-          <SheetHeader>
-            <SheetTitle>All Features</SheetTitle>
-          </SheetHeader>
-          <div className="grid grid-cols-4 gap-3 mt-4 overflow-y-auto pb-4">
+      <Dialog open={moreSheetOpen} onOpenChange={setMoreSheetOpen}>
+        <DialogContent className="max-w-md rounded-2xl">
+          <DialogHeader>
+            <DialogTitle>All Features</DialogTitle>
+          </DialogHeader>
+          <div className="grid grid-cols-4 gap-3 mt-2 max-h-[50vh] overflow-y-auto">
             {moreFeatures.map((feature) => (
               <FeatureCard key={feature.id} feature={feature} />
             ))}
           </div>
-        </SheetContent>
-      </Sheet>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
