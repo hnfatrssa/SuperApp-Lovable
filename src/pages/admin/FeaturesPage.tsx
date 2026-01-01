@@ -74,10 +74,14 @@ export default function FeaturesPage() {
           >
             <div className="flex items-start justify-between mb-3">
               <div className={cn(
-                'w-12 h-12 rounded-xl flex items-center justify-center',
-                'bg-primary/10 text-primary'
+                'w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden',
+                feature.iconType !== 'image' && 'bg-primary/10 text-primary'
               )}>
-                <span className="text-lg">{feature.icon.slice(0, 2)}</span>
+                {feature.iconType === 'image' && feature.icon?.startsWith('data:') ? (
+                  <img src={feature.icon} alt={feature.label} className="w-full h-full object-cover" />
+                ) : (
+                  <span className="text-lg">{feature.icon.slice(0, 2)}</span>
+                )}
               </div>
               
               <div className="flex items-center gap-1">

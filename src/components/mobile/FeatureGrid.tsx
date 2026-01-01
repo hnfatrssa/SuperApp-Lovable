@@ -66,6 +66,7 @@ export function FeatureGrid({
   const FeatureCard = ({ feature, index }: { feature: Feature; index: number }) => {
     const IconComponent = iconMap[feature.icon] || HelpCircle;
     const colorClass = featureColors[index % featureColors.length];
+    const isImageIcon = feature.iconType === 'image' && feature.icon?.startsWith('data:');
     
     return (
       <button
@@ -77,11 +78,19 @@ export function FeatureGrid({
         )}
       >
         <div className={cn(
-          'w-12 h-12 rounded-xl flex items-center justify-center mb-2',
-          'bg-gradient-to-br',
-          colorClass
+          'w-12 h-12 rounded-xl flex items-center justify-center mb-2 overflow-hidden',
+          !isImageIcon && 'bg-gradient-to-br',
+          !isImageIcon && colorClass
         )}>
-          <IconComponent className="w-6 h-6 text-white" />
+          {isImageIcon ? (
+            <img 
+              src={feature.icon} 
+              alt={feature.label} 
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <IconComponent className="w-6 h-6 text-white" />
+          )}
         </div>
         <span className="text-xs font-medium text-foreground text-center leading-tight">
           {feature.label}
