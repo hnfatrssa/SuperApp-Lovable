@@ -1,4 +1,4 @@
-import { Outlet, Navigate, Link, useLocation } from 'react-router-dom';
+import { Outlet, Navigate, Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
   Image, 
@@ -30,6 +30,7 @@ const sidebarItems = [
 export function AdminLayout() {
   const { isAdminAuthenticated, adminUser, adminLogout } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   if (!isAdminAuthenticated) {
@@ -124,7 +125,7 @@ export function AdminLayout() {
               variant="outline"
               size="sm"
               className="flex-1 gap-1.5"
-              onClick={() => window.open('/home', '_blank')}
+              onClick={() => navigate('/home')}
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               App
