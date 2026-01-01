@@ -6,7 +6,7 @@ import {
   Newspaper, 
   Bell,
   Navigation, 
-  Settings,
+  Users,
   LogOut,
   Menu,
   X
@@ -23,7 +23,7 @@ const sidebarItems = [
   { icon: Newspaper, label: 'News', path: '/admin/news' },
   { icon: Bell, label: 'Notifications', path: '/admin/notifications' },
   { icon: Navigation, label: 'Navigation', path: '/admin/navigation' },
-  { icon: Settings, label: 'Settings', path: '/admin/settings' },
+  { icon: Users, label: 'Users', path: '/admin/users' },
 ];
 
 export function AdminLayout() {
