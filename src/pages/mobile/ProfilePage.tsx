@@ -81,14 +81,24 @@ export default function ProfilePage() {
             <ChevronRight className="w-4 h-4" />
           </button>}
 
-        {/* Admin Portal Button (if admin authenticated) */}
-        {isAdminAuthenticated && <button onClick={() => navigate('/admin')} className={cn('w-full flex items-center gap-3 p-4', 'bg-card rounded-xl shadow-card', 'text-foreground hover:bg-muted/50', 'transition-colors touch-feedback')}>
+        {/* Admin Portal Button (only if admin is authenticated with adminUser) */}
+        {isAdminAuthenticated && (
+          <button 
+            onClick={() => navigate('/admin')} 
+            className={cn(
+              'w-full flex items-center gap-3 p-4', 
+              'bg-card rounded-xl shadow-card', 
+              'text-foreground hover:bg-muted/50', 
+              'transition-colors touch-feedback'
+            )}
+          >
             <LayoutDashboard className="w-5 h-5 text-primary" />
             <span className="flex-1 text-left text-sm font-medium">
               Admin Portal
             </span>
             <ChevronRight className="w-4 h-4 text-muted-foreground" />
-          </button>}
+          </button>
+        )}
 
         {/* Appearance Toggle */}
         <div className="bg-card rounded-xl shadow-card">
