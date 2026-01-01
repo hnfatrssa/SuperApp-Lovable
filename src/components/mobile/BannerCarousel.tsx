@@ -49,21 +49,23 @@ export function BannerCarousel({
           className="flex transition-transform duration-500 ease-out"
           style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         >
-          {activeBanners.map((banner) => (
+          {activeBanners.map((banner, index) => (
             <div
               key={banner.id}
               className="w-full flex-shrink-0 cursor-pointer touch-feedback"
               onClick={() => handleBannerClick(banner)}
             >
-              <div className="relative aspect-[16/7] overflow-hidden bg-gradient-to-r from-[hsl(280,70%,65%)] to-[hsl(320,70%,60%)] rounded-2xl">
-                {/* Decorative circles */}
-                <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10" />
-                <div className="absolute top-10 right-20 w-20 h-20 rounded-full bg-white/5" />
-                
-                <div className="absolute inset-0 p-5 flex flex-col justify-center">
-                  <h3 className="text-xl font-bold text-white mb-1 max-w-[60%] leading-tight">{banner.title}</h3>
+              <div className="relative aspect-[16/8] overflow-hidden rounded-2xl">
+                <img 
+                  src={`https://images.unsplash.com/photo-${index === 0 ? '1497366216548-37526070297c' : index === 1 ? '1497366811353-6870744d04b2' : '1497215842964-222b430dc094'}?w=800&h=400&fit=crop`}
+                  alt={banner.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                <div className="absolute inset-0 p-5 flex flex-col justify-end">
+                  <h3 className="text-lg font-bold text-white mb-0.5 leading-tight">{banner.title}</h3>
                   {banner.subtitle && (
-                    <p className="text-sm text-white/90 max-w-[55%]">{banner.subtitle}</p>
+                    <p className="text-sm text-white/80">{banner.subtitle}</p>
                   )}
                 </div>
               </div>
