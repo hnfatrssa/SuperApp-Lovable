@@ -7,7 +7,7 @@ export default function NewsPage() {
       <AppHeader title="News & Updates" showActions={false} />
       
       <main className="mt-2">
-        <NewsList title="All Updates" showViewAll={false} />
+        <NewsList title="All News" showViewAll={false} />
       </main>
     </div>
   );
