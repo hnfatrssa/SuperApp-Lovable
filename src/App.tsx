@@ -33,6 +33,7 @@ import FeaturesPage from "./pages/admin/FeaturesPage";
 import NewsAdminPage from "./pages/admin/NewsAdminPage";
 import NavigationPage from "./pages/admin/NavigationPage";
 import NotificationsAdminPage from "./pages/admin/NotificationsAdminPage";
+import UsersPage from "./pages/admin/UsersPage";
 
 import NotFound from "./pages/NotFound";
 
@@ -76,6 +77,7 @@ const App = () => (
                 <Route path="news" element={<NewsAdminPage />} />
                 <Route path="notifications" element={<NotificationsAdminPage />} />
                 <Route path="navigation" element={<NavigationPage />} />
+                <Route path="users" element={<UsersPage />} />
               </Route>
 
               {/* Catch-all */}
