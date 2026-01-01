@@ -1,17 +1,43 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, X } from 'lucide-react';
+import { 
+  ArrowLeft, Search, X, Users, FileText, Calendar, MessageSquare, BookOpen, 
+  HelpCircle, Briefcase, Send, Home, Heart, Settings,
+  Bell, Map, CreditCard, ShoppingBag, Clipboard, Star,
+  Zap, Globe, Lock, Mail, Phone, Camera, Music, Video,
+  Folder, Download, Upload, Share2, Link,
+  type LucideIcon 
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { mockFeatures, mockNews, type Feature, type NewsItem } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
+import { mockNews, type Feature, type NewsItem } from '@/lib/mock-data';
+
+const iconMap: Record<string, LucideIcon> = {
+  Users, FileText, Calendar, MessageSquare, BookOpen,
+  HelpCircle, Briefcase, Send, Home, Heart, Settings,
+  Bell, Map, CreditCard, ShoppingBag, Clipboard, Star,
+  Zap, Globe, Lock, Mail, Phone, Camera, Music, Video,
+  Folder, Download, Upload, Share2, Link,
+};
+
+const getShapeClassName = (shape: Feature['iconShape']) => {
+  switch (shape) {
+    case 'square': return 'rounded-lg';
+    default: return 'rounded-full';
+  }
+};
 
 export default function SearchPage() {
   const navigate = useNavigate();
+  const { features } = useCMS();
   const [query, setQuery] = useState('');
 
   const filteredFeatures = query.length > 0 
-    ? mockFeatures.filter(f => 
-        f.label.toLowerCase().includes(query.toLowerCase()) ||
-        f.description?.toLowerCase().includes(query.toLowerCase())
+    ? features.filter(f => 
+        f.isActive && (
+          f.label.toLowerCase().includes(query.toLowerCase()) ||
+          f.description?.toLowerCase().includes(query.toLowerCase())
+        )
       )
     : [];
 
@@ -87,26 +113,49 @@ export default function SearchPage() {
               <section>
                 <h2 className="text-sm font-semibold text-muted-foreground mb-3">Features</h2>
                 <div className="space-y-2">
-                  {filteredFeatures.map((feature) => (
-                    <button
-                      key={feature.id}
-                      onClick={() => handleFeatureClick(feature)}
-                      className={cn(
-                        'w-full flex items-center gap-3 p-3 rounded-xl',
-                        'bg-card hover:bg-muted transition-colors text-left'
-                      )}
-                    >
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <span className="text-primary font-medium">{feature.icon.slice(0, 2)}</span>
-                      </div>
-                      <div>
-                        <p className="font-medium text-foreground">{feature.label}</p>
-                        {feature.description && (
-                          <p className="text-sm text-muted-foreground">{feature.description}</p>
+                  {filteredFeatures.map((feature) => {
+                    const IconComponent = iconMap[feature.icon] || HelpCircle;
+                    const isImageIcon = feature.iconType === 'image' && feature.icon?.startsWith('data:');
+                    const iconColor = feature.iconColor || '#8B5CF6';
+                    const iconShape = feature.iconShape || 'circle';
+                    
+                    return (
+                      <button
+                        key={feature.id}
+                        onClick={() => handleFeatureClick(feature)}
+                        className={cn(
+                          'w-full flex items-center gap-3 p-3 rounded-xl',
+                          'bg-card hover:bg-muted transition-colors text-left'
                         )}
-                      </div>
-                    </button>
-                  ))}
+                      >
+                        <div 
+                          className={cn(
+                            'w-10 h-10 flex items-center justify-center overflow-hidden',
+                            getShapeClassName(iconShape)
+                          )}
+                          style={{ 
+                            backgroundColor: isImageIcon ? undefined : `${iconColor}20`
+                          }}
+                        >
+                          {isImageIcon ? (
+                            <img 
+                              src={feature.icon} 
+                              alt={feature.label} 
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <IconComponent className="w-5 h-5" style={{ color: iconColor }} />
+                          )}
+                        </div>
+                        <div>
+                          <p className="font-medium text-foreground">{feature.label}</p>
+                          {feature.description && (
+                            <p className="text-sm text-muted-foreground">{feature.description}</p>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </section>
             )}
