@@ -41,7 +41,7 @@ export default function ProfilePage() {
   };
   return <div className="min-h-screen pb-20">
       {/* Header */}
-      <header className="px-4 pt-safe-top pb-6 safe-top">
+      <header className="px-4 pt-safe-top pb-6 safe-top mt-[20px]">
         <h1 className="text-xl font-semibold text-foreground">Profile</h1>
       </header>
 
