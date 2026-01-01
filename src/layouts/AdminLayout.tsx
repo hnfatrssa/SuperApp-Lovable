@@ -74,6 +74,7 @@ const docItems = [
   { label: 'FDD', path: '/admin/docs/fdd' },
   { label: 'TDD', path: '/admin/docs/tdd' },
   { label: 'API Docs', path: '/admin/docs/api' },
+  { label: 'Changelog', path: '/admin/docs/changelog' },
 ];
 
 export function AdminLayout() {
