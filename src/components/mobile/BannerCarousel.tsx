@@ -1,18 +1,18 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { mockBanners, type Banner } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
+import type { Banner } from '@/lib/mock-data';
 
 interface BannerCarouselProps {
-  banners?: Banner[];
   autoPlayInterval?: number;
 }
 
 export function BannerCarousel({ 
-  banners = mockBanners, 
   autoPlayInterval = 5000 
 }: BannerCarouselProps) {
   const navigate = useNavigate();
+  const { banners } = useCMS();
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const activeBanners = banners.filter(b => b.isActive).sort((a, b) => a.order - b.order);
@@ -57,7 +57,10 @@ export function BannerCarousel({
             >
               <div className="relative aspect-[16/8] overflow-hidden rounded-2xl">
                 <img 
-                  src={`https://images.unsplash.com/photo-${index === 0 ? '1497366216548-37526070297c' : index === 1 ? '1497366811353-6870744d04b2' : '1497215842964-222b430dc094'}?w=800&h=400&fit=crop`}
+                  src={banner.imageUrl && banner.imageUrl !== '/placeholder.svg' 
+                    ? banner.imageUrl 
+                    : `https://images.unsplash.com/photo-${index === 0 ? '1497366216548-37526070297c' : index === 1 ? '1497366811353-6870744d04b2' : '1497215842964-222b430dc094'}?w=800&h=400&fit=crop`
+                  }
                   alt={banner.title}
                   className="w-full h-full object-cover"
                 />

@@ -1,24 +1,26 @@
 import { useState } from 'react';
 import { Plus, Pencil, Trash2, GripVertical, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { mockBanners, type Banner } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
+import type { Banner } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { BannerDialog } from '@/components/admin/BannerDialog';
 
 export default function BannersPage() {
-  const [banners, setBanners] = useState<Banner[]>(mockBanners);
+  const { banners, updateBanner, deleteBanner: removeBanner, addBanner } = useCMS();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingBanner, setEditingBanner] = useState<Banner | null>(null);
 
   const toggleActive = (id: string) => {
-    setBanners(prev => prev.map(b => 
-      b.id === id ? { ...b, isActive: !b.isActive } : b
-    ));
+    const banner = banners.find(b => b.id === id);
+    if (banner) {
+      updateBanner(id, { isActive: !banner.isActive });
+    }
   };
 
-  const deleteBanner = (id: string) => {
+  const handleDelete = (id: string) => {
     if (confirm('Are you sure you want to delete this banner?')) {
-      setBanners(prev => prev.filter(b => b.id !== id));
+      removeBanner(id);
     }
   };
 
@@ -34,15 +36,9 @@ export default function BannersPage() {
 
   const handleSave = (bannerData: Omit<Banner, 'id'> & { id?: string }) => {
     if (bannerData.id) {
-      setBanners(prev => prev.map(b => 
-        b.id === bannerData.id ? { ...b, ...bannerData } as Banner : b
-      ));
+      updateBanner(bannerData.id, bannerData);
     } else {
-      const newBanner: Banner = {
-        ...bannerData,
-        id: `banner-${Date.now()}`,
-      };
-      setBanners(prev => [...prev, newBanner]);
+      addBanner(bannerData);
     }
   };
 
@@ -74,7 +70,7 @@ export default function BannersPage() {
         </div>
 
         <div className="divide-y divide-border">
-          {banners.sort((a, b) => a.order - b.order).map((banner) => (
+          {[...banners].sort((a, b) => a.order - b.order).map((banner) => (
             <div 
               key={banner.id}
               className="grid grid-cols-12 gap-4 p-4 items-center hover:bg-muted/30 transition-colors"
@@ -139,7 +135,7 @@ export default function BannersPage() {
                   variant="ghost" 
                   size="icon" 
                   className="h-8 w-8 text-destructive hover:text-destructive"
-                  onClick={() => deleteBanner(banner.id)}
+                  onClick={() => handleDelete(banner.id)}
                 >
                   <Trash2 className="w-4 h-4" />
                 </Button>

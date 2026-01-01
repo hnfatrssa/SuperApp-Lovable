@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { CMSProvider } from "@/contexts/CMSContext";
 import { ThemeProvider } from "@/hooks/use-theme";
 
 // Layouts
@@ -41,46 +42,48 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
       <AuthProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-        <BrowserRouter>
-          <Routes>
-            {/* Entry point */}
-            <Route path="/" element={<Index />} />
-            
-            {/* Mobile App Routes */}
-            <Route path="/login" element={<LoginPage />} />
-            <Route element={<MobileLayout />}>
-              <Route path="/home" element={<HomePage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/news" element={<NewsPage />} />
-              <Route path="/news/:id" element={<NewsDetailPage />} />
-              <Route path="/profile" element={<ProfilePage />} />
-              <Route path="/profile/:section" element={<ProfilePage />} />
-              <Route path="/feature/:id" element={<FeaturePage />} />
-              <Route path="/search" element={<SearchPage />} />
-              <Route path="/notifications" element={<NotificationsPage />} />
-            </Route>
-            <Route path="/install" element={<InstallPage />} />
-            <Route path="/webview" element={<WebViewPage />} />
+        <CMSProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
+          <BrowserRouter>
+            <Routes>
+              {/* Entry point */}
+              <Route path="/" element={<Index />} />
+              
+              {/* Mobile App Routes */}
+              <Route path="/login" element={<LoginPage />} />
+              <Route element={<MobileLayout />}>
+                <Route path="/home" element={<HomePage />} />
+                <Route path="/services" element={<ServicesPage />} />
+                <Route path="/news" element={<NewsPage />} />
+                <Route path="/news/:id" element={<NewsDetailPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+                <Route path="/profile/:section" element={<ProfilePage />} />
+                <Route path="/feature/:id" element={<FeaturePage />} />
+                <Route path="/search" element={<SearchPage />} />
+                <Route path="/notifications" element={<NotificationsPage />} />
+              </Route>
+              <Route path="/install" element={<InstallPage />} />
+              <Route path="/webview" element={<WebViewPage />} />
 
-            {/* Admin CMS Routes */}
-            <Route path="/admin/login" element={<AdminLoginPage />} />
-            <Route path="/admin" element={<AdminLayout />}>
-              <Route index element={<AdminDashboard />} />
-              <Route path="banners" element={<BannersPage />} />
-              <Route path="features" element={<FeaturesPage />} />
-              <Route path="news" element={<NewsAdminPage />} />
-              <Route path="notifications" element={<NotificationsAdminPage />} />
-              <Route path="navigation" element={<NavigationPage />} />
-            </Route>
+              {/* Admin CMS Routes */}
+              <Route path="/admin/login" element={<AdminLoginPage />} />
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route index element={<AdminDashboard />} />
+                <Route path="banners" element={<BannersPage />} />
+                <Route path="features" element={<FeaturesPage />} />
+                <Route path="news" element={<NewsAdminPage />} />
+                <Route path="notifications" element={<NotificationsAdminPage />} />
+                <Route path="navigation" element={<NavigationPage />} />
+              </Route>
 
-            {/* Catch-all */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-        </TooltipProvider>
+              {/* Catch-all */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+          </TooltipProvider>
+        </CMSProvider>
       </AuthProvider>
     </ThemeProvider>
   </QueryClientProvider>

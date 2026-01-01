@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Home, Grid3X3, Newspaper, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { mockNavItems } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Home,
@@ -12,8 +12,9 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export function BottomNav() {
   const location = useLocation();
+  const { navItems } = useCMS();
 
-  const sortedNavItems = [...mockNavItems].sort((a, b) => a.order - b.order);
+  const sortedNavItems = [...navItems].sort((a, b) => a.order - b.order);
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border safe-bottom">

@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { GripVertical, Save, Plus, Pencil, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { mockNavItems, type NavItem } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
+import type { NavItem } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { NavItemDialog } from '@/components/admin/NavItemDialog';
+import { toast } from 'sonner';
 
 export default function NavigationPage() {
-  const [navItems, setNavItems] = useState<NavItem[]>(mockNavItems);
-  const [hasChanges, setHasChanges] = useState(false);
+  const { navItems, updateNavItem, deleteNavItem: removeNavItem, addNavItem } = useCMS();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<NavItem | null>(null);
 
   const handleSave = () => {
-    setHasChanges(false);
-    alert('Navigation saved successfully!');
+    toast.success('Navigation saved successfully!');
   };
 
   const handleCreate = () => {
@@ -28,24 +28,16 @@ export default function NavigationPage() {
 
   const handleDelete = (id: string) => {
     if (confirm('Are you sure you want to delete this navigation item?')) {
-      setNavItems(prev => prev.filter(item => item.id !== id));
-      setHasChanges(true);
+      removeNavItem(id);
     }
   };
 
   const handleSaveItem = (itemData: Omit<NavItem, 'id'> & { id?: string }) => {
     if (itemData.id) {
-      setNavItems(prev => prev.map(item => 
-        item.id === itemData.id ? { ...item, ...itemData } as NavItem : item
-      ));
+      updateNavItem(itemData.id, itemData);
     } else {
-      const newItem: NavItem = {
-        ...itemData,
-        id: `nav-${Date.now()}`,
-      };
-      setNavItems(prev => [...prev, newItem]);
+      addNavItem(itemData as Omit<NavItem, 'id'>);
     }
-    setHasChanges(true);
   };
 
   return (
@@ -66,7 +58,6 @@ export default function NavigationPage() {
           <Button 
             className="gap-2" 
             onClick={handleSave}
-            disabled={!hasChanges}
           >
             <Save className="w-4 h-4" />
             Save Changes
@@ -87,7 +78,7 @@ export default function NavigationPage() {
         </div>
 
         <div className="divide-y divide-border">
-          {navItems.sort((a, b) => a.order - b.order).map((item) => (
+          {[...navItems].sort((a, b) => a.order - b.order).map((item) => (
             <div 
               key={item.id}
               className="grid grid-cols-12 gap-4 p-4 items-center hover:bg-muted/30 transition-colors"
@@ -157,7 +148,7 @@ export default function NavigationPage() {
           <div className="max-w-md mx-auto bg-background rounded-2xl shadow-lg overflow-hidden">
             <div className="h-8 bg-muted/50" />
             <div className="flex items-center justify-around p-3 border-t border-border">
-              {navItems.sort((a, b) => a.order - b.order).map((item) => (
+              {[...navItems].sort((a, b) => a.order - b.order).map((item) => (
                 <div key={item.id} className="flex flex-col items-center">
                   <div className="w-6 h-6 rounded bg-muted mb-1" />
                   <span className="text-xs text-muted-foreground">{item.label}</span>
