@@ -18,7 +18,7 @@ export interface Feature {
   icon: string;
   iconType: 'lucide' | 'image';
   iconColor: string;
-  iconShape: 'rounded' | 'circle' | 'square';
+  iconShape: 'circle' | 'square';
   description?: string;
   openType: 'placeholder' | 'webview';
   target: string;
@@ -95,7 +95,7 @@ export const mockFeatures: Feature[] = [
     icon: 'Users',
     iconType: 'lucide',
     iconColor: '#8B5CF6',
-    iconShape: 'rounded',
+    iconShape: 'circle',
     description: 'Browse member directory',
     openType: 'placeholder',
     target: 'directory',
@@ -108,7 +108,7 @@ export const mockFeatures: Feature[] = [
     icon: 'FileText',
     iconType: 'lucide',
     iconColor: '#3B82F6',
-    iconShape: 'rounded',
+    iconShape: 'circle',
     description: 'Access shared files',
     openType: 'placeholder',
     target: 'documents',
@@ -121,7 +121,7 @@ export const mockFeatures: Feature[] = [
     icon: 'Calendar',
     iconType: 'lucide',
     iconColor: '#10B981',
-    iconShape: 'rounded',
+    iconShape: 'circle',
     description: 'View upcoming events',
     openType: 'placeholder',
     target: 'calendar',
@@ -134,7 +134,7 @@ export const mockFeatures: Feature[] = [
     icon: 'MessageSquare',
     iconType: 'lucide',
     iconColor: '#F59E0B',
-    iconShape: 'rounded',
+    iconShape: 'circle',
     description: 'Internal messaging',
     openType: 'placeholder',
     target: 'messages',
@@ -147,7 +147,7 @@ export const mockFeatures: Feature[] = [
     icon: 'BookOpen',
     iconType: 'lucide',
     iconColor: '#EC4899',
-    iconShape: 'rounded',
+    iconShape: 'circle',
     description: 'Learning materials',
     openType: 'webview',
     target: 'https://example.com/resources',
@@ -160,7 +160,7 @@ export const mockFeatures: Feature[] = [
     icon: 'HelpCircle',
     iconType: 'lucide',
     iconColor: '#6366F1',
-    iconShape: 'rounded',
+    iconShape: 'circle',
     description: 'Get help',
     openType: 'placeholder',
     target: 'support',

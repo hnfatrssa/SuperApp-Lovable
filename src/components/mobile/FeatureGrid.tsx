@@ -51,9 +51,8 @@ export function FeatureGrid({
 
   const getShapeClassName = (shape: Feature['iconShape']) => {
     switch (shape) {
-      case 'circle': return 'rounded-full';
-      case 'square': return 'rounded-md';
-      default: return 'rounded-xl';
+      case 'square': return 'rounded-lg';
+      default: return 'rounded-full';
     }
   };
 
@@ -61,7 +60,7 @@ export function FeatureGrid({
     const IconComponent = iconMap[feature.icon] || HelpCircle;
     const isImageIcon = feature.iconType === 'image' && feature.icon?.startsWith('data:');
     const iconColor = feature.iconColor || '#8B5CF6';
-    const iconShape = feature.iconShape || 'rounded';
+    const iconShape = feature.iconShape || 'circle';
     
     return (
       <button

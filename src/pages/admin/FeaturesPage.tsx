@@ -88,9 +88,8 @@ function SortableFeatureCard({
 
   const getShapeClassName = (shape: Feature['iconShape']) => {
     switch (shape) {
-      case 'circle': return 'rounded-full';
-      case 'square': return 'rounded-md';
-      default: return 'rounded-xl';
+      case 'square': return 'rounded-lg';
+      default: return 'rounded-full';
     }
   };
 
