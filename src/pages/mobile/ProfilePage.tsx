@@ -14,6 +14,7 @@ import {
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/use-theme';
+import { LayoutDashboard } from 'lucide-react';
 
 const menuItems = [
   { icon: Settings, label: 'Account Settings', path: '/profile/settings', requiresAuth: true },
@@ -23,7 +24,7 @@ const menuItems = [
 
 export default function ProfilePage() {
   const navigate = useNavigate();
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, isAdminAuthenticated, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
   const handleLogout = () => {
@@ -99,6 +100,25 @@ export default function ProfilePage() {
               Sign In
             </span>
             <ChevronRight className="w-4 h-4" />
+          </button>
+        )}
+
+        {/* Admin Portal Button (if admin authenticated) */}
+        {isAdminAuthenticated && (
+          <button
+            onClick={() => navigate('/admin')}
+            className={cn(
+              'w-full flex items-center gap-3 p-4',
+              'bg-card rounded-xl shadow-card',
+              'text-foreground hover:bg-muted/50',
+              'transition-colors touch-feedback'
+            )}
+          >
+            <LayoutDashboard className="w-5 h-5 text-primary" />
+            <span className="flex-1 text-left text-sm font-medium">
+              Admin Portal
+            </span>
+            <ChevronRight className="w-4 h-4 text-muted-foreground" />
           </button>
         )}
 
