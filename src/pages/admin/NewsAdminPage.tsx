@@ -90,7 +90,11 @@ export default function NewsAdminPage() {
                 {/* Thumbnail */}
                 <div className="w-20 h-20 rounded-lg bg-muted flex-shrink-0 flex items-center justify-center overflow-hidden">
                   {item.coverImage ? (
-                    <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/5" />
+                    <img 
+                      src={item.coverImage} 
+                      alt={item.title}
+                      className="w-full h-full object-cover"
+                    />
                   ) : (
                     <FileText className="w-8 h-8 text-muted-foreground" />
                   )}

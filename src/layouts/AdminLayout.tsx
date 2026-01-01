@@ -10,12 +10,40 @@ import {
   LogOut,
   Menu,
   X,
-  ChevronLeft
+  ChevronLeft,
+  Sun,
+  Moon
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+
+type AdminTheme = 'light' | 'dark';
+
+function useAdminTheme() {
+  const [theme, setThemeState] = useState<AdminTheme>(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('admin-theme') as AdminTheme;
+      if (stored) return stored;
+      return 'light'; // Default to light for CMS
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(theme);
+    localStorage.setItem('admin-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setThemeState(prev => prev === 'light' ? 'dark' : 'light');
+  };
+
+  return { theme, toggleTheme };
+}
 
 const sidebarItems = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/admin', roles: ['Super Admin'] },
@@ -32,6 +60,7 @@ export function AdminLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { theme, toggleTheme } = useAdminTheme();
 
   if (!isAdminAuthenticated) {
     return <Navigate to="/admin/login" replace />;
@@ -62,11 +91,24 @@ export function AdminLayout() {
         isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
       )}>
         {/* Logo */}
-        <div className="h-14 lg:h-16 flex items-center px-6 border-b border-border">
-          <div className="w-8 h-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
-            S
+        <div className="h-14 lg:h-16 flex items-center justify-between px-6 border-b border-border">
+          <div className="flex items-center">
+            <div className="w-8 h-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
+              S
+            </div>
+            <span className="ml-3 font-semibold text-foreground">Superapp CMS</span>
           </div>
-          <span className="ml-3 font-semibold text-foreground">Superapp CMS</span>
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-lg hover:bg-muted transition-colors"
+            title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          >
+            {theme === 'light' ? (
+              <Moon className="w-4 h-4 text-muted-foreground" />
+            ) : (
+              <Sun className="w-4 h-4 text-yellow-500" />
+            )}
+          </button>
         </div>
 
         {/* Navigation */}
