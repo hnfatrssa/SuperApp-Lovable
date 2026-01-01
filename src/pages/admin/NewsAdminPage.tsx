@@ -6,6 +6,22 @@ import type { NewsItem } from '@/lib/mock-data';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { NewsDialog } from '@/components/admin/NewsDialog';
+import { QuickGuide } from '@/components/admin/QuickGuide';
+
+const newsTips = [
+  {
+    title: "Draft vs Published",
+    description: "Draft articles are only visible in CMS. Published articles appear in the mobile app."
+  },
+  {
+    title: "Cover images",
+    description: "Add cover images to make your articles more engaging in the news feed."
+  },
+  {
+    title: "Markdown support",
+    description: "Article content supports Markdown formatting for rich text display."
+  },
+];
 
 export default function NewsAdminPage() {
   const { news, updateNews, deleteNews: removeNews, addNews } = useCMS();
@@ -58,6 +74,9 @@ export default function NewsAdminPage() {
           Create Article
         </Button>
       </div>
+
+      {/* Quick Guide */}
+      <QuickGuide title="News Guide" tips={newsTips} />
 
       {/* News List */}
       <div className="bg-card rounded-xl border border-border overflow-hidden">

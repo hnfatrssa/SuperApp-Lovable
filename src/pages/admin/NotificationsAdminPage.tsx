@@ -6,6 +6,7 @@ import type { Notification } from '@/lib/mock-data';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { NotificationDialog } from '@/components/admin/NotificationDialog';
+import { QuickGuide } from '@/components/admin/QuickGuide';
 
 const typeColors = {
   info: 'bg-blue-500/10 text-blue-600',
@@ -13,6 +14,21 @@ const typeColors = {
   success: 'bg-green-500/10 text-green-600',
   alert: 'bg-red-500/10 text-red-600',
 };
+
+const notificationTips = [
+  {
+    title: "Notification types",
+    description: "Use Info for updates, Warning for important notices, Success for confirmations, Alert for urgent matters."
+  },
+  {
+    title: "Add links",
+    description: "Link notifications to specific pages so users can take action directly."
+  },
+  {
+    title: "Shown to logged-in users",
+    description: "Notifications are only visible to authenticated users in the mobile app."
+  },
+];
 
 export default function NotificationsAdminPage() {
   const { notifications, updateNotification, deleteNotification: removeNotification, addNotification } = useCMS();
@@ -58,6 +74,9 @@ export default function NotificationsAdminPage() {
           Create Notification
         </Button>
       </div>
+
+      {/* Quick Guide */}
+      <QuickGuide title="Notifications Guide" tips={notificationTips} />
 
       {/* Notifications List */}
       <div className="bg-card rounded-xl border border-border overflow-hidden">

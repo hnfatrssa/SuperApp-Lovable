@@ -11,12 +11,28 @@ import { useCMS } from '@/contexts/CMSContext';
 import type { Feature } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { FeatureDialog } from '@/components/admin/FeatureDialog';
+import { QuickGuide } from '@/components/admin/QuickGuide';
 
 const iconMap: Record<string, LucideIcon> = {
   Users, FileText, Calendar, MessageSquare, BookOpen, 
   HelpCircle, Briefcase, Send, Home, Heart, Settings,
   Bell, Map, CreditCard, ShoppingBag, Clipboard,
 };
+
+const featureTips = [
+  {
+    title: "Choose icons or upload images",
+    description: "Select from 30+ Lucide icons or upload custom icon images for your features."
+  },
+  {
+    title: "Open types",
+    description: "Placeholder shows a coming soon page, Webview opens external URLs inside the app."
+  },
+  {
+    title: "Order matters",
+    description: "Features are displayed in order on the mobile app home screen (max 8 visible)."
+  },
+];
 
 export default function FeaturesPage() {
   const { features, updateFeature, deleteFeature: removeFeature, addFeature } = useCMS();
@@ -84,6 +100,9 @@ export default function FeaturesPage() {
           Add Feature
         </Button>
       </div>
+
+      {/* Quick Guide */}
+      <QuickGuide title="Features Guide" tips={featureTips} />
 
       {/* Features Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

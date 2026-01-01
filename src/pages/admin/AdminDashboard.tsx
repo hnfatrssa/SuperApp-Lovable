@@ -1,5 +1,5 @@
+import { useNavigate } from 'react-router-dom';
 import { 
-  LayoutDashboard, 
   Image, 
   Grid3X3, 
   Newspaper, 
@@ -8,52 +8,71 @@ import {
   Users,
   Eye
 } from 'lucide-react';
-import { mockStats } from '@/lib/mock-data';
+import { useCMS } from '@/contexts/CMSContext';
 import { cn } from '@/lib/utils';
-
-const statsCards = [
-  { 
-    label: 'Active Banners', 
-    value: mockStats.activeBanners, 
-    total: mockStats.totalBanners,
-    icon: Image,
-    color: 'text-blue-500',
-    bg: 'bg-blue-500/10'
-  },
-  { 
-    label: 'Active Features', 
-    value: mockStats.activeFeatures, 
-    total: mockStats.totalFeatures,
-    icon: Grid3X3,
-    color: 'text-purple-500',
-    bg: 'bg-purple-500/10'
-  },
-  { 
-    label: 'Published News', 
-    value: mockStats.publishedNews, 
-    total: mockStats.totalNews,
-    icon: Newspaper,
-    color: 'text-green-500',
-    bg: 'bg-green-500/10'
-  },
-  { 
-    label: 'Active Users', 
-    value: mockStats.activeUsers, 
-    total: mockStats.totalUsers,
-    icon: Users,
-    color: 'text-orange-500',
-    bg: 'bg-orange-500/10'
-  },
-];
-
-const quickActions = [
-  { label: 'Add Banner', icon: Image, path: '/admin/banners/new' },
-  { label: 'Add Feature', icon: Grid3X3, path: '/admin/features/new' },
-  { label: 'Create Post', icon: Newspaper, path: '/admin/news/new' },
-  { label: 'Edit Navigation', icon: Navigation, path: '/admin/navigation' },
-];
+import { QuickGuide } from '@/components/admin/QuickGuide';
 
 export default function AdminDashboard() {
+  const navigate = useNavigate();
+  const { banners, features, news, notifications } = useCMS();
+
+  const statsCards = [
+    { 
+      label: 'Active Banners', 
+      value: banners.filter(b => b.isActive).length, 
+      total: banners.length,
+      icon: Image,
+      color: 'text-blue-500',
+      bg: 'bg-blue-500/10'
+    },
+    { 
+      label: 'Active Features', 
+      value: features.filter(f => f.isActive).length, 
+      total: features.length,
+      icon: Grid3X3,
+      color: 'text-purple-500',
+      bg: 'bg-purple-500/10'
+    },
+    { 
+      label: 'Published News', 
+      value: news.filter(n => n.status === 'published').length, 
+      total: news.length,
+      icon: Newspaper,
+      color: 'text-green-500',
+      bg: 'bg-green-500/10'
+    },
+    { 
+      label: 'Notifications', 
+      value: notifications.filter(n => !n.isRead).length, 
+      total: notifications.length,
+      icon: Users,
+      color: 'text-orange-500',
+      bg: 'bg-orange-500/10'
+    },
+  ];
+
+  const quickActions = [
+    { label: 'Add Banner', icon: Image, path: '/admin/banners' },
+    { label: 'Add Feature', icon: Grid3X3, path: '/admin/features' },
+    { label: 'Create Post', icon: Newspaper, path: '/admin/news' },
+    { label: 'Edit Navigation', icon: Navigation, path: '/admin/navigation' },
+  ];
+
+  const dashboardTips = [
+    {
+      title: "Stats update in real-time",
+      description: "All statistics reflect current CMS data and sync with the mobile app instantly."
+    },
+    {
+      title: "Quick Actions",
+      description: "Use quick action buttons to jump directly to create or edit content."
+    },
+    {
+      title: "Preview your app",
+      description: "Click 'Open Mobile App' to see how your content appears to users."
+    },
+  ];
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -63,6 +82,9 @@ export default function AdminDashboard() {
           Overview of your app content and settings
         </p>
       </div>
+
+      {/* Quick Guide */}
+      <QuickGuide title="Dashboard Guide" tips={dashboardTips} />
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -96,6 +118,7 @@ export default function AdminDashboard() {
           {quickActions.map((action) => (
             <button
               key={action.label}
+              onClick={() => navigate(action.path)}
               className={cn(
                 'flex flex-col items-center justify-center p-4 rounded-lg',
                 'bg-muted/50 hover:bg-muted transition-colors',
@@ -145,7 +168,7 @@ export default function AdminDashboard() {
               </div>
             </div>
             <a 
-              href="/" 
+              href="/home" 
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-block mt-4 text-sm text-primary font-medium hover:underline"
