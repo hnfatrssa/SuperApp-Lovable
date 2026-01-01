@@ -23,18 +23,20 @@ const iconMap: Record<string, LucideIcon> = {
 
 interface FeatureGridProps {
   title?: string;
+  showAll?: boolean;
 }
 
 export function FeatureGrid({ 
-  title = "Quick Access" 
+  title = "Quick Access",
+  showAll = false
 }: FeatureGridProps) {
   const navigate = useNavigate();
   const { features } = useCMS();
   const [moreSheetOpen, setMoreSheetOpen] = useState(false);
 
   const activeFeatures = features.filter(f => f.isActive).sort((a, b) => a.order - b.order);
-  const showMore = activeFeatures.length > 8;
-  const visibleFeatures = showMore ? activeFeatures.slice(0, 7) : activeFeatures.slice(0, 8);
+  const showMore = !showAll && activeFeatures.length > 8;
+  const visibleFeatures = showAll ? activeFeatures : (showMore ? activeFeatures.slice(0, 7) : activeFeatures.slice(0, 8));
   const moreFeatures = showMore ? activeFeatures.slice(7) : [];
 
   const handleFeatureClick = (feature: Feature) => {

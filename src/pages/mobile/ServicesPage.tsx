@@ -7,7 +7,7 @@ export default function ServicesPage() {
       <AppHeader title="Services" showActions={false} />
       
       <main className="space-y-6 mt-2">
-        <FeatureGrid title="All Services" />
+        <FeatureGrid title="All Services" showAll />
         
         {/* Additional info section */}
         <section className="px-4">
