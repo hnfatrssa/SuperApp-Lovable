@@ -74,7 +74,7 @@ export default function LoginPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="you@organization.com"
+                placeholder="demo@superapp.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -136,9 +136,19 @@ export default function LoginPage() {
         </div>
 
         {/* Demo credentials hint */}
-        <div className="mt-6 p-4 bg-muted/50 rounded-xl border border-border">
+        <div className="mt-6 p-4 bg-muted/50 rounded-xl border border-border space-y-1">
+          <p className="text-xs text-muted-foreground text-center font-semibold">Demo Credentials</p>
           <p className="text-xs text-muted-foreground text-center">
-            <span className="font-medium">Demo:</span> Use any email and password to sign in
+            <span className="text-primary font-medium">Super Admin:</span> admin@superapp.com / admin123
+          </p>
+          <p className="text-xs text-muted-foreground text-center">
+            <span className="text-amber-600 font-medium">Banner & News:</span> banner@superapp.com / banner123
+          </p>
+          <p className="text-xs text-muted-foreground text-center">
+            <span className="text-emerald-600 font-medium">Features & Nav:</span> features@superapp.com / features123
+          </p>
+          <p className="text-xs text-muted-foreground text-center">
+            <span className="text-blue-600 font-medium">User:</span> demo@superapp.com / demo123
           </p>
         </div>
 

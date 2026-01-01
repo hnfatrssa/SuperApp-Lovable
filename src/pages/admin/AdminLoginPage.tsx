@@ -59,7 +59,7 @@ export default function AdminLoginPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="admin@organization.com"
+                placeholder="admin@superapp.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -103,10 +103,16 @@ export default function AdminLoginPage() {
           </form>
 
           {/* Credentials hint */}
-          <div className="mt-6 p-3 bg-muted rounded-lg">
+          <div className="mt-6 p-4 bg-muted rounded-lg space-y-1">
+            <p className="text-xs text-muted-foreground text-center font-semibold">Demo Credentials</p>
             <p className="text-xs text-muted-foreground text-center">
-              <span className="font-semibold">Default credentials:</span><br />
-              admin@organization.com / admin123
+              <span className="text-primary font-medium">Super Admin:</span> admin@superapp.com / admin123
+            </p>
+            <p className="text-xs text-muted-foreground text-center">
+              <span className="text-amber-600 font-medium">Banner & News:</span> banner@superapp.com / banner123
+            </p>
+            <p className="text-xs text-muted-foreground text-center">
+              <span className="text-emerald-600 font-medium">Features & Nav:</span> features@superapp.com / features123
             </p>
           </div>
         </div>
