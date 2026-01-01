@@ -23,22 +23,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (email && password) {
       // Simulate API delay
       await new Promise(resolve => setTimeout(resolve, 500));
-      
-      // Check if logging in as admin
-      const isAdminLogin = email.includes('admin') && password.length >= 6;
-      
-      setUser({ 
-        ...mockUser, 
-        email,
-        name: isAdminLogin ? 'Super Admin' : mockUser.name,
-        role: isAdminLogin ? 'Admin' : mockUser.role
-      });
-      
-      // Also set admin user if admin credentials
-      if (isAdminLogin) {
-        setAdminUser({ ...mockAdminUser, email });
-      }
-      
+      setUser({ ...mockUser, email });
       return true;
     }
     return false;
