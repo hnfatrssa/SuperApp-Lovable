@@ -1,10 +1,22 @@
 import { useState } from 'react';
-import { Plus, Pencil, Trash2, Eye, EyeOff } from 'lucide-react';
+import { 
+  Plus, Pencil, Trash2, Eye, EyeOff,
+  Users, FileText, Calendar, MessageSquare, BookOpen, 
+  HelpCircle, Briefcase, Send, Home, Heart, Settings,
+  Bell, Map, CreditCard, ShoppingBag, Clipboard,
+  type LucideIcon
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCMS } from '@/contexts/CMSContext';
 import type { Feature } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { FeatureDialog } from '@/components/admin/FeatureDialog';
+
+const iconMap: Record<string, LucideIcon> = {
+  Users, FileText, Calendar, MessageSquare, BookOpen, 
+  HelpCircle, Briefcase, Send, Home, Heart, Settings,
+  Bell, Map, CreditCard, ShoppingBag, Clipboard,
+};
 
 export default function FeaturesPage() {
   const { features, updateFeature, deleteFeature: removeFeature, addFeature } = useCMS();
@@ -42,6 +54,21 @@ export default function FeaturesPage() {
     }
   };
 
+  const renderIcon = (feature: Feature) => {
+    if (feature.iconType === 'image' && feature.icon?.startsWith('data:')) {
+      return (
+        <img src={feature.icon} alt={feature.label} className="w-full h-full object-cover" />
+      );
+    }
+    
+    const IconComponent = iconMap[feature.icon];
+    if (IconComponent) {
+      return <IconComponent className="w-6 h-6" />;
+    }
+    
+    return <span className="text-lg font-medium">{feature.icon.slice(0, 2)}</span>;
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -73,11 +100,7 @@ export default function FeaturesPage() {
                 'w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden',
                 feature.iconType !== 'image' && 'bg-primary/10 text-primary'
               )}>
-                {feature.iconType === 'image' && feature.icon?.startsWith('data:') ? (
-                  <img src={feature.icon} alt={feature.label} className="w-full h-full object-cover" />
-                ) : (
-                  <span className="text-lg">{feature.icon.slice(0, 2)}</span>
-                )}
+                {renderIcon(feature)}
               </div>
               
               <div className="flex items-center gap-1">
