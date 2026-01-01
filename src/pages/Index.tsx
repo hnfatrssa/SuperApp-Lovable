@@ -1,19 +1,13 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '@/contexts/AuthContext';
 
-// This page redirects to the appropriate location based on auth state
+// This page redirects to home by default
 const Index = () => {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
 
   useEffect(() => {
-    if (isAuthenticated) {
-      navigate('/home', { replace: true });
-    } else {
-      navigate('/login', { replace: true });
-    }
-  }, [isAuthenticated, navigate]);
+    navigate('/home', { replace: true });
+  }, [navigate]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background">

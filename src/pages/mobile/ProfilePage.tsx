@@ -5,6 +5,7 @@ import {
   Shield, 
   HelpCircle, 
   LogOut,
+  LogIn,
   ChevronRight,
   Mail,
   Moon,
@@ -15,18 +16,22 @@ import { cn } from '@/lib/utils';
 import { useTheme } from '@/hooks/use-theme';
 
 const menuItems = [
-  { icon: Settings, label: 'Account Settings', path: '/profile/settings' },
-  { icon: Shield, label: 'Privacy & Security', path: '/profile/privacy' },
-  { icon: HelpCircle, label: 'Help & Support', path: '/profile/help' },
+  { icon: Settings, label: 'Account Settings', path: '/profile/settings', requiresAuth: true },
+  { icon: Shield, label: 'Privacy & Security', path: '/profile/privacy', requiresAuth: true },
+  { icon: HelpCircle, label: 'Help & Support', path: '/profile/help', requiresAuth: false },
 ];
 
 export default function ProfilePage() {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
   const handleLogout = () => {
     logout();
+    navigate('/home');
+  };
+
+  const handleLogin = () => {
     navigate('/login');
   };
 
@@ -45,7 +50,7 @@ export default function ProfilePage() {
               'w-16 h-16 rounded-full flex items-center justify-center',
               'bg-primary/10 text-primary'
             )}>
-              {user?.avatar ? (
+              {isAuthenticated && user?.avatar ? (
                 <img 
                   src={user.avatar} 
                   alt={user.name}
@@ -56,19 +61,46 @@ export default function ProfilePage() {
               )}
             </div>
             <div className="flex-1">
-              <h2 className="text-lg font-semibold text-foreground">
-                {user?.name || 'Guest User'}
-              </h2>
-              <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Mail className="w-3.5 h-3.5" />
-                {user?.email || 'Not signed in'}
-              </div>
-              <span className="inline-block mt-1 px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full">
-                {user?.role || 'Member'}
-              </span>
+              {isAuthenticated ? (
+                <>
+                  <h2 className="text-lg font-semibold text-foreground">
+                    {user?.name || 'User'}
+                  </h2>
+                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                    <Mail className="w-3.5 h-3.5" />
+                    {user?.email}
+                  </div>
+                  <span className="inline-block mt-1 px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full">
+                    {user?.role || 'Member'}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <h2 className="text-lg font-semibold text-foreground">Guest</h2>
+                  <p className="text-sm text-muted-foreground">Sign in to access all features</p>
+                </>
+              )}
             </div>
           </div>
         </div>
+
+        {/* Login Button (if not authenticated) */}
+        {!isAuthenticated && (
+          <button
+            onClick={handleLogin}
+            className={cn(
+              'w-full flex items-center gap-3 p-4',
+              'bg-primary text-primary-foreground rounded-xl',
+              'transition-colors touch-feedback hover:bg-primary/90'
+            )}
+          >
+            <LogIn className="w-5 h-5" />
+            <span className="flex-1 text-left text-sm font-medium">
+              Sign In
+            </span>
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        )}
 
         {/* Appearance Toggle */}
         <div className="bg-card rounded-xl shadow-card">
@@ -96,40 +128,50 @@ export default function ProfilePage() {
 
         {/* Menu Items */}
         <div className="bg-card rounded-xl shadow-card divide-y divide-border">
-          {menuItems.map((item) => (
-            <button
-              key={item.path}
-              onClick={() => navigate(item.path)}
-              className={cn(
-                'w-full flex items-center gap-3 p-4',
-                'text-foreground hover:bg-muted/50',
-                'transition-colors touch-feedback'
-              )}
-            >
-              <item.icon className="w-5 h-5 text-muted-foreground" />
-              <span className="flex-1 text-left text-sm font-medium">
-                {item.label}
-              </span>
-              <ChevronRight className="w-4 h-4 text-muted-foreground" />
-            </button>
-          ))}
+          {menuItems
+            .filter(item => isAuthenticated || !item.requiresAuth)
+            .map((item) => (
+              <button
+                key={item.path}
+                onClick={() => {
+                  if (item.requiresAuth && !isAuthenticated) {
+                    navigate('/login');
+                  } else {
+                    navigate(item.path);
+                  }
+                }}
+                className={cn(
+                  'w-full flex items-center gap-3 p-4',
+                  'text-foreground hover:bg-muted/50',
+                  'transition-colors touch-feedback'
+                )}
+              >
+                <item.icon className="w-5 h-5 text-muted-foreground" />
+                <span className="flex-1 text-left text-sm font-medium">
+                  {item.label}
+                </span>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </button>
+            ))}
         </div>
 
-        {/* Logout Button */}
-        <button
-          onClick={handleLogout}
-          className={cn(
-            'w-full flex items-center gap-3 p-4',
-            'bg-card rounded-xl shadow-card',
-            'text-destructive hover:bg-destructive/5',
-            'transition-colors touch-feedback'
-          )}
-        >
-          <LogOut className="w-5 h-5" />
-          <span className="flex-1 text-left text-sm font-medium">
-            Sign Out
-          </span>
-        </button>
+        {/* Logout Button (if authenticated) */}
+        {isAuthenticated && (
+          <button
+            onClick={handleLogout}
+            className={cn(
+              'w-full flex items-center gap-3 p-4',
+              'bg-card rounded-xl shadow-card',
+              'text-destructive hover:bg-destructive/5',
+              'transition-colors touch-feedback'
+            )}
+          >
+            <LogOut className="w-5 h-5" />
+            <span className="flex-1 text-left text-sm font-medium">
+              Sign Out
+            </span>
+          </button>
+        )}
 
         {/* App Info */}
         <div className="text-center pt-4 pb-8">
