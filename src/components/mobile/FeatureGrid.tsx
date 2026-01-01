@@ -133,7 +133,7 @@ export function FeatureGrid({
       <Dialog open={moreSheetOpen} onOpenChange={setMoreSheetOpen}>
         <DialogContent className="max-w-md rounded-2xl">
           <DialogHeader>
-            <DialogTitle>All Features</DialogTitle>
+            <DialogTitle>More Features</DialogTitle>
           </DialogHeader>
           <div className="grid grid-cols-4 gap-3 mt-2 max-h-[50vh] overflow-y-auto">
             {moreFeatures.map((feature) => (
