@@ -22,8 +22,8 @@ const sidebarItems = [
   { icon: Image, label: 'Banners', path: '/admin/banners' },
   { icon: Grid3X3, label: 'Features', path: '/admin/features' },
   { icon: Newspaper, label: 'News', path: '/admin/news' },
-  { icon: Bell, label: 'Notifications', path: '/admin/notifications' },
   { icon: Navigation, label: 'Navigation', path: '/admin/navigation' },
+  { icon: Bell, label: 'Notifications', path: '/admin/notifications' },
   { icon: Users, label: 'Users', path: '/admin/users' },
 ];
 
