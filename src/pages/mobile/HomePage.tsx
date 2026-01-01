@@ -5,17 +5,15 @@ import { NewsList } from '@/components/mobile/NewsList';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen pb-20">
+    <div className="min-h-screen pb-20 bg-background">
       <AppHeader showGreeting />
       
-      <main className="space-y-6">
+      <main className="space-y-5 pt-2">
         {/* Banner Carousel */}
-        <section>
-          <BannerCarousel />
-        </section>
+        <BannerCarousel />
 
         {/* Feature Grid */}
-        <FeatureGrid title="Quick Access" />
+        <FeatureGrid title="" />
 
         {/* News List */}
         <NewsList title="Latest Updates" limit={3} />
