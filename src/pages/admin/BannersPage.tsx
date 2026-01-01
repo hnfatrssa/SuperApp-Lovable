@@ -22,6 +22,22 @@ import { useCMS } from '@/contexts/CMSContext';
 import type { Banner } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { BannerDialog } from '@/components/admin/BannerDialog';
+import { QuickGuide } from '@/components/admin/QuickGuide';
+
+const bannerTips = [
+  {
+    title: "Drag to reorder",
+    description: "Use the grip handle (⋮⋮) to drag and drop banners into your preferred order."
+  },
+  {
+    title: "Toggle visibility",
+    description: "Click Active/Hidden to show or hide banners from the mobile app carousel."
+  },
+  {
+    title: "Link types",
+    description: "Internal links navigate within the app, Webview opens URLs in-app, External opens in browser."
+  },
+];
 
 interface SortableBannerRowProps {
   banner: Banner;
@@ -206,6 +222,9 @@ export default function BannersPage() {
           Add Banner
         </Button>
       </div>
+
+      {/* Quick Guide */}
+      <QuickGuide title="Banners Guide" tips={bannerTips} />
 
       {/* Banners List */}
       <div className="bg-card rounded-xl border border-border overflow-hidden">

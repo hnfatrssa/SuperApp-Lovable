@@ -6,6 +6,22 @@ import type { NavItem } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { NavItemDialog } from '@/components/admin/NavItemDialog';
 import { toast } from 'sonner';
+import { QuickGuide } from '@/components/admin/QuickGuide';
+
+const navigationTips = [
+  {
+    title: "Bottom navigation bar",
+    description: "These items appear in the mobile app's bottom navigation bar (max 4-5 recommended)."
+  },
+  {
+    title: "Icon names",
+    description: "Use Lucide icon names like Home, Grid3X3, Newspaper, User for navigation icons."
+  },
+  {
+    title: "Destination types",
+    description: "Internal navigates within the app, Webview opens external URLs in the app browser."
+  },
+];
 
 export default function NavigationPage() {
   const { navItems, updateNavItem, deleteNavItem: removeNavItem, addNavItem } = useCMS();
@@ -64,6 +80,9 @@ export default function NavigationPage() {
           </Button>
         </div>
       </div>
+
+      {/* Quick Guide */}
+      <QuickGuide title="Navigation Guide" tips={navigationTips} />
 
       {/* Navigation Items */}
       <div className="bg-card rounded-xl border border-border overflow-hidden">
