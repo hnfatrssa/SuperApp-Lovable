@@ -1,4 +1,21 @@
 import { useState } from 'react';
+import { 
+  DndContext, 
+  closestCenter, 
+  KeyboardSensor, 
+  PointerSensor, 
+  useSensor, 
+  useSensors,
+  DragEndEvent 
+} from '@dnd-kit/core';
+import { 
+  arrayMove, 
+  SortableContext, 
+  sortableKeyboardCoordinates, 
+  verticalListSortingStrategy,
+  useSortable 
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 import { Plus, Pencil, Trash2, GripVertical, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCMS } from '@/contexts/CMSContext';
@@ -6,10 +23,142 @@ import type { Banner } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { BannerDialog } from '@/components/admin/BannerDialog';
 
+interface SortableBannerRowProps {
+  banner: Banner;
+  onToggleActive: (id: string) => void;
+  onEdit: (banner: Banner) => void;
+  onDelete: (id: string) => void;
+}
+
+function SortableBannerRow({ banner, onToggleActive, onEdit, onDelete }: SortableBannerRowProps) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: banner.id });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  return (
+    <div 
+      ref={setNodeRef}
+      style={style}
+      className={cn(
+        'grid grid-cols-12 gap-4 p-4 items-center hover:bg-muted/30 transition-colors border-b border-border last:border-b-0',
+        isDragging && 'bg-muted/50 shadow-lg z-50 relative'
+      )}
+    >
+      <div className="col-span-1">
+        <button 
+          {...attributes}
+          {...listeners}
+          className="text-muted-foreground hover:text-foreground cursor-grab active:cursor-grabbing touch-none"
+        >
+          <GripVertical className="w-5 h-5" />
+        </button>
+      </div>
+      
+      <div className="col-span-4">
+        <p className="font-medium text-foreground">{banner.title}</p>
+        {banner.subtitle && (
+          <p className="text-sm text-muted-foreground truncate">{banner.subtitle}</p>
+        )}
+      </div>
+      
+      <div className="col-span-2">
+        <span className={cn(
+          'inline-flex items-center px-2 py-1 rounded-md text-xs font-medium',
+          banner.linkType === 'internal' && 'bg-blue-500/10 text-blue-600',
+          banner.linkType === 'webview' && 'bg-purple-500/10 text-purple-600',
+          banner.linkType === 'external' && 'bg-orange-500/10 text-orange-600',
+        )}>
+          {banner.linkType}
+        </span>
+      </div>
+      
+      <div className="col-span-2">
+        <button
+          onClick={() => onToggleActive(banner.id)}
+          className={cn(
+            'inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium transition-colors',
+            banner.isActive 
+              ? 'bg-green-500/10 text-green-600' 
+              : 'bg-muted text-muted-foreground'
+          )}
+        >
+          {banner.isActive ? (
+            <>
+              <Eye className="w-3 h-3" />
+              Active
+            </>
+          ) : (
+            <>
+              <EyeOff className="w-3 h-3" />
+              Hidden
+            </>
+          )}
+        </button>
+      </div>
+      
+      <div className="col-span-1">
+        <span className="text-sm text-muted-foreground">{banner.order}</span>
+      </div>
+      
+      <div className="col-span-2 flex items-center justify-end gap-2">
+        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => onEdit(banner)}>
+          <Pencil className="w-4 h-4" />
+        </Button>
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          className="h-8 w-8 text-destructive hover:text-destructive"
+          onClick={() => onDelete(banner.id)}
+        >
+          <Trash2 className="w-4 h-4" />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export default function BannersPage() {
-  const { banners, updateBanner, deleteBanner: removeBanner, addBanner } = useCMS();
+  const { banners, setBanners, updateBanner, deleteBanner: removeBanner, addBanner } = useCMS();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingBanner, setEditingBanner] = useState<Banner | null>(null);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  const sortedBanners = [...banners].sort((a, b) => a.order - b.order);
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+
+    if (over && active.id !== over.id) {
+      const oldIndex = sortedBanners.findIndex(b => b.id === active.id);
+      const newIndex = sortedBanners.findIndex(b => b.id === over.id);
+      
+      const reordered = arrayMove(sortedBanners, oldIndex, newIndex);
+      
+      // Update order values
+      const updatedBanners = reordered.map((banner, index) => ({
+        ...banner,
+        order: index + 1,
+      }));
+      
+      setBanners(updatedBanners);
+    }
+  };
 
   const toggleActive = (id: string) => {
     const banner = banners.find(b => b.id === id);
@@ -69,80 +218,28 @@ export default function BannersPage() {
           <div className="col-span-2 text-right">Actions</div>
         </div>
 
-        <div className="divide-y divide-border">
-          {[...banners].sort((a, b) => a.order - b.order).map((banner) => (
-            <div 
-              key={banner.id}
-              className="grid grid-cols-12 gap-4 p-4 items-center hover:bg-muted/30 transition-colors"
-            >
-              <div className="col-span-1">
-                <button className="text-muted-foreground hover:text-foreground cursor-grab">
-                  <GripVertical className="w-5 h-5" />
-                </button>
-              </div>
-              
-              <div className="col-span-4">
-                <p className="font-medium text-foreground">{banner.title}</p>
-                {banner.subtitle && (
-                  <p className="text-sm text-muted-foreground truncate">{banner.subtitle}</p>
-                )}
-              </div>
-              
-              <div className="col-span-2">
-                <span className={cn(
-                  'inline-flex items-center px-2 py-1 rounded-md text-xs font-medium',
-                  banner.linkType === 'internal' && 'bg-blue-500/10 text-blue-600',
-                  banner.linkType === 'webview' && 'bg-purple-500/10 text-purple-600',
-                  banner.linkType === 'external' && 'bg-orange-500/10 text-orange-600',
-                )}>
-                  {banner.linkType}
-                </span>
-              </div>
-              
-              <div className="col-span-2">
-                <button
-                  onClick={() => toggleActive(banner.id)}
-                  className={cn(
-                    'inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium transition-colors',
-                    banner.isActive 
-                      ? 'bg-green-500/10 text-green-600' 
-                      : 'bg-muted text-muted-foreground'
-                  )}
-                >
-                  {banner.isActive ? (
-                    <>
-                      <Eye className="w-3 h-3" />
-                      Active
-                    </>
-                  ) : (
-                    <>
-                      <EyeOff className="w-3 h-3" />
-                      Hidden
-                    </>
-                  )}
-                </button>
-              </div>
-              
-              <div className="col-span-1">
-                <span className="text-sm text-muted-foreground">{banner.order}</span>
-              </div>
-              
-              <div className="col-span-2 flex items-center justify-end gap-2">
-                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(banner)}>
-                  <Pencil className="w-4 h-4" />
-                </Button>
-                <Button 
-                  variant="ghost" 
-                  size="icon" 
-                  className="h-8 w-8 text-destructive hover:text-destructive"
-                  onClick={() => handleDelete(banner.id)}
-                >
-                  <Trash2 className="w-4 h-4" />
-                </Button>
-              </div>
+        <DndContext 
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          onDragEnd={handleDragEnd}
+        >
+          <SortableContext 
+            items={sortedBanners.map(b => b.id)}
+            strategy={verticalListSortingStrategy}
+          >
+            <div>
+              {sortedBanners.map((banner) => (
+                <SortableBannerRow
+                  key={banner.id}
+                  banner={banner}
+                  onToggleActive={toggleActive}
+                  onEdit={handleEdit}
+                  onDelete={handleDelete}
+                />
+              ))}
             </div>
-          ))}
-        </div>
+          </SortableContext>
+        </DndContext>
 
         {banners.length === 0 && (
           <div className="p-12 text-center">
