@@ -16,6 +16,7 @@ export interface Feature {
   id: string;
   label: string;
   icon: string;
+  iconType: 'lucide' | 'image';
   description?: string;
   openType: 'placeholder' | 'webview';
   target: string;
@@ -90,6 +91,7 @@ export const mockFeatures: Feature[] = [
     id: 'feature-1',
     label: 'Directory',
     icon: 'Users',
+    iconType: 'lucide',
     description: 'Browse member directory',
     openType: 'placeholder',
     target: 'directory',
@@ -100,6 +102,7 @@ export const mockFeatures: Feature[] = [
     id: 'feature-2',
     label: 'Documents',
     icon: 'FileText',
+    iconType: 'lucide',
     description: 'Access shared files',
     openType: 'placeholder',
     target: 'documents',
@@ -110,6 +113,7 @@ export const mockFeatures: Feature[] = [
     id: 'feature-3',
     label: 'Calendar',
     icon: 'Calendar',
+    iconType: 'lucide',
     description: 'View upcoming events',
     openType: 'placeholder',
     target: 'calendar',
@@ -120,6 +124,7 @@ export const mockFeatures: Feature[] = [
     id: 'feature-4',
     label: 'Messages',
     icon: 'MessageSquare',
+    iconType: 'lucide',
     description: 'Internal messaging',
     openType: 'placeholder',
     target: 'messages',
@@ -130,6 +135,7 @@ export const mockFeatures: Feature[] = [
     id: 'feature-5',
     label: 'Resources',
     icon: 'BookOpen',
+    iconType: 'lucide',
     description: 'Learning materials',
     openType: 'webview',
     target: 'https://example.com/resources',
@@ -140,6 +146,7 @@ export const mockFeatures: Feature[] = [
     id: 'feature-6',
     label: 'Support',
     icon: 'HelpCircle',
+    iconType: 'lucide',
     description: 'Get help',
     openType: 'placeholder',
     target: 'support',
