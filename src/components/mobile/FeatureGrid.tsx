@@ -133,7 +133,7 @@ export function FeatureGrid({
       <Sheet open={moreSheetOpen} onOpenChange={setMoreSheetOpen}>
         <SheetContent 
           side="bottom" 
-          className="h-auto max-h-[60vh] rounded-t-2xl max-w-md mx-auto left-0 right-0 inset-x-auto"
+          className="h-auto max-h-[60vh] rounded-t-2xl max-w-md !left-1/2 !-translate-x-1/2 !right-auto"
         >
           <SheetHeader>
             <SheetTitle>All Features</SheetTitle>
