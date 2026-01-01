@@ -3,9 +3,12 @@ import { Plus, Pencil, Trash2, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { mockFeatures, type Feature } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
+import { FeatureDialog } from '@/components/admin/FeatureDialog';
 
 export default function FeaturesPage() {
   const [features, setFeatures] = useState<Feature[]>(mockFeatures);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingFeature, setEditingFeature] = useState<Feature | null>(null);
 
   const toggleActive = (id: string) => {
     setFeatures(prev => prev.map(f => 
@@ -19,6 +22,30 @@ export default function FeaturesPage() {
     }
   };
 
+  const handleCreate = () => {
+    setEditingFeature(null);
+    setDialogOpen(true);
+  };
+
+  const handleEdit = (feature: Feature) => {
+    setEditingFeature(feature);
+    setDialogOpen(true);
+  };
+
+  const handleSave = (featureData: Omit<Feature, 'id'> & { id?: string }) => {
+    if (featureData.id) {
+      setFeatures(prev => prev.map(f => 
+        f.id === featureData.id ? { ...f, ...featureData } as Feature : f
+      ));
+    } else {
+      const newFeature: Feature = {
+        ...featureData,
+        id: `feature-${Date.now()}`,
+      };
+      setFeatures(prev => [...prev, newFeature]);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -29,7 +56,7 @@ export default function FeaturesPage() {
             Manage quick access features on the home screen
           </p>
         </div>
-        <Button className="gap-2">
+        <Button className="gap-2" onClick={handleCreate}>
           <Plus className="w-4 h-4" />
           Add Feature
         </Button>
@@ -54,7 +81,7 @@ export default function FeaturesPage() {
               </div>
               
               <div className="flex items-center gap-1">
-                <Button variant="ghost" size="icon" className="h-8 w-8">
+                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(feature)}>
                   <Pencil className="w-4 h-4" />
                 </Button>
                 <Button 
@@ -113,6 +140,13 @@ export default function FeaturesPage() {
           <p className="text-muted-foreground">No features yet. Create your first feature.</p>
         </div>
       )}
+
+      <FeatureDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        feature={editingFeature}
+        onSave={handleSave}
+      />
     </div>
   );
 }

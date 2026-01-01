@@ -3,9 +3,12 @@ import { Plus, Pencil, Trash2, GripVertical, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { mockBanners, type Banner } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
+import { BannerDialog } from '@/components/admin/BannerDialog';
 
 export default function BannersPage() {
   const [banners, setBanners] = useState<Banner[]>(mockBanners);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingBanner, setEditingBanner] = useState<Banner | null>(null);
 
   const toggleActive = (id: string) => {
     setBanners(prev => prev.map(b => 
@@ -19,6 +22,30 @@ export default function BannersPage() {
     }
   };
 
+  const handleCreate = () => {
+    setEditingBanner(null);
+    setDialogOpen(true);
+  };
+
+  const handleEdit = (banner: Banner) => {
+    setEditingBanner(banner);
+    setDialogOpen(true);
+  };
+
+  const handleSave = (bannerData: Omit<Banner, 'id'> & { id?: string }) => {
+    if (bannerData.id) {
+      setBanners(prev => prev.map(b => 
+        b.id === bannerData.id ? { ...b, ...bannerData } as Banner : b
+      ));
+    } else {
+      const newBanner: Banner = {
+        ...bannerData,
+        id: `banner-${Date.now()}`,
+      };
+      setBanners(prev => [...prev, newBanner]);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -29,7 +56,7 @@ export default function BannersPage() {
             Manage carousel banners for the home screen
           </p>
         </div>
-        <Button className="gap-2">
+        <Button className="gap-2" onClick={handleCreate}>
           <Plus className="w-4 h-4" />
           Add Banner
         </Button>
@@ -105,7 +132,7 @@ export default function BannersPage() {
               </div>
               
               <div className="col-span-2 flex items-center justify-end gap-2">
-                <Button variant="ghost" size="icon" className="h-8 w-8">
+                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(banner)}>
                   <Pencil className="w-4 h-4" />
                 </Button>
                 <Button 
@@ -127,6 +154,13 @@ export default function BannersPage() {
           </div>
         )}
       </div>
+
+      <BannerDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        banner={editingBanner}
+        onSave={handleSave}
+      />
     </div>
   );
 }
