@@ -6,21 +6,20 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { Loader2, Eye, EyeOff, ArrowLeft } from 'lucide-react';
-
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const {
+    login
+  } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setIsLoading(true);
-
     try {
       const success = await login(email, password);
       if (success) {
@@ -34,16 +33,11 @@ export default function LoginPage() {
       setIsLoading(false);
     }
   };
-
-  return (
-    <div className="min-h-screen flex flex-col bg-background safe-top safe-bottom max-w-md mx-auto">
+  return <div className="min-h-screen flex flex-col bg-background safe-top safe-bottom max-w-md mx-auto">
       {/* Mobile Header */}
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm border-b border-border">
         <div className="flex items-center gap-3 p-4">
-          <button
-            onClick={() => navigate(-1)}
-            className="p-2 -ml-2 rounded-lg hover:bg-muted transition-colors touch-feedback"
-          >
+          <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-lg hover:bg-muted transition-colors touch-feedback">
             <ArrowLeft className="w-5 h-5" />
           </button>
           <h1 className="text-lg font-semibold text-foreground">Sign In</h1>
@@ -54,10 +48,7 @@ export default function LoginPage() {
       <div className="flex-1 px-4 py-6">
         {/* Logo/Brand */}
         <div className="mb-8 text-center">
-          <div className={cn(
-            'w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4',
-            'bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-lg'
-          )}>
+          <div className={cn('w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4', 'bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-lg')}>
             <span className="text-3xl font-bold">S</span>
           </div>
           <h2 className="text-xl font-bold text-foreground">Welcome back</h2>
@@ -71,16 +62,7 @@ export default function LoginPage() {
               <Label htmlFor="email" className="text-sm font-medium">
                 Email
               </Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="demo@superapp.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="h-12 rounded-xl"
-                disabled={isLoading}
-              />
+              <Input id="email" type="email" placeholder="demo@superapp.com" value={email} onChange={e => setEmail(e.target.value)} required className="h-12 rounded-xl" disabled={isLoading} />
             </div>
 
             <div className="space-y-2">
@@ -88,49 +70,22 @@ export default function LoginPage() {
                 Password
               </Label>
               <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  className="h-12 rounded-xl pr-12"
-                  disabled={isLoading}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground touch-feedback"
-                >
-                  {showPassword ? (
-                    <EyeOff className="w-5 h-5" />
-                  ) : (
-                    <Eye className="w-5 h-5" />
-                  )}
+                <Input id="password" type={showPassword ? 'text' : 'password'} placeholder="Enter your password" value={password} onChange={e => setPassword(e.target.value)} required className="h-12 rounded-xl pr-12" disabled={isLoading} />
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground touch-feedback">
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
             </div>
 
-            {error && (
-              <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/20">
+            {error && <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/20">
                 <p className="text-sm text-destructive text-center">{error}</p>
-              </div>
-            )}
+              </div>}
 
-            <Button
-              type="submit"
-              className="w-full h-12 rounded-xl text-base font-medium"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <>
+            <Button type="submit" className="w-full h-12 rounded-xl text-base font-medium" disabled={isLoading}>
+              {isLoading ? <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                   Signing in...
-                </>
-              ) : (
-                'Sign In'
-              )}
+                </> : 'Sign In'}
             </Button>
           </form>
         </div>
@@ -154,10 +109,7 @@ export default function LoginPage() {
 
         {/* Skip login */}
         <div className="mt-4 text-center">
-          <button
-            onClick={() => navigate('/home')}
-            className="text-sm text-primary font-medium touch-feedback"
-          >
+          <button onClick={() => navigate('/home')} className="text-sm text-primary font-medium touch-feedback">
             Continue as guest
           </button>
         </div>
@@ -165,10 +117,7 @@ export default function LoginPage() {
 
       {/* Footer */}
       <div className="p-4 text-center safe-bottom">
-        <p className="text-xs text-muted-foreground">
-          Superapp Shell v0.1
-        </p>
+        <p className="text-xs text-muted-foreground">SuperApp Shell v1.0</p>
       </div>
-    </div>
-  );
+    </div>;
 }
