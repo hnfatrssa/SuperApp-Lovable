@@ -19,6 +19,8 @@ import NewsDetailPage from "./pages/mobile/NewsDetailPage";
 import ProfilePage from "./pages/mobile/ProfilePage";
 import FeaturePage from "./pages/mobile/FeaturePage";
 import WebViewPage from "./pages/mobile/WebViewPage";
+import SearchPage from "./pages/mobile/SearchPage";
+import NotificationsPage from "./pages/mobile/NotificationsPage";
 
 // Pages - Admin
 import AdminLoginPage from "./pages/admin/AdminLoginPage";
@@ -27,6 +29,7 @@ import BannersPage from "./pages/admin/BannersPage";
 import FeaturesPage from "./pages/admin/FeaturesPage";
 import NewsAdminPage from "./pages/admin/NewsAdminPage";
 import NavigationPage from "./pages/admin/NavigationPage";
+import NotificationsAdminPage from "./pages/admin/NotificationsAdminPage";
 
 import NotFound from "./pages/NotFound";
 
@@ -53,6 +56,8 @@ const App = () => (
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/profile/:section" element={<ProfilePage />} />
               <Route path="/feature/:id" element={<FeaturePage />} />
+              <Route path="/search" element={<SearchPage />} />
+              <Route path="/notifications" element={<NotificationsPage />} />
             </Route>
             <Route path="/webview" element={<WebViewPage />} />
 
@@ -63,6 +68,7 @@ const App = () => (
               <Route path="banners" element={<BannersPage />} />
               <Route path="features" element={<FeaturesPage />} />
               <Route path="news" element={<NewsAdminPage />} />
+              <Route path="notifications" element={<NotificationsAdminPage />} />
               <Route path="navigation" element={<NavigationPage />} />
             </Route>
 

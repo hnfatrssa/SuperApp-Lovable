@@ -309,3 +309,76 @@ export const mockStats = {
   totalUsers: 156,
   activeUsers: 89,
 };
+
+// Notification interface and mock data
+export interface Notification {
+  id: string;
+  title: string;
+  message: string;
+  type: 'info' | 'warning' | 'success' | 'alert';
+  isRead: boolean;
+  createdAt: string;
+  linkType?: 'internal' | 'webview' | 'external';
+  linkTarget?: string;
+}
+
+export const mockNotifications: Notification[] = [
+  {
+    id: 'notif-1',
+    title: 'Welcome!',
+    message: 'Thank you for joining our platform. Explore the features available to you.',
+    type: 'success',
+    isRead: false,
+    createdAt: '2026-01-01T10:00:00Z',
+    linkType: 'internal',
+    linkTarget: '/home',
+  },
+  {
+    id: 'notif-2',
+    title: 'New Feature Available',
+    message: 'Check out the new Document Center for easy access to shared files.',
+    type: 'info',
+    isRead: false,
+    createdAt: '2025-12-30T14:30:00Z',
+    linkType: 'internal',
+    linkTarget: '/feature/documents',
+  },
+  {
+    id: 'notif-3',
+    title: 'Maintenance Scheduled',
+    message: 'System maintenance is scheduled for January 5th, 2-4 AM UTC.',
+    type: 'warning',
+    isRead: true,
+    createdAt: '2025-12-28T09:00:00Z',
+  },
+  {
+    id: 'notif-4',
+    title: 'Profile Update Required',
+    message: 'Please update your profile information to continue using all features.',
+    type: 'alert',
+    isRead: false,
+    createdAt: '2025-12-27T16:45:00Z',
+    linkType: 'internal',
+    linkTarget: '/profile',
+  },
+];
+
+// Menu items for mobile drawer
+export interface MenuItem {
+  id: string;
+  label: string;
+  icon: string;
+  type: 'link' | 'divider' | 'action';
+  target?: string;
+  order: number;
+}
+
+export const mockMenuItems: MenuItem[] = [
+  { id: 'menu-1', label: 'Home', icon: 'Home', type: 'link', target: '/home', order: 1 },
+  { id: 'menu-2', label: 'My Profile', icon: 'User', type: 'link', target: '/profile', order: 2 },
+  { id: 'menu-3', label: 'Notifications', icon: 'Bell', type: 'link', target: '/notifications', order: 3 },
+  { id: 'menu-4', label: 'Services', icon: 'Grid3X3', type: 'link', target: '/services', order: 4 },
+  { id: 'menu-5', label: 'News & Updates', icon: 'Newspaper', type: 'link', target: '/news', order: 5 },
+  { id: 'menu-6', label: 'Settings', icon: 'Settings', type: 'link', target: '/profile/settings', order: 6 },
+  { id: 'menu-7', label: 'Help & Support', icon: 'HelpCircle', type: 'link', target: '/feature/support', order: 7 },
+];
