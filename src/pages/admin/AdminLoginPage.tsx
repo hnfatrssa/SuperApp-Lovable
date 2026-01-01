@@ -15,6 +15,12 @@ export default function AdminLoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
+  const getDefaultRoute = (email: string): string => {
+    if (email === 'banner@superapp.com') return '/admin/banners';
+    if (email === 'features@superapp.com') return '/admin/features';
+    return '/admin';
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -23,7 +29,7 @@ export default function AdminLoginPage() {
     try {
       const success = await adminLogin(email, password);
       if (success) {
-        navigate('/admin');
+        navigate(getDefaultRoute(email));
       } else {
         setError('Invalid admin credentials');
       }
