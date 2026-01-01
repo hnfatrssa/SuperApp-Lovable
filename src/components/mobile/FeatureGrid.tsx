@@ -1,43 +1,25 @@
 import { useNavigate } from 'react-router-dom';
 import { 
-  Users, 
-  FileText, 
-  Calendar, 
-  MessageSquare, 
-  BookOpen, 
-  HelpCircle,
-  Briefcase,
-  Send,
-  Home,
-  Heart,
+  Users, FileText, Calendar, MessageSquare, BookOpen, 
+  HelpCircle, Briefcase, Send, Home, Heart, Settings,
+  Bell, Map, CreditCard, ShoppingBag, Clipboard, Star,
+  Zap, Globe, Lock, Mail, Phone, Camera, Music, Video,
+  Folder, Download, Upload, Share2, Link, MoreHorizontal,
   type LucideIcon 
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useCMS } from '@/contexts/CMSContext';
 import type { Feature } from '@/lib/mock-data';
+import { useState } from 'react';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 
 const iconMap: Record<string, LucideIcon> = {
-  Users,
-  FileText,
-  Calendar,
-  MessageSquare,
-  BookOpen,
-  HelpCircle,
-  Briefcase,
-  Send,
-  Home,
-  Heart,
+  Users, FileText, Calendar, MessageSquare, BookOpen,
+  HelpCircle, Briefcase, Send, Home, Heart, Settings,
+  Bell, Map, CreditCard, ShoppingBag, Clipboard, Star,
+  Zap, Globe, Lock, Mail, Phone, Camera, Music, Video,
+  Folder, Download, Upload, Share2, Link,
 };
-
-// Color palette for feature cards
-const featureColors = [
-  'from-violet-500 to-purple-600',
-  'from-blue-500 to-cyan-500',
-  'from-emerald-500 to-teal-500',
-  'from-orange-500 to-amber-500',
-  'from-pink-500 to-rose-500',
-  'from-indigo-500 to-blue-500',
-];
 
 interface FeatureGridProps {
   title?: string;
@@ -48,8 +30,12 @@ export function FeatureGrid({
 }: FeatureGridProps) {
   const navigate = useNavigate();
   const { features } = useCMS();
+  const [moreSheetOpen, setMoreSheetOpen] = useState(false);
 
   const activeFeatures = features.filter(f => f.isActive).sort((a, b) => a.order - b.order);
+  const showMore = activeFeatures.length > 8;
+  const visibleFeatures = showMore ? activeFeatures.slice(0, 7) : activeFeatures.slice(0, 8);
+  const moreFeatures = showMore ? activeFeatures.slice(7) : [];
 
   const handleFeatureClick = (feature: Feature) => {
     if (feature.openType === 'webview') {
@@ -63,10 +49,19 @@ export function FeatureGrid({
     return null;
   }
 
-  const FeatureCard = ({ feature, index }: { feature: Feature; index: number }) => {
+  const getShapeClassName = (shape: Feature['iconShape']) => {
+    switch (shape) {
+      case 'circle': return 'rounded-full';
+      case 'square': return 'rounded-md';
+      default: return 'rounded-xl';
+    }
+  };
+
+  const FeatureCard = ({ feature }: { feature: Feature }) => {
     const IconComponent = iconMap[feature.icon] || HelpCircle;
-    const colorClass = featureColors[index % featureColors.length];
     const isImageIcon = feature.iconType === 'image' && feature.icon?.startsWith('data:');
+    const iconColor = feature.iconColor || '#8B5CF6';
+    const iconShape = feature.iconShape || 'rounded';
     
     return (
       <button
@@ -77,11 +72,15 @@ export function FeatureGrid({
           'transition-all duration-200 touch-feedback'
         )}
       >
-        <div className={cn(
-          'w-12 h-12 rounded-xl flex items-center justify-center mb-2 overflow-hidden',
-          !isImageIcon && 'bg-gradient-to-br',
-          !isImageIcon && colorClass
-        )}>
+        <div 
+          className={cn(
+            'w-12 h-12 flex items-center justify-center mb-2 overflow-hidden',
+            getShapeClassName(iconShape)
+          )}
+          style={{ 
+            backgroundColor: isImageIcon ? undefined : `${iconColor}20`
+          }}
+        >
           {isImageIcon ? (
             <img 
               src={feature.icon} 
@@ -89,7 +88,7 @@ export function FeatureGrid({
               className="w-full h-full object-cover"
             />
           ) : (
-            <IconComponent className="w-6 h-6 text-white" />
+            <IconComponent className="w-6 h-6" style={{ color: iconColor }} />
           )}
         </div>
         <span className="text-xs font-medium text-foreground text-center leading-tight">
@@ -99,15 +98,49 @@ export function FeatureGrid({
     );
   };
 
-  return (
-    <section className="px-4">
-      {title && <h2 className="text-base font-semibold text-foreground mb-3">{title}</h2>}
-      
-      <div className="grid grid-cols-4 gap-3">
-        {activeFeatures.slice(0, 8).map((feature, index) => (
-          <FeatureCard key={feature.id} feature={feature} index={index} />
-        ))}
+  const MoreButton = () => (
+    <button
+      onClick={() => setMoreSheetOpen(true)}
+      className={cn(
+        'flex flex-col items-center p-4 rounded-2xl',
+        'bg-card shadow-card hover:shadow-elevated',
+        'transition-all duration-200 touch-feedback'
+      )}
+    >
+      <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-2 bg-muted">
+        <MoreHorizontal className="w-6 h-6 text-muted-foreground" />
       </div>
-    </section>
+      <span className="text-xs font-medium text-foreground text-center leading-tight">
+        More
+      </span>
+    </button>
+  );
+
+  return (
+    <>
+      <section className="px-4">
+        {title && <h2 className="text-base font-semibold text-foreground mb-3">{title}</h2>}
+        
+        <div className="grid grid-cols-4 gap-3">
+          {visibleFeatures.map((feature) => (
+            <FeatureCard key={feature.id} feature={feature} />
+          ))}
+          {showMore && <MoreButton />}
+        </div>
+      </section>
+
+      <Sheet open={moreSheetOpen} onOpenChange={setMoreSheetOpen}>
+        <SheetContent side="bottom" className="h-[70vh] rounded-t-2xl">
+          <SheetHeader>
+            <SheetTitle>All Features</SheetTitle>
+          </SheetHeader>
+          <div className="grid grid-cols-4 gap-3 mt-4 overflow-y-auto">
+            {moreFeatures.map((feature) => (
+              <FeatureCard key={feature.id} feature={feature} />
+            ))}
+          </div>
+        </SheetContent>
+      </Sheet>
+    </>
   );
 }
