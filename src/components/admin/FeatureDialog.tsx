@@ -5,14 +5,49 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
-import { Upload, X, Image as ImageIcon } from 'lucide-react';
+import { 
+  Upload, X, Check,
+  Users, FileText, Calendar, MessageSquare, BookOpen, 
+  HelpCircle, Briefcase, Send, Home, Heart, Settings,
+  Bell, Map, CreditCard, ShoppingBag, Clipboard, Star,
+  Zap, Globe, Lock, Mail, Phone, Camera, Music, Video,
+  Folder, Download, Upload as UploadIcon, Share2, Link,
+  type LucideIcon
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Feature } from '@/lib/mock-data';
 
-const iconOptions = [
-  'Users', 'FileText', 'Calendar', 'MessageSquare', 'BookOpen', 
-  'HelpCircle', 'Briefcase', 'Send', 'Home', 'Heart', 'Settings',
-  'Bell', 'Map', 'CreditCard', 'ShoppingBag', 'Clipboard'
+const iconOptions: { name: string; icon: LucideIcon }[] = [
+  { name: 'Users', icon: Users },
+  { name: 'FileText', icon: FileText },
+  { name: 'Calendar', icon: Calendar },
+  { name: 'MessageSquare', icon: MessageSquare },
+  { name: 'BookOpen', icon: BookOpen },
+  { name: 'HelpCircle', icon: HelpCircle },
+  { name: 'Briefcase', icon: Briefcase },
+  { name: 'Send', icon: Send },
+  { name: 'Home', icon: Home },
+  { name: 'Heart', icon: Heart },
+  { name: 'Settings', icon: Settings },
+  { name: 'Bell', icon: Bell },
+  { name: 'Map', icon: Map },
+  { name: 'CreditCard', icon: CreditCard },
+  { name: 'ShoppingBag', icon: ShoppingBag },
+  { name: 'Clipboard', icon: Clipboard },
+  { name: 'Star', icon: Star },
+  { name: 'Zap', icon: Zap },
+  { name: 'Globe', icon: Globe },
+  { name: 'Lock', icon: Lock },
+  { name: 'Mail', icon: Mail },
+  { name: 'Phone', icon: Phone },
+  { name: 'Camera', icon: Camera },
+  { name: 'Music', icon: Music },
+  { name: 'Video', icon: Video },
+  { name: 'Folder', icon: Folder },
+  { name: 'Download', icon: Download },
+  { name: 'Upload', icon: UploadIcon },
+  { name: 'Share2', icon: Share2 },
+  { name: 'Link', icon: Link },
 ];
 
 interface FeatureDialogProps {
@@ -98,7 +133,7 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{feature ? 'Edit Feature' : 'Create Feature'}</DialogTitle>
         </DialogHeader>
@@ -134,7 +169,7 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
             <div className="flex gap-2">
               <button
                 type="button"
-                onClick={() => setFormData(prev => ({ ...prev, iconType: 'lucide', icon: 'Users' }))}
+                onClick={() => setFormData(prev => ({ ...prev, iconType: 'lucide', icon: prev.iconType === 'lucide' ? prev.icon : 'Users' }))}
                 className={cn(
                   'flex-1 px-3 py-2 rounded-md text-sm font-medium transition-colors',
                   formData.iconType === 'lucide'
@@ -158,21 +193,32 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
               </button>
             </div>
 
-            {/* Lucide Icon Selector */}
+            {/* Lucide Icon Picker Grid */}
             {formData.iconType === 'lucide' && (
-              <select
-                id="icon"
-                value={formData.icon}
-                onChange={(e) => setFormData(prev => ({ ...prev, icon: e.target.value }))}
-                className={cn(
-                  'w-full h-10 px-3 rounded-md border border-input bg-background',
-                  'text-sm focus:outline-none focus:ring-2 focus:ring-ring'
-                )}
-              >
-                {iconOptions.map(icon => (
-                  <option key={icon} value={icon}>{icon}</option>
+              <div className="grid grid-cols-6 gap-2 p-3 bg-muted/50 rounded-lg border border-border max-h-48 overflow-y-auto">
+                {iconOptions.map(({ name, icon: IconComponent }) => (
+                  <button
+                    key={name}
+                    type="button"
+                    onClick={() => setFormData(prev => ({ ...prev, icon: name }))}
+                    className={cn(
+                      'relative p-2.5 rounded-lg transition-all flex items-center justify-center',
+                      'hover:bg-background hover:shadow-sm',
+                      formData.icon === name 
+                        ? 'bg-primary text-primary-foreground shadow-sm ring-2 ring-primary ring-offset-2' 
+                        : 'bg-background text-muted-foreground hover:text-foreground'
+                    )}
+                    title={name}
+                  >
+                    <IconComponent className="w-5 h-5" />
+                    {formData.icon === name && (
+                      <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
+                        <Check className="w-2.5 h-2.5 text-white" />
+                      </div>
+                    )}
+                  </button>
                 ))}
-              </select>
+              </div>
             )}
 
             {/* Image Upload */}
