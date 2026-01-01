@@ -50,6 +50,27 @@ const iconOptions: { name: string; icon: LucideIcon }[] = [
   { name: 'Link', icon: Link },
 ];
 
+const colorOptions = [
+  { name: 'Purple', value: '#8B5CF6' },
+  { name: 'Blue', value: '#3B82F6' },
+  { name: 'Cyan', value: '#06B6D4' },
+  { name: 'Teal', value: '#14B8A6' },
+  { name: 'Green', value: '#10B981' },
+  { name: 'Lime', value: '#84CC16' },
+  { name: 'Yellow', value: '#F59E0B' },
+  { name: 'Orange', value: '#F97316' },
+  { name: 'Red', value: '#EF4444' },
+  { name: 'Pink', value: '#EC4899' },
+  { name: 'Indigo', value: '#6366F1' },
+  { name: 'Slate', value: '#64748B' },
+];
+
+const shapeOptions: { name: string; value: Feature['iconShape']; className: string }[] = [
+  { name: 'Rounded', value: 'rounded', className: 'rounded-xl' },
+  { name: 'Circle', value: 'circle', className: 'rounded-full' },
+  { name: 'Square', value: 'square', className: 'rounded-md' },
+];
+
 interface FeatureDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -63,6 +84,8 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
     label: '',
     icon: 'Users',
     iconType: 'lucide' as Feature['iconType'],
+    iconColor: '#8B5CF6',
+    iconShape: 'rounded' as Feature['iconShape'],
     description: '',
     openType: 'placeholder' as Feature['openType'],
     target: '',
@@ -76,6 +99,8 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
         label: feature.label,
         icon: feature.icon,
         iconType: feature.iconType || 'lucide',
+        iconColor: feature.iconColor || '#8B5CF6',
+        iconShape: feature.iconShape || 'rounded',
         description: feature.description || '',
         openType: feature.openType,
         target: feature.target,
@@ -87,6 +112,8 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
         label: '',
         icon: 'Users',
         iconType: 'lucide',
+        iconColor: '#8B5CF6',
+        iconShape: 'rounded',
         description: '',
         openType: 'placeholder',
         target: '',
@@ -130,6 +157,16 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
     });
     onOpenChange(false);
   };
+
+  const getShapeClassName = (shape: Feature['iconShape']) => {
+    switch (shape) {
+      case 'circle': return 'rounded-full';
+      case 'square': return 'rounded-md';
+      default: return 'rounded-xl';
+    }
+  };
+
+  const SelectedIconComponent = iconOptions.find(i => i.name === formData.icon)?.icon || Users;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -195,7 +232,7 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
 
             {/* Lucide Icon Picker Grid */}
             {formData.iconType === 'lucide' && (
-              <div className="grid grid-cols-6 gap-2 p-3 bg-muted/50 rounded-lg border border-border max-h-48 overflow-y-auto">
+              <div className="grid grid-cols-6 gap-2 p-3 bg-muted/50 rounded-lg border border-border max-h-36 overflow-y-auto">
                 {iconOptions.map(({ name, icon: IconComponent }) => (
                   <button
                     key={name}
@@ -226,7 +263,10 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
               <div className="space-y-2">
                 {formData.icon && formData.icon.startsWith('data:') ? (
                   <div className="relative inline-block">
-                    <div className="w-20 h-20 rounded-xl border border-border overflow-hidden bg-muted">
+                    <div className={cn(
+                      'w-16 h-16 border border-border overflow-hidden bg-muted',
+                      getShapeClassName(formData.iconShape)
+                    )}>
                       <img
                         src={formData.icon}
                         alt="Feature icon"
@@ -246,13 +286,13 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     className={cn(
-                      'w-full h-24 rounded-xl border-2 border-dashed border-border',
+                      'w-full h-20 rounded-xl border-2 border-dashed border-border',
                       'flex flex-col items-center justify-center gap-2',
                       'text-muted-foreground hover:border-primary/50 hover:bg-muted/50 transition-colors'
                     )}
                   >
-                    <Upload className="w-6 h-6" />
-                    <span className="text-sm">Click to upload icon image</span>
+                    <Upload className="w-5 h-5" />
+                    <span className="text-xs">Click to upload icon image</span>
                   </button>
                 )}
               </div>
@@ -265,6 +305,78 @@ export function FeatureDialog({ open, onOpenChange, feature, onSave }: FeatureDi
               onChange={handleImageUpload}
               className="hidden"
             />
+          </div>
+
+          {/* Color & Shape Section */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-4">
+              {/* Preview */}
+              <div className="flex flex-col items-center gap-1.5">
+                <Label className="text-xs text-muted-foreground">Preview</Label>
+                <div
+                  className={cn(
+                    'w-12 h-12 flex items-center justify-center overflow-hidden',
+                    getShapeClassName(formData.iconShape)
+                  )}
+                  style={{ backgroundColor: formData.iconType === 'image' ? undefined : `${formData.iconColor}20` }}
+                >
+                  {formData.iconType === 'image' && formData.icon?.startsWith('data:') ? (
+                    <img src={formData.icon} alt="" className="w-full h-full object-cover" />
+                  ) : (
+                    <SelectedIconComponent className="w-6 h-6" style={{ color: formData.iconColor }} />
+                  )}
+                </div>
+              </div>
+
+              {/* Shape Picker */}
+              <div className="flex-1 space-y-1.5">
+                <Label className="text-xs text-muted-foreground">Shape</Label>
+                <div className="flex gap-2">
+                  {shapeOptions.map((shape) => (
+                    <button
+                      key={shape.value}
+                      type="button"
+                      onClick={() => setFormData(prev => ({ ...prev, iconShape: shape.value }))}
+                      className={cn(
+                        'flex-1 px-2 py-1.5 text-xs font-medium transition-colors border',
+                        shape.className,
+                        formData.iconShape === shape.value
+                          ? 'border-primary bg-primary/10 text-primary'
+                          : 'border-border bg-background text-muted-foreground hover:bg-muted'
+                      )}
+                    >
+                      {shape.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Color Picker */}
+            {formData.iconType === 'lucide' && (
+              <div className="space-y-1.5">
+                <Label className="text-xs text-muted-foreground">Color</Label>
+                <div className="grid grid-cols-6 gap-2">
+                  {colorOptions.map((color) => (
+                    <button
+                      key={color.value}
+                      type="button"
+                      onClick={() => setFormData(prev => ({ ...prev, iconColor: color.value }))}
+                      className={cn(
+                        'w-full aspect-square rounded-lg transition-all flex items-center justify-center',
+                        formData.iconColor === color.value && 'ring-2 ring-offset-2 ring-foreground/50'
+                      )}
+                      style={{ backgroundColor: color.value }}
+                      title={color.name}
+                    >
+                      {formData.iconColor === color.value && (
+                        <Check className="w-4 h-4 text-white" />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-4">
