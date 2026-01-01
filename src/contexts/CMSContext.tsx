@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode, useMemo, useCallback } from 'react';
 import { 
   mockBanners, 
   mockFeatures, 
@@ -11,6 +11,7 @@ import {
   type NavItem,
   type Notification
 } from '@/lib/mock-data';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface CMSContextType {
   // Data
@@ -55,12 +56,19 @@ interface CMSContextType {
 
 const CMSContext = createContext<CMSContextType | undefined>(undefined);
 
-export function CMSProvider({ children }: { children: ReactNode }) {
+// Inner provider that uses auth
+function CMSProviderInner({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  const userId = user?.id || 'guest';
+  
   const [banners, setBanners] = useState<Banner[]>(mockBanners);
   const [features, setFeatures] = useState<Feature[]>(mockFeatures);
   const [news, setNews] = useState<NewsItem[]>(mockNews);
   const [navItems, setNavItems] = useState<NavItem[]>(mockNavItems);
-  const [notifications, setNotifications] = useState<Notification[]>(mockNotifications);
+  const [baseNotifications, setBaseNotifications] = useState<Notification[]>(mockNotifications);
+  
+  // Track read notifications per user: { [userId]: Set<notificationId> }
+  const [userReadNotifications, setUserReadNotifications] = useState<Record<string, Set<string>>>({});
 
   // Banner actions
   const addBanner = (banner: Omit<Banner, 'id'>) => {
@@ -118,27 +126,51 @@ export function CMSProvider({ children }: { children: ReactNode }) {
     setNavItems(prev => prev.filter(n => n.id !== id));
   };
 
+  // Compute notifications with per-user read status
+  const notifications = useMemo(() => {
+    const userReadSet = userReadNotifications[userId] || new Set<string>();
+    return baseNotifications.map(n => ({
+      ...n,
+      isRead: userReadSet.has(n.id)
+    }));
+  }, [baseNotifications, userReadNotifications, userId]);
+
   // Notification actions
-  const addNotification = (notification: Omit<Notification, 'id'>) => {
+  const addNotification = useCallback((notification: Omit<Notification, 'id'>) => {
     const newNotification: Notification = { ...notification, id: `notif-${Date.now()}` };
-    setNotifications(prev => [...prev, newNotification]);
-  };
+    setBaseNotifications(prev => [...prev, newNotification]);
+  }, []);
 
-  const updateNotification = (id: string, notification: Partial<Notification>) => {
-    setNotifications(prev => prev.map(n => n.id === id ? { ...n, ...notification } : n));
-  };
+  const updateNotification = useCallback((id: string, notification: Partial<Notification>) => {
+    setBaseNotifications(prev => prev.map(n => n.id === id ? { ...n, ...notification } : n));
+  }, []);
 
-  const deleteNotification = (id: string) => {
-    setNotifications(prev => prev.filter(n => n.id !== id));
-  };
+  const deleteNotification = useCallback((id: string) => {
+    setBaseNotifications(prev => prev.filter(n => n.id !== id));
+  }, []);
 
-  const markNotificationAsRead = (id: string) => {
-    setNotifications(prev => prev.map(n => n.id === id ? { ...n, isRead: true } : n));
-  };
+  const markNotificationAsRead = useCallback((id: string) => {
+    setUserReadNotifications(prev => {
+      const userReadSet = new Set(prev[userId] || []);
+      userReadSet.add(id);
+      return { ...prev, [userId]: userReadSet };
+    });
+  }, [userId]);
 
-  const markAllNotificationsAsRead = () => {
-    setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
-  };
+  const markAllNotificationsAsRead = useCallback(() => {
+    setUserReadNotifications(prev => {
+      const allIds = new Set(baseNotifications.map(n => n.id));
+      return { ...prev, [userId]: allIds };
+    });
+  }, [userId, baseNotifications]);
+
+  const setNotifications: React.Dispatch<React.SetStateAction<Notification[]>> = useCallback((action) => {
+    if (typeof action === 'function') {
+      setBaseNotifications(prev => action(prev));
+    } else {
+      setBaseNotifications(action);
+    }
+  }, []);
 
   return (
     <CMSContext.Provider value={{
@@ -173,6 +205,11 @@ export function CMSProvider({ children }: { children: ReactNode }) {
       {children}
     </CMSContext.Provider>
   );
+}
+
+// Main CMSProvider that wraps the inner provider
+export function CMSProvider({ children }: { children: ReactNode }) {
+  return <CMSProviderInner>{children}</CMSProviderInner>;
 }
 
 export function useCMS() {
