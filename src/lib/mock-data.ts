@@ -219,23 +219,6 @@ Please take a moment to review these changes.
     publishDate: '2025-12-25',
     status: 'published',
   },
-  {
-    id: 'news-4',
-    title: 'Scheduled Maintenance Notice',
-    summary: 'Brief maintenance window scheduled for system improvements.',
-    content: `
-# Scheduled Maintenance
-
-We will be performing routine maintenance to improve system performance.
-
-**Date:** January 5, 2026
-**Time:** 2:00 AM - 4:00 AM (UTC)
-
-During this time, some services may be temporarily unavailable.
-    `,
-    publishDate: '2025-12-20',
-    status: 'published',
-  },
 ];
 
 // Sample Navigation Items
