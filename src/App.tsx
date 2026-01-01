@@ -37,6 +37,11 @@ import UsersPage from "./pages/admin/UsersPage";
 
 import NotFound from "./pages/NotFound";
 
+// Pages - Documentation
+import DocsIndex from "./pages/docs/DocsIndex";
+import CMSUserGuide from "./pages/docs/CMSUserGuide";
+import AppUserGuide from "./pages/docs/AppUserGuide";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -79,6 +84,11 @@ const App = () => (
                 <Route path="navigation" element={<NavigationPage />} />
                 <Route path="users" element={<UsersPage />} />
               </Route>
+
+              {/* Documentation Routes */}
+              <Route path="/docs" element={<DocsIndex />} />
+              <Route path="/docs/cms" element={<CMSUserGuide />} />
+              <Route path="/docs/app" element={<AppUserGuide />} />
 
               {/* Catch-all */}
               <Route path="*" element={<NotFound />} />
