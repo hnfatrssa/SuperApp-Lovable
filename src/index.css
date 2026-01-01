@@ -6,35 +6,34 @@
 
 @layer base {
   :root {
-    /* Superapp Shell Design System */
-    /* Base - Clean, professional slate */
-    --background: 210 20% 98%;
-    --foreground: 222 47% 11%;
+    /* Superapp Shell Design System - Purple/Pink Gradient Theme */
+    --background: 270 20% 98%;
+    --foreground: 260 20% 15%;
 
     /* Cards & Surfaces */
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 260 20% 15%;
     --card-elevated: 0 0% 100%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 260 20% 15%;
 
-    /* Primary - Professional Teal */
-    --primary: 173 58% 39%;
+    /* Primary - Rich Purple */
+    --primary: 270 60% 55%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 173 58% 34%;
-    --primary-muted: 173 40% 94%;
+    --primary-hover: 270 60% 48%;
+    --primary-muted: 270 40% 95%;
 
-    /* Secondary - Soft gray */
-    --secondary: 214 20% 94%;
-    --secondary-foreground: 222 47% 11%;
+    /* Secondary - Soft lavender */
+    --secondary: 270 20% 96%;
+    --secondary-foreground: 260 20% 25%;
 
     /* Muted elements */
-    --muted: 214 20% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 270 15% 95%;
+    --muted-foreground: 260 10% 46%;
 
-    /* Accent - Warm highlight */
-    --accent: 38 92% 50%;
+    /* Accent - Pink for gradients */
+    --accent: 320 70% 60%;
     --accent-foreground: 0 0% 100%;
 
     /* Destructive */
@@ -42,31 +41,35 @@
     --destructive-foreground: 0 0% 100%;
 
     /* Borders & Inputs */
-    --border: 214 20% 90%;
-    --input: 214 20% 90%;
-    --ring: 173 58% 39%;
+    --border: 270 15% 90%;
+    --input: 270 15% 90%;
+    --ring: 270 60% 55%;
 
     /* Radius - Modern rounded */
-    --radius: 0.75rem;
-    --radius-lg: 1rem;
-    --radius-xl: 1.25rem;
+    --radius: 1rem;
+    --radius-lg: 1.25rem;
+    --radius-xl: 1.5rem;
+
+    /* Gradient colors for banners */
+    --gradient-start: 280 70% 65%;
+    --gradient-end: 320 70% 60%;
 
     /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(222 47% 11% / 0.04);
-    --shadow-md: 0 4px 6px -1px hsl(222 47% 11% / 0.06), 0 2px 4px -2px hsl(222 47% 11% / 0.06);
-    --shadow-lg: 0 10px 15px -3px hsl(222 47% 11% / 0.08), 0 4px 6px -4px hsl(222 47% 11% / 0.06);
-    --shadow-card: 0 1px 3px 0 hsl(222 47% 11% / 0.04), 0 1px 2px -1px hsl(222 47% 11% / 0.04);
-    --shadow-elevated: 0 4px 12px 0 hsl(222 47% 11% / 0.08);
+    --shadow-sm: 0 1px 2px 0 hsl(260 20% 15% / 0.04);
+    --shadow-md: 0 4px 6px -1px hsl(260 20% 15% / 0.06), 0 2px 4px -2px hsl(260 20% 15% / 0.06);
+    --shadow-lg: 0 10px 15px -3px hsl(260 20% 15% / 0.08), 0 4px 6px -4px hsl(260 20% 15% / 0.06);
+    --shadow-card: 0 1px 3px 0 hsl(260 20% 15% / 0.05), 0 1px 2px -1px hsl(260 20% 15% / 0.04);
+    --shadow-elevated: 0 4px 12px 0 hsl(260 20% 15% / 0.1);
 
     /* Sidebar */
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 173 58% 39%;
+    --sidebar-foreground: 260 20% 15%;
+    --sidebar-primary: 270 60% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 214 20% 96%;
-    --sidebar-accent-foreground: 222 47% 11%;
-    --sidebar-border: 214 20% 92%;
-    --sidebar-ring: 173 58% 39%;
+    --sidebar-accent: 270 20% 96%;
+    --sidebar-accent-foreground: 260 20% 15%;
+    --sidebar-border: 270 15% 90%;
+    --sidebar-ring: 270 60% 55%;
 
     /* Status colors */
     --success: 142 76% 36%;

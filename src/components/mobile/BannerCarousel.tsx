@@ -1,16 +1,19 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { mockBanners, type Banner } from '@/lib/mock-data';
 
 interface BannerCarouselProps {
   banners?: Banner[];
+  autoPlayInterval?: number;
 }
 
-export function BannerCarousel({ banners = mockBanners }: BannerCarouselProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
+export function BannerCarousel({ 
+  banners = mockBanners, 
+  autoPlayInterval = 5000 
+}: BannerCarouselProps) {
   const navigate = useNavigate();
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   const activeBanners = banners.filter(b => b.isActive).sort((a, b) => a.order - b.order);
 
@@ -18,38 +21,31 @@ export function BannerCarousel({ banners = mockBanners }: BannerCarouselProps) {
     setCurrentIndex((prev) => (prev + 1) % activeBanners.length);
   }, [activeBanners.length]);
 
-  const prevSlide = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + activeBanners.length) % activeBanners.length);
-  }, [activeBanners.length]);
-
   useEffect(() => {
     if (activeBanners.length <= 1) return;
-    const interval = setInterval(nextSlide, 5000);
+    
+    const interval = setInterval(nextSlide, autoPlayInterval);
     return () => clearInterval(interval);
-  }, [activeBanners.length, nextSlide]);
+  }, [activeBanners.length, autoPlayInterval, nextSlide]);
 
   const handleBannerClick = (banner: Banner) => {
     if (banner.linkType === 'external') {
       window.open(banner.linkTarget, '_blank');
     } else if (banner.linkType === 'webview') {
-      navigate(`/webview?url=${encodeURIComponent(banner.linkTarget)}`);
+      navigate(`/webview?url=${encodeURIComponent(banner.linkTarget)}&title=${encodeURIComponent(banner.title)}`);
     } else {
-      navigate(banner.linkTarget);
+      navigate(`/news/${banner.linkTarget}`);
     }
   };
 
   if (activeBanners.length === 0) {
-    return (
-      <div className="mx-4 h-44 rounded-xl bg-muted flex items-center justify-center">
-        <p className="text-muted-foreground text-sm">No banners available</p>
-      </div>
-    );
+    return null;
   }
 
   return (
-    <div className="relative mx-4">
-      <div className="relative overflow-hidden rounded-xl">
-        <div
+    <div className="px-4">
+      <div className="relative overflow-hidden rounded-2xl">
+        <div 
           className="flex transition-transform duration-500 ease-out"
           style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         >
@@ -59,52 +55,22 @@ export function BannerCarousel({ banners = mockBanners }: BannerCarouselProps) {
               className="w-full flex-shrink-0 cursor-pointer touch-feedback"
               onClick={() => handleBannerClick(banner)}
             >
-              <div className="relative h-44 bg-gradient-to-br from-primary/20 to-primary/5 rounded-xl overflow-hidden">
-                {/* Background Pattern */}
-                <div className="absolute inset-0 opacity-10">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent" />
-                </div>
+              <div className="relative aspect-[16/7] overflow-hidden bg-gradient-to-r from-[hsl(280,70%,65%)] to-[hsl(320,70%,60%)] rounded-2xl">
+                {/* Decorative circles */}
+                <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10" />
+                <div className="absolute top-10 right-20 w-20 h-20 rounded-full bg-white/5" />
                 
-                {/* Content */}
-                <div className="absolute inset-0 flex flex-col justify-end p-5">
-                  <h3 className="text-foreground font-semibold text-lg leading-tight mb-1">
-                    {banner.title}
-                  </h3>
+                <div className="absolute inset-0 p-5 flex flex-col justify-center">
+                  <h3 className="text-xl font-bold text-white mb-1 max-w-[60%] leading-tight">{banner.title}</h3>
                   {banner.subtitle && (
-                    <p className="text-muted-foreground text-sm">
-                      {banner.subtitle}
-                    </p>
+                    <p className="text-sm text-white/90 max-w-[55%]">{banner.subtitle}</p>
                   )}
                 </div>
-
-                {/* Decorative Elements */}
-                <div className="absolute top-4 right-4 w-20 h-20 rounded-full bg-primary/10" />
-                <div className="absolute top-8 right-8 w-12 h-12 rounded-full bg-primary/20" />
               </div>
             </div>
           ))}
         </div>
       </div>
-
-      {/* Navigation Buttons */}
-      {activeBanners.length > 1 && (
-        <>
-          <button
-            onClick={(e) => { e.stopPropagation(); prevSlide(); }}
-            className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-card/80 backdrop-blur flex items-center justify-center shadow-md opacity-0 hover:opacity-100 transition-opacity"
-            aria-label="Previous banner"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            onClick={(e) => { e.stopPropagation(); nextSlide(); }}
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-card/80 backdrop-blur flex items-center justify-center shadow-md opacity-0 hover:opacity-100 transition-opacity"
-            aria-label="Next banner"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </>
-      )}
 
       {/* Dots Indicator */}
       {activeBanners.length > 1 && (
@@ -115,11 +81,10 @@ export function BannerCarousel({ banners = mockBanners }: BannerCarouselProps) {
               onClick={() => setCurrentIndex(index)}
               className={cn(
                 'w-2 h-2 rounded-full transition-all duration-300',
-                index === currentIndex
-                  ? 'bg-primary w-5'
-                  : 'bg-muted-foreground/30 hover:bg-muted-foreground/50'
+                index === currentIndex 
+                  ? 'bg-primary w-5' 
+                  : 'bg-muted-foreground/30'
               )}
-              aria-label={`Go to banner ${index + 1}`}
             />
           ))}
         </div>
