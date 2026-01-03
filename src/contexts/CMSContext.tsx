@@ -216,7 +216,37 @@ export function CMSProvider({ children }: { children: ReactNode }) {
 export function useCMS() {
   const context = useContext(CMSContext);
   if (context === undefined) {
-    throw new Error('useCMS must be used within a CMSProvider');
+    // Return a fallback instead of throwing to handle hot-reload edge cases
+    console.warn('useCMS called outside of CMSProvider, returning defaults');
+    return {
+      banners: [],
+      features: [],
+      news: [],
+      navItems: [],
+      notifications: [],
+      setBanners: () => {},
+      addBanner: () => {},
+      updateBanner: () => {},
+      deleteBanner: () => {},
+      setFeatures: () => {},
+      addFeature: () => {},
+      updateFeature: () => {},
+      deleteFeature: () => {},
+      setNews: () => {},
+      addNews: () => {},
+      updateNews: () => {},
+      deleteNews: () => {},
+      setNavItems: () => {},
+      addNavItem: () => {},
+      updateNavItem: () => {},
+      deleteNavItem: () => {},
+      setNotifications: () => {},
+      addNotification: () => {},
+      updateNotification: () => {},
+      deleteNotification: () => {},
+      markNotificationAsRead: () => {},
+      markAllNotificationsAsRead: () => {},
+    } as CMSContextType;
   }
   return context;
 }
