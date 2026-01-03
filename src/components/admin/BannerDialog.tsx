@@ -21,6 +21,12 @@ interface BannerDialogProps {
   onSave: (banner: Omit<Banner, 'id'> & { id?: string }) => void;
 }
 
+const FALLBACK_IMAGES = [
+  'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=400&fit=crop',
+  'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&h=400&fit=crop',
+  'https://images.unsplash.com/photo-1497215842964-222b430dc094?w=800&h=400&fit=crop',
+];
+
 export function BannerDialog({ open, onOpenChange, banner, onSave }: BannerDialogProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [formData, setFormData] = useState({
@@ -33,6 +39,12 @@ export function BannerDialog({ open, onOpenChange, banner, onSave }: BannerDialo
     order: 1,
   });
   const [imageError, setImageError] = useState('');
+
+  const getFallbackImage = (bannerId?: string) => {
+    if (!bannerId) return FALLBACK_IMAGES[0];
+    const index = parseInt(bannerId.replace('banner-', '')) - 1 || 0;
+    return FALLBACK_IMAGES[index % FALLBACK_IMAGES.length];
+  };
 
   useEffect(() => {
     if (banner) {
@@ -122,6 +134,8 @@ export function BannerDialog({ open, onOpenChange, banner, onSave }: BannerDialo
   };
 
   const hasCustomImage = formData.imageUrl && formData.imageUrl !== '/placeholder.svg';
+  const displayImage = hasCustomImage ? formData.imageUrl : getFallbackImage(banner?.id);
+  const showPreview = hasCustomImage || banner?.id; // Show preview if custom image OR editing existing banner
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -160,22 +174,24 @@ export function BannerDialog({ open, onOpenChange, banner, onSave }: BannerDialo
             <Label>Banner Image</Label>
             
             {/* Image Preview */}
-            {hasCustomImage ? (
+            {showPreview ? (
               <div className="relative">
                 <div className="aspect-[16/8] rounded-lg border border-border overflow-hidden bg-muted">
                   <img
-                    src={formData.imageUrl}
+                    src={displayImage}
                     alt="Banner preview"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <button
-                  type="button"
-                  onClick={clearImage}
-                  className="absolute top-2 right-2 w-8 h-8 bg-destructive text-destructive-foreground rounded-full flex items-center justify-center hover:bg-destructive/90 shadow-lg"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+                {hasCustomImage && (
+                  <button
+                    type="button"
+                    onClick={clearImage}
+                    className="absolute top-2 right-2 w-8 h-8 bg-destructive text-destructive-foreground rounded-full flex items-center justify-center hover:bg-destructive/90 shadow-lg"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             ) : (
               <button
