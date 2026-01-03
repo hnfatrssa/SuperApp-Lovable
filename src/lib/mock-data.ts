@@ -1,4 +1,4 @@
-// Mock Data for Superapp Shell v0.1
+// Mock Data for Superapp Shell v1.0
 // This data simulates what would come from the CMS/API
 
 export interface Banner {
@@ -6,7 +6,7 @@ export interface Banner {
   title: string;
   subtitle?: string;
   imageUrl: string;
-  linkType: 'internal' | 'webview' | 'external';
+  linkType: "internal" | "webview" | "external";
   linkTarget: string;
   isActive: boolean;
   order: number;
@@ -16,11 +16,11 @@ export interface Feature {
   id: string;
   label: string;
   icon: string;
-  iconType: 'lucide' | 'image';
+  iconType: "lucide" | "image";
   iconColor: string;
-  iconShape: 'circle' | 'square';
+  iconShape: "circle" | "square";
   description?: string;
-  openType: 'placeholder' | 'webview';
+  openType: "placeholder" | "webview";
   target: string;
   isActive: boolean;
   order: number;
@@ -33,16 +33,16 @@ export interface NewsItem {
   content: string;
   coverImage?: string;
   publishDate: string;
-  status: 'draft' | 'published';
+  status: "draft" | "published";
 }
 
 export interface NavItem {
   id: string;
   label: string;
   icon: string;
-  iconType: 'lucide' | 'image';
+  iconType: "lucide" | "image";
   order: number;
-  destinationType: 'internal' | 'webview';
+  destinationType: "internal" | "webview";
   destinationTarget: string;
 }
 
@@ -57,32 +57,32 @@ export interface User {
 // Sample Banners
 export const mockBanners: Banner[] = [
   {
-    id: 'banner-1',
-    title: 'Welcome to Your Organization',
-    subtitle: 'Stay connected with the latest updates',
-    imageUrl: '/placeholder.svg',
-    linkType: 'internal',
-    linkTarget: '/news/welcome',
+    id: "banner-1",
+    title: "Welcome to Your Organization",
+    subtitle: "Stay connected with the latest updates",
+    imageUrl: "/placeholder.svg",
+    linkType: "internal",
+    linkTarget: "/news/welcome",
     isActive: true,
     order: 1,
   },
   {
-    id: 'banner-2',
-    title: 'New Features Available',
-    subtitle: 'Explore what\'s new this month',
-    imageUrl: '/placeholder.svg',
-    linkType: 'internal',
-    linkTarget: '/news/features',
+    id: "banner-2",
+    title: "New Features Available",
+    subtitle: "Explore what's new this month",
+    imageUrl: "/placeholder.svg",
+    linkType: "internal",
+    linkTarget: "/news/features",
     isActive: true,
     order: 2,
   },
   {
-    id: 'banner-3',
-    title: 'Important Announcement',
-    subtitle: 'Read the latest guidelines',
-    imageUrl: '/placeholder.svg',
-    linkType: 'internal',
-    linkTarget: '/news/announcement',
+    id: "banner-3",
+    title: "Important Announcement",
+    subtitle: "Read the latest guidelines",
+    imageUrl: "/placeholder.svg",
+    linkType: "internal",
+    linkTarget: "/news/announcement",
     isActive: true,
     order: 3,
   },
@@ -91,148 +91,148 @@ export const mockBanners: Banner[] = [
 // Sample Features
 export const mockFeatures: Feature[] = [
   {
-    id: 'feature-1',
-    label: 'Directory',
-    icon: 'Users',
-    iconType: 'lucide',
-    iconColor: '#8B5CF6',
-    iconShape: 'circle',
-    description: 'Browse member directory',
-    openType: 'placeholder',
-    target: 'directory',
+    id: "feature-1",
+    label: "Directory",
+    icon: "Users",
+    iconType: "lucide",
+    iconColor: "#8B5CF6",
+    iconShape: "circle",
+    description: "Browse member directory",
+    openType: "placeholder",
+    target: "directory",
     isActive: true,
     order: 1,
   },
   {
-    id: 'feature-2',
-    label: 'Documents',
-    icon: 'FileText',
-    iconType: 'lucide',
-    iconColor: '#3B82F6',
-    iconShape: 'circle',
-    description: 'Access shared files',
-    openType: 'placeholder',
-    target: 'documents',
+    id: "feature-2",
+    label: "Documents",
+    icon: "FileText",
+    iconType: "lucide",
+    iconColor: "#3B82F6",
+    iconShape: "circle",
+    description: "Access shared files",
+    openType: "placeholder",
+    target: "documents",
     isActive: true,
     order: 2,
   },
   {
-    id: 'feature-3',
-    label: 'Calendar',
-    icon: 'Calendar',
-    iconType: 'lucide',
-    iconColor: '#10B981',
-    iconShape: 'circle',
-    description: 'View upcoming events',
-    openType: 'placeholder',
-    target: 'calendar',
+    id: "feature-3",
+    label: "Calendar",
+    icon: "Calendar",
+    iconType: "lucide",
+    iconColor: "#10B981",
+    iconShape: "circle",
+    description: "View upcoming events",
+    openType: "placeholder",
+    target: "calendar",
     isActive: true,
     order: 3,
   },
   {
-    id: 'feature-4',
-    label: 'Messages',
-    icon: 'MessageSquare',
-    iconType: 'lucide',
-    iconColor: '#F59E0B',
-    iconShape: 'circle',
-    description: 'Internal messaging',
-    openType: 'placeholder',
-    target: 'messages',
+    id: "feature-4",
+    label: "Messages",
+    icon: "MessageSquare",
+    iconType: "lucide",
+    iconColor: "#F59E0B",
+    iconShape: "circle",
+    description: "Internal messaging",
+    openType: "placeholder",
+    target: "messages",
     isActive: true,
     order: 4,
   },
   {
-    id: 'feature-5',
-    label: 'Resources',
-    icon: 'BookOpen',
-    iconType: 'lucide',
-    iconColor: '#EC4899',
-    iconShape: 'circle',
-    description: 'Learning materials',
-    openType: 'webview',
-    target: 'https://example.com/resources',
+    id: "feature-5",
+    label: "Resources",
+    icon: "BookOpen",
+    iconType: "lucide",
+    iconColor: "#EC4899",
+    iconShape: "circle",
+    description: "Learning materials",
+    openType: "webview",
+    target: "https://example.com/resources",
     isActive: true,
     order: 5,
   },
   {
-    id: 'feature-6',
-    label: 'Support',
-    icon: 'HelpCircle',
-    iconType: 'lucide',
-    iconColor: '#6366F1',
-    iconShape: 'circle',
-    description: 'Get help',
-    openType: 'placeholder',
-    target: 'support',
+    id: "feature-6",
+    label: "Support",
+    icon: "HelpCircle",
+    iconType: "lucide",
+    iconColor: "#6366F1",
+    iconShape: "circle",
+    description: "Get help",
+    openType: "placeholder",
+    target: "support",
     isActive: true,
     order: 6,
   },
   {
-    id: 'feature-7',
-    label: 'Payments',
-    icon: 'CreditCard',
-    iconType: 'lucide',
-    iconColor: '#14B8A6',
-    iconShape: 'circle',
-    description: 'Make payments',
-    openType: 'placeholder',
-    target: 'payments',
+    id: "feature-7",
+    label: "Payments",
+    icon: "CreditCard",
+    iconType: "lucide",
+    iconColor: "#14B8A6",
+    iconShape: "circle",
+    description: "Make payments",
+    openType: "placeholder",
+    target: "payments",
     isActive: true,
     order: 7,
   },
   {
-    id: 'feature-8',
-    label: 'Store',
-    icon: 'ShoppingBag',
-    iconType: 'lucide',
-    iconColor: '#F97316',
-    iconShape: 'circle',
-    description: 'Browse store',
-    openType: 'placeholder',
-    target: 'store',
+    id: "feature-8",
+    label: "Store",
+    icon: "ShoppingBag",
+    iconType: "lucide",
+    iconColor: "#F97316",
+    iconShape: "circle",
+    description: "Browse store",
+    openType: "placeholder",
+    target: "store",
     isActive: true,
     order: 8,
   },
   {
-    id: 'feature-9',
-    label: 'Maps',
-    icon: 'Map',
-    iconType: 'lucide',
-    iconColor: '#EF4444',
-    iconShape: 'square',
-    description: 'Find locations',
-    openType: 'placeholder',
-    target: 'maps',
+    id: "feature-9",
+    label: "Maps",
+    icon: "Map",
+    iconType: "lucide",
+    iconColor: "#EF4444",
+    iconShape: "square",
+    description: "Find locations",
+    openType: "placeholder",
+    target: "maps",
     isActive: true,
     order: 9,
   },
   {
-    id: 'feature-10',
-    label: 'Settings',
-    icon: 'Settings',
-    iconType: 'lucide',
-    iconColor: '#64748B',
-    iconShape: 'square',
-    description: 'App settings',
-    openType: 'placeholder',
-    target: 'settings',
+    id: "feature-10",
+    label: "Settings",
+    icon: "Settings",
+    iconType: "lucide",
+    iconColor: "#64748B",
+    iconShape: "square",
+    description: "App settings",
+    openType: "placeholder",
+    target: "settings",
     isActive: true,
     order: 10,
   },
 ];
 
 // News thumbnail imports
-import newsWelcome from '@/assets/news/news-welcome.jpg';
-import newsFeatures from '@/assets/news/news-features.jpg';
-import newsGuidelines from '@/assets/news/news-guidelines.jpg';
+import newsWelcome from "@/assets/news/news-welcome.jpg";
+import newsFeatures from "@/assets/news/news-features.jpg";
+import newsGuidelines from "@/assets/news/news-guidelines.jpg";
 
 // Sample News
 export const mockNews: NewsItem[] = [
   {
-    id: 'news-1',
-    title: 'Welcome to the Platform',
-    summary: 'Get started with our comprehensive guide to all features and services available to you.',
+    id: "news-1",
+    title: "Welcome to the Platform",
+    summary: "Get started with our comprehensive guide to all features and services available to you.",
     content: `
 # Welcome to the Platform
 
@@ -249,13 +249,13 @@ We're excited to have you here! This platform is designed to help you stay conne
 Visit our Support section or reach out to the admin team.
     `,
     coverImage: newsWelcome,
-    publishDate: '2026-01-01',
-    status: 'published',
+    publishDate: "2026-01-01",
+    status: "published",
   },
   {
-    id: 'news-2',
-    title: 'New Features This Month',
-    summary: 'Discover the latest improvements and additions to enhance your experience.',
+    id: "news-2",
+    title: "New Features This Month",
+    summary: "Discover the latest improvements and additions to enhance your experience.",
     content: `
 # New Features This Month
 
@@ -274,13 +274,13 @@ We've been working hard to improve your experience. Here's what's new:
 - Improved offline support
     `,
     coverImage: newsFeatures,
-    publishDate: '2025-12-28',
-    status: 'published',
+    publishDate: "2025-12-28",
+    status: "published",
   },
   {
-    id: 'news-3',
-    title: 'Important Guidelines Update',
-    summary: 'Please review the updated community guidelines and best practices.',
+    id: "news-3",
+    title: "Important Guidelines Update",
+    summary: "Please review the updated community guidelines and best practices.",
     content: `
 # Important Guidelines Update
 
@@ -295,58 +295,58 @@ We've updated our community guidelines to ensure a better experience for everyon
 Please take a moment to review these changes.
     `,
     coverImage: newsGuidelines,
-    publishDate: '2025-12-25',
-    status: 'published',
+    publishDate: "2025-12-25",
+    status: "published",
   },
 ];
 
 // Sample Navigation Items
 export const mockNavItems: NavItem[] = [
   {
-    id: 'nav-1',
-    label: 'Home',
-    icon: 'Home',
-    iconType: 'lucide',
+    id: "nav-1",
+    label: "Home",
+    icon: "Home",
+    iconType: "lucide",
     order: 1,
-    destinationType: 'internal',
-    destinationTarget: '/home',
+    destinationType: "internal",
+    destinationTarget: "/home",
   },
   {
-    id: 'nav-2',
-    label: 'Services',
-    icon: 'Grid3X3',
-    iconType: 'lucide',
+    id: "nav-2",
+    label: "Services",
+    icon: "Grid3X3",
+    iconType: "lucide",
     order: 2,
-    destinationType: 'internal',
-    destinationTarget: '/services',
+    destinationType: "internal",
+    destinationTarget: "/services",
   },
   {
-    id: 'nav-3',
-    label: 'News',
-    icon: 'Newspaper',
-    iconType: 'lucide',
+    id: "nav-3",
+    label: "News",
+    icon: "Newspaper",
+    iconType: "lucide",
     order: 3,
-    destinationType: 'internal',
-    destinationTarget: '/news',
+    destinationType: "internal",
+    destinationTarget: "/news",
   },
   {
-    id: 'nav-4',
-    label: 'Profile',
-    icon: 'User',
-    iconType: 'lucide',
+    id: "nav-4",
+    label: "Profile",
+    icon: "User",
+    iconType: "lucide",
     order: 4,
-    destinationType: 'internal',
-    destinationTarget: '/profile',
+    destinationType: "internal",
+    destinationTarget: "/profile",
   },
 ];
 
 // Sample User
 export const mockUser: User = {
-  id: 'user-1',
-  name: 'Alex Johnson',
-  email: 'alex.johnson@organization.com',
+  id: "user-1",
+  name: "Alex Johnson",
+  email: "alex.johnson@organization.com",
   avatar: undefined,
-  role: 'Member',
+  role: "Member",
 };
 
 // Admin-specific mock data
@@ -358,20 +358,20 @@ export interface AdminUser {
 }
 
 export const mockAdminUser: AdminUser = {
-  id: 'admin-1',
-  name: 'Admin User',
-  email: 'admin@superapp.com',
-  role: 'Super Admin',
+  id: "admin-1",
+  name: "Admin User",
+  email: "admin@superapp.com",
+  role: "Super Admin",
 };
 
 // Statistics for admin dashboard
 export const mockStats = {
   totalBanners: mockBanners.length,
-  activeBanners: mockBanners.filter(b => b.isActive).length,
+  activeBanners: mockBanners.filter((b) => b.isActive).length,
   totalFeatures: mockFeatures.length,
-  activeFeatures: mockFeatures.filter(f => f.isActive).length,
+  activeFeatures: mockFeatures.filter((f) => f.isActive).length,
   totalNews: mockNews.length,
-  publishedNews: mockNews.filter(n => n.status === 'published').length,
+  publishedNews: mockNews.filter((n) => n.status === "published").length,
   totalUsers: 156,
   activeUsers: 89,
 };
@@ -381,51 +381,51 @@ export interface Notification {
   id: string;
   title: string;
   message: string;
-  type: 'info' | 'warning' | 'success' | 'alert';
+  type: "info" | "warning" | "success" | "alert";
   isRead: boolean;
   createdAt: string;
-  linkType?: 'internal' | 'webview' | 'external';
+  linkType?: "internal" | "webview" | "external";
   linkTarget?: string;
 }
 
 export const mockNotifications: Notification[] = [
   {
-    id: 'notif-1',
-    title: 'Welcome!',
-    message: 'Thank you for joining our platform. Explore the features available to you.',
-    type: 'success',
+    id: "notif-1",
+    title: "Welcome!",
+    message: "Thank you for joining our platform. Explore the features available to you.",
+    type: "success",
     isRead: false,
-    createdAt: '2026-01-01T10:00:00Z',
-    linkType: 'internal',
-    linkTarget: '/home',
+    createdAt: "2026-01-01T10:00:00Z",
+    linkType: "internal",
+    linkTarget: "/home",
   },
   {
-    id: 'notif-2',
-    title: 'New Feature Available',
-    message: 'Check out the new Document Center for easy access to shared files.',
-    type: 'info',
+    id: "notif-2",
+    title: "New Feature Available",
+    message: "Check out the new Document Center for easy access to shared files.",
+    type: "info",
     isRead: false,
-    createdAt: '2025-12-30T14:30:00Z',
-    linkType: 'internal',
-    linkTarget: '/feature/documents',
+    createdAt: "2025-12-30T14:30:00Z",
+    linkType: "internal",
+    linkTarget: "/feature/documents",
   },
   {
-    id: 'notif-3',
-    title: 'Maintenance Scheduled',
-    message: 'System maintenance is scheduled for January 5th, 2-4 AM UTC.',
-    type: 'warning',
+    id: "notif-3",
+    title: "Maintenance Scheduled",
+    message: "System maintenance is scheduled for January 5th, 2-4 AM UTC.",
+    type: "warning",
     isRead: true,
-    createdAt: '2025-12-28T09:00:00Z',
+    createdAt: "2025-12-28T09:00:00Z",
   },
   {
-    id: 'notif-4',
-    title: 'Profile Update Required',
-    message: 'Please update your profile information to continue using all features.',
-    type: 'alert',
+    id: "notif-4",
+    title: "Profile Update Required",
+    message: "Please update your profile information to continue using all features.",
+    type: "alert",
     isRead: false,
-    createdAt: '2025-12-27T16:45:00Z',
-    linkType: 'internal',
-    linkTarget: '/profile',
+    createdAt: "2025-12-27T16:45:00Z",
+    linkType: "internal",
+    linkTarget: "/profile",
   },
 ];
 
@@ -434,17 +434,17 @@ export interface MenuItem {
   id: string;
   label: string;
   icon: string;
-  type: 'link' | 'divider' | 'action';
+  type: "link" | "divider" | "action";
   target?: string;
   order: number;
 }
 
 export const mockMenuItems: MenuItem[] = [
-  { id: 'menu-1', label: 'Home', icon: 'Home', type: 'link', target: '/home', order: 1 },
-  { id: 'menu-2', label: 'My Profile', icon: 'User', type: 'link', target: '/profile', order: 2 },
-  { id: 'menu-3', label: 'Notifications', icon: 'Bell', type: 'link', target: '/notifications', order: 3 },
-  { id: 'menu-4', label: 'Services', icon: 'Grid3X3', type: 'link', target: '/services', order: 4 },
-  { id: 'menu-5', label: 'News & Updates', icon: 'Newspaper', type: 'link', target: '/news', order: 5 },
-  { id: 'menu-6', label: 'Settings', icon: 'Settings', type: 'link', target: '/profile/settings', order: 6 },
-  { id: 'menu-7', label: 'Help & Support', icon: 'HelpCircle', type: 'link', target: '/feature/support', order: 7 },
+  { id: "menu-1", label: "Home", icon: "Home", type: "link", target: "/home", order: 1 },
+  { id: "menu-2", label: "My Profile", icon: "User", type: "link", target: "/profile", order: 2 },
+  { id: "menu-3", label: "Notifications", icon: "Bell", type: "link", target: "/notifications", order: 3 },
+  { id: "menu-4", label: "Services", icon: "Grid3X3", type: "link", target: "/services", order: 4 },
+  { id: "menu-5", label: "News & Updates", icon: "Newspaper", type: "link", target: "/news", order: 5 },
+  { id: "menu-6", label: "Settings", icon: "Settings", type: "link", target: "/profile/settings", order: 6 },
+  { id: "menu-7", label: "Help & Support", icon: "HelpCircle", type: "link", target: "/feature/support", order: 7 },
 ];
