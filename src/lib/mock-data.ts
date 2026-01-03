@@ -1,10 +1,6 @@
 // Mock Data for Superapp Shell v1.0
 // This data simulates what would come from the CMS/API
 
-import bannerWelcome from '@/assets/banners/banner-welcome.jpg';
-import bannerFeatures from '@/assets/banners/banner-features.jpg';
-import bannerGuidelines from '@/assets/banners/banner-guidelines.jpg';
-
 export interface Banner {
   id: string;
   title: string;
@@ -64,7 +60,7 @@ export const mockBanners: Banner[] = [
     id: "banner-1",
     title: "Welcome to Your Organization",
     subtitle: "Stay connected with the latest updates",
-    imageUrl: bannerWelcome,
+    imageUrl: "/placeholder.svg",
     linkType: "internal",
     linkTarget: "/news/welcome",
     isActive: true,
@@ -74,7 +70,7 @@ export const mockBanners: Banner[] = [
     id: "banner-2",
     title: "New Features Available",
     subtitle: "Explore what's new this month",
-    imageUrl: bannerFeatures,
+    imageUrl: "/placeholder.svg",
     linkType: "internal",
     linkTarget: "/news/features",
     isActive: true,
@@ -84,7 +80,7 @@ export const mockBanners: Banner[] = [
     id: "banner-3",
     title: "Important Announcement",
     subtitle: "Read the latest guidelines",
-    imageUrl: bannerGuidelines,
+    imageUrl: "/placeholder.svg",
     linkType: "internal",
     linkTarget: "/news/announcement",
     isActive: true,
