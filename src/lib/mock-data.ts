@@ -54,13 +54,18 @@ export interface User {
   role: string;
 }
 
+// Banner image imports
+import bannerWelcome from "@/assets/news/news-welcome.jpg";
+import bannerFeatures from "@/assets/news/news-features.jpg";
+import bannerGuidelines from "@/assets/news/news-guidelines.jpg";
+
 // Sample Banners
 export const mockBanners: Banner[] = [
   {
     id: "banner-1",
     title: "Welcome to Your Organization",
     subtitle: "Stay connected with the latest updates",
-    imageUrl: "/placeholder.svg",
+    imageUrl: bannerWelcome,
     linkType: "internal",
     linkTarget: "/news/welcome",
     isActive: true,
@@ -70,7 +75,7 @@ export const mockBanners: Banner[] = [
     id: "banner-2",
     title: "New Features Available",
     subtitle: "Explore what's new this month",
-    imageUrl: "/placeholder.svg",
+    imageUrl: bannerFeatures,
     linkType: "internal",
     linkTarget: "/news/features",
     isActive: true,
@@ -80,7 +85,7 @@ export const mockBanners: Banner[] = [
     id: "banner-3",
     title: "Important Announcement",
     subtitle: "Read the latest guidelines",
-    imageUrl: "/placeholder.svg",
+    imageUrl: bannerGuidelines,
     linkType: "internal",
     linkTarget: "/news/announcement",
     isActive: true,
