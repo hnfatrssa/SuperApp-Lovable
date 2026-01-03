@@ -42,12 +42,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     if (isValid) {
       await new Promise(resolve => setTimeout(resolve, 500));
-      setUser({ ...mockUser, id: userIdFromEmail(email), email: normalizeEmail(email) });
-
-      // Also set admin user if logging in with admin credentials
+      
+      // Check if logging in with admin credentials
       const adminCred = adminCredentials.find(
         cred => cred.email === email && cred.password === password
       );
+      
+      // Set user with admin role if admin credentials, otherwise normal user
+      setUser({ 
+        ...mockUser, 
+        id: userIdFromEmail(email), 
+        email: normalizeEmail(email),
+        role: adminCred ? 'admin' : mockUser.role 
+      });
+
+      // Also set admin user if logging in with admin credentials
       if (adminCred) {
         setAdminUser({
           ...mockAdminUser,
