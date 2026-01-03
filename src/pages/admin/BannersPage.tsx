@@ -61,7 +61,19 @@ function SortableBannerRow({ banner, onToggleActive, onEdit, onDelete }: Sortabl
     transition,
   };
 
-  const hasCustomImage = banner.imageUrl && banner.imageUrl !== '/placeholder.svg';
+  const getFallbackImage = (index: number) => {
+    const fallbackImages = [
+      'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=400&fit=crop',
+      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&h=400&fit=crop',
+      'https://images.unsplash.com/photo-1497215842964-222b430dc094?w=800&h=400&fit=crop',
+    ];
+    return fallbackImages[index % fallbackImages.length];
+  };
+
+  const bannerIndex = parseInt(banner.id.replace('banner-', '')) - 1 || 0;
+  const displayImage = banner.imageUrl && banner.imageUrl !== '/placeholder.svg' 
+    ? banner.imageUrl 
+    : getFallbackImage(bannerIndex);
 
   return (
     <div 
@@ -84,16 +96,12 @@ function SortableBannerRow({ banner, onToggleActive, onEdit, onDelete }: Sortabl
 
       {/* Thumbnail */}
       <div className="col-span-1">
-        <div className="w-12 h-8 rounded-md overflow-hidden bg-muted border border-border flex items-center justify-center">
-          {hasCustomImage ? (
-            <img 
-              src={banner.imageUrl} 
-              alt={banner.title}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <ImageIcon className="w-4 h-4 text-muted-foreground" />
-          )}
+        <div className="w-12 h-8 rounded-md overflow-hidden bg-muted border border-border">
+          <img 
+            src={displayImage} 
+            alt={banner.title}
+            className="w-full h-full object-cover"
+          />
         </div>
       </div>
       
