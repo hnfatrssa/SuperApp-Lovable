@@ -81,8 +81,8 @@ export default function ProfilePage() {
             <ChevronRight className="w-4 h-4" />
           </button>}
 
-        {/* Admin Portal Button (only if admin is authenticated with adminUser) */}
-        {isAdminAuthenticated && (
+        {/* Admin Portal Button (only if app user is authenticated AND has admin role) */}
+        {isAuthenticated && user?.role === 'admin' && (
           <button 
             onClick={() => navigate('/admin')} 
             className={cn(
