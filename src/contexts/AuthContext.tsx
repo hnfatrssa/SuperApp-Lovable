@@ -119,7 +119,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    // Return default values instead of throwing to handle hot-reload edge cases
+    console.warn('useAuth called outside AuthProvider, returning default values');
+    return {
+      user: null,
+      adminUser: null,
+      isAuthenticated: false,
+      isAdminAuthenticated: false,
+      login: async () => false,
+      adminLogin: async () => false,
+      logout: () => {},
+      adminLogout: () => {},
+    };
   }
   return context;
 }
