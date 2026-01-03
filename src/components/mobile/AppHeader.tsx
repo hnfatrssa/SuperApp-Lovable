@@ -19,7 +19,9 @@ export function AppHeader({
   const { notifications } = useCMS();
   const { isAuthenticated } = useAuth();
   const unreadCount = isAuthenticated ? notifications.filter(n => !n.isRead).length : 0;
-  return <header className={cn('sticky top-0 z-40 bg-background/95 backdrop-blur-sm', 'px-4 pt-safe-top pb-3 safe-top')}>
+
+  return (
+    <header className={cn('sticky top-0 z-40 bg-background/95 backdrop-blur-sm', 'px-4 pt-safe-top pb-3 safe-top')}>
       <div className="flex items-center my-[20px] gap-[12px] mt-[20px] mb-0">
         {/* Search Bar */}
         <button onClick={() => navigate('/search')} className="flex-1">
@@ -30,12 +32,25 @@ export function AppHeader({
         </button>
 
         {/* Notification Button */}
-        {showActions && <button onClick={() => navigate('/notifications')} className={cn('relative w-10 h-10 rounded-xl bg-card shadow-card', 'flex items-center justify-center', 'text-muted-foreground hover:text-foreground', 'transition-colors touch-feedback')}>
+        {showActions && (
+          <button 
+            onClick={() => navigate('/notifications')} 
+            className={cn(
+              'relative w-10 h-10 rounded-xl bg-card shadow-card',
+              'flex items-center justify-center',
+              'text-muted-foreground hover:text-foreground',
+              'transition-colors touch-feedback'
+            )}
+          >
             <Bell className="w-5 h-5" />
-            {unreadCount > 0 && <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 bg-destructive text-destructive-foreground text-xs font-medium rounded-full flex items-center justify-center">
+            {unreadCount > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 bg-destructive text-destructive-foreground text-xs font-medium rounded-full flex items-center justify-center">
                 {unreadCount > 9 ? '9+' : unreadCount}
-              </span>}
-          </button>}
+              </span>
+            )}
+          </button>
+        )}
       </div>
-    </header>;
+    </header>
+  );
 }
